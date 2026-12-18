@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#071326" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tree of Life" />
+  <title>Tree of Life Fellowship — ELCCmt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #071326;
+      --bg-secondary: #0d1f3d;
+      --bg-card: #12284d;
+      --bg-card-hover: #173260;
+      --gold-primary: #d4af37;
+      --gold-light: #f3d678;
+      --gold-dark: #9e7b1b;
+      --text-primary: #f8fafc;
+      --text-muted: #b8c7de;
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --danger: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #132c57 0%, var(--bg-primary) 65%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(13, 31, 61, 0.94) 0%, rgba(7, 19, 38, 0.99) 100%);
+      border-left: 1px solid rgba(212, 175, 55, 0.14);
+      border-right: 1px solid rgba(212, 175, 55, 0.14);
+      position: relative;
+      padding-bottom: 84px;
+    }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: rgba(7, 19, 38, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: contain;
+      border: 1.5px solid var(--gold-primary);
+      background: rgba(212, 175, 55, 0.08);
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(18, 40, 77, 0.9);
+      color: var(--gold-light);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .sync-pill.live .sync-dot {
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-card);
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .icon-btn.admin-active {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #071326;
+      border-color: var(--gold-light);
+    }
+
+    /* Live Banner */
+    .live-alert-banner {
+      margin: 10px 14px 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(185, 28, 28, 0.25), rgba(212, 175, 55, 0.16));
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .live-badge {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin: 0;
+      letter-spacing: 0.03em;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .small {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Inputs & Buttons */
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    input[type="color"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(7, 19, 38, 0.85);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    input[type="color"] {
+      height: 42px;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
+      color: #071326;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Threads & Replies */
+    .thread-box {
+      background: rgba(7, 19, 38, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .thread-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .reply-item {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(18, 40, 77, 0.75);
+      border-left: 2px solid var(--gold-primary);
+      font-size: 0.82rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      z-index: 45;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: rgba(7, 19, 38, 0.97);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-gold);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      gap: 4px;
+    }
+
+    .bottom-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-item {
+      flex: 0 0 auto;
+      min-width: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.16);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    /* Toast */
+    .toast-bar {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 90%;
+      z-index: 80;
+      background: var(--bg-card);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-primary);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 18, 0.82);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--bg-secondary);
+      border: 1px solid var(--gold-primary);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+    }
+
+    .checkbox-inline input {
+      width: auto;
+      margin: 0;
+    }
+
+    .admin-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      onSnapshot,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // TREE OF LIFE FELLOWSHIP — FIREBASE CONFIG (Pre-wired for tree-of-life-app-418bf)
+    // =========================================================================
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBeXSuiVlrxklsxzIGGNKCPI3TqznsXpeo",
+      authDomain: "tree-of-life-app-418bf.firebaseapp.com",
+      databaseURL: "https://tree-of-life-app-418bf-default-rtdb.firebaseio.com",
+      projectId: "tree-of-life-app-418bf",
+      storageBucket: "tree-of-life-app-418bf.firebasestorage.app",
+      messagingSenderId: "1007558877678",
+      appId: "1:1007558877678:web:93e1a97b929fd90927eeff",
+      measurementId: "G-VLJ8D0LP6T"
+    };
+
+    const ADMIN_PASSWORD = "Iam4YHVH";
+    const STORAGE_STATE_KEY = "elcc_tree_of_life_state_v1";
+    const STORAGE_SESSION_KEY = "elcc_tree_of_life_session_v1";
+    const STORAGE_CUSTOM_FB_KEY = "elcc_tree_of_life_custom_fb_v1";
+    const FIRESTORE_DOC_PATH = ["elcc_app", "global_state"];
+
+    const DEFAULT_LOGO_SVG =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="55" fill="none" stroke="#d4af37" stroke-width="3"/>
+        <circle cx="60" cy="60" r="47" fill="none" stroke="#f3d678" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <path d="M60 96 C58 78 56 64 46 50 C38 39 27 36 22 30 C32 29 44 34 52 45 C47 32 45 22 48 16 C54 22 57 32 60 44 C63 32 66 22 72 16 C75 22 73 32 68 45 C76 34 88 29 98 30 C93 36 82 39 74 50 C64 64 62 78 60 96 Z" fill="#d4af37"/>
+        <path d="M42 96 Q60 86 78 96 M48 102 Q60 94 72 102" fill="none" stroke="#f3d678" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`);
+
+    const DEFAULT_STATE = {
+      theme: {
+        primaryBg: "#071326",
+        cardBg: "#12284d",
+        goldColor: "#d4af37",
+        appTitle: "Tree of Life Fellowship",
+        tagline: "ELCCmt • Billings, MT • 1304 Central Ave",
+        logoUrl: DEFAULT_LOGO_SVG
+      },
+      tabs: [
+        { id: "home", label: "Home", icon: "🕎", visible: true },
+        { id: "prayer", label: "Prayer Wall", icon: "🙏", visible: true },
+        { id: "donate", label: "Donate", icon: "💛", visible: true },
+        { id: "volunteer", label: "Volunteer", icon: "🤝", visible: true },
+        { id: "events", label: "Events", icon: "📅", visible: true },
+        { id: "community", label: "Community", icon: "💬", visible: true },
+        { id: "live", label: "Live", icon: "📡", visible: true }
+      ],
+      customTabSections: {},
+      homeInfo: {
+        announcements: [
+          "Welcome to Tree of Life Fellowship! Wednesday Night Torah Study meets at 6:30 PM MST.",
+          "Join us in person at 1304 Central Ave, Billings, MT 59102 or tune in on the Live tab."
+        ],
+        hours: "Wednesday Night Torah Study — 6:30 PM MST",
+        contacts: {
+          pastoral: "PastorSteve@elccmt.org",
+          administrative: "Admin@elccmt.org",
+          techSupport: "406.306.4060",
+          facebook: "@ELCC613",
+          youtube: "@ELCCmt",
+          websites: ["ELCCmt.org", "CalledToBeMen.org"]
+        },
+        location: "1304 Central Ave, Billings, MT 59102",
+        faq: [
+          {
+            q: "How do I install this app on my phone without a browser URL bar?",
+            a: "Open the link in Safari (iPhone) or Chrome (Android), tap Share or the menu icon, and choose Add to Home Screen."
+          },
+          {
+            q: "How do volunteer threads and notifications work?",
+            a: "Once you volunteer for a specific duty on the Volunteer tab, you can post and reply in that duty's thread and receive notifications for that duty."
+          }
+        ]
+      },
+      donations: [
+        {
+          id: "tithely",
+          name: "Tithe.ly",
+          handle: "Tree of Life Fellowship (ELCCmt)",
+          url: "https://tithe.ly",
+          memo: "Include your name or 'Tithe / Offering' in the memo.",
+          visible: true
+        },
+        {
+          id: "paypal",
+          name: "PayPal",
+          handle: "@ELCCmt",
+          url: "https://paypal.me",
+          memo: "Select Friends & Family or add offering note.",
+          visible: true
+        },
+        {
+          id: "venmo",
+          name: "Venmo",
+          handle: "@ELCCmt",
+          url: "https://venmo.com",
+          memo: "Add 'Tree of Life Offering' in the payment note.",
+          visible: true
+        },
+        {
+          id: "cashapp",
+          name: "Cash App",
+          handle: "$ELCCmt",
+          url: "https://cash.app",
+          memo: "Include your name and purpose in the note.",
+          visible: true
+        },
+        {
+          id: "chime",
+          name: "Chime",
+          handle: "$ELCCmt",
+          url: "https://app.chime.com",
+          memo: "Add giving note with your transfer.",
+          visible: true
+        }
+      ],
+      volunteerDuties: [
+        {
+          id: "snow-removal",
+          title: "Snow Removal",
+          term: "Short-Term / Seasonal",
+          description: "Help clear walkways and entry paths around 1304 Central Ave after snowfall.",
+          volunteers: ["Steve"],
+          threads: [
+            {
+              id: "vt-1",
+              author: "Steve",
+              text: "Shovels and ice melt are stored by the side entrance before Wednesday study.",
+              createdAt: "Today",
+              replies: []
+            }
+          ]
+        },
+        {
+          id: "greeters",
+          title: "Greeters (Sermon Notes)",
+          term: "Long-Term",
+          description: "Welcome attendees warmly and hand out printed sermon notes as people arrive.",
+          volunteers: [],
+          threads: []
+        },
+        {
+          id: "scripture-readers",
+          title: "Scripture Readers",
+          term: "Long-Term",
+          description: "Read assigned Torah and Scripture passages clearly during service.",
+          volunteers: [],
+          threads: []
+        },
+        {
+          id: "childrens-ministry",
+          title: "Children's Ministry",
+          term: "Long-Term",
+          description: "Assist with safe, engaging Bible and Torah lessons for children.",
+          volunteers: [],
+          threads: []
+        }
+      ],
+      prayers: [
+        {
+          id: "p-1",
+          author: "Anonymous",
+          isAnonymous: true,
+          text: "Praying for wisdom, peace, and strength for our families this week.",
+          createdAt: "Today",
+          replies: [
+            { id: "pr-1", author: "Pastor Steve", text: "Standing in agreement with you in prayer.", createdAt: "Today" }
+          ]
+        }
+      ],
+      events: [
+        {
+          id: "ev-1",
+          title: "Wednesday Night Torah Study",
+          dateTime: "Wednesdays at 6:30 PM MST",
+          location: "1304 Central Ave, Billings, MT 59102",
+          description: "Weekly study and fellowship. For volunteering, use the Volunteer tab.",
+          messages: [
+            { id: "em-1", author: "Admin", text: "Welcome to the event chat! Drop questions about study materials here.", createdAt: "Today" }
+          ]
+        }
+      ],
+      communityPosts: [
+        {
+          id: "c-1",
+          author: "ELCC Fellowship",
+          title: "Midweek Scripture & Fellowship Thread",
+          text: "Share encouragement, study notes, or fellowship updates here.",
+          createdAt: "Today",
+          replies: []
+        }
+      ],
+      live: {
+        isLive: false,
+        title: "Tree of Life Fellowship Live Broadcast",
+        youtubeChannelHandle: "@ELCCmt",
+        youtubeEmbedUrl: "",
+        announcement: "Live broadcasts automatically appear here when active."
+      },
+      users: [
+        { username: "PastorSteve", password: "ChangeMe123", blocked: false }
+      ],
+      blockedTerms: [
+        "fuck", "shit", "bitch", "asshole", "bastard", "dick", "cunt", "whore", "slut",
+        "nigger", "nigga", "faggot", "fag", "kike", "spic", "wetback", "chink", "retard"
+      ],
+      updatedAt: Date.now()
+    };
+
+    let state = loadInitialState();
+    let session = loadInitialSession();
+    let activeTab = state.tabs.find(t => t.visible)?.id || "home";
+    let isAdminUnlocked = session.isAdmin || false;
+    let adminSection = "donations";
+    let showQrModal = false;
+    let showAuthModal = false;
+    let toastMessage = "";
+    let toastTimer = null;
+    let db = null;
+    let isCloudConnected = false;
+    let suppressNextSnapshot = false;
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return mergeDeep(structuredClone(DEFAULT_STATE), parsed);
+        }
+      } catch (e) {}
+      return structuredClone(DEFAULT_STATE);
+    }
+
+    function loadInitialSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SESSION_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { username: "", isAdmin: false, subscribedThreads: [] };
+    }
+
+    function saveSession() {
+      localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(session));
+    }
+
+    function mergeDeep(target, source) {
+      if (!source || typeof source !== "object") return target;
+      for (const key of Object.keys(source)) {
+        if (Array.isArray(source[key])) {
+          target[key] = source[key];
+        } else if (source[key] && typeof source[key] === "object") {
+          target[key] = mergeDeep(target[key] || {}, source[key]);
+        } else if (source[key] !== undefined) {
+          target[key] = source[key];
+        }
+      }
+      return target;
+    }
+
+    function showToast(msg) {
+      toastMessage = msg;
+      render();
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastMessage = "";
+        render();
+      }, 3200);
+    }
+
+    function containsBlockedLanguage(text) {
+      if (!text) return false;
+      const lower = String(text).toLowerCase();
+      return (state.blockedTerms || []).some(term => {
+        const clean = String(term || "").trim().toLowerCase();
+        return clean && lower.includes(clean);
+      });
+    }
+
+    function getActiveFirebaseConfig() {
+      try {
+        const customRaw = localStorage.getItem(STORAGE_CUSTOM_FB_KEY);
+        if (customRaw) {
+          const parsed = JSON.parse(customRaw);
+          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_FIREBASE_CONFIG;
+    }
+
+    async function persistState(pushToCloud = true) {
+      state.updatedAt = Date.now();
+      localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state));
+      applyTheme();
+
+      if (pushToCloud && db && isCloudConnected) {
+        try {
+          suppressNextSnapshot = true;
+          await setDoc(doc(db, FIRESTORE_DOC_PATH[0], FIRESTORE_DOC_PATH[1]), {
+            stateJson: JSON.stringify(state),
+            updatedAt: state.updatedAt
+          });
+        } catch (err) {
+          suppressNextSnapshot = false;
+          console.warn("Firestore write notice:", err.message);
+        }
+      }
+    }
+
+    function initRealtimeSync() {
+      const cfg = getActiveFirebaseConfig();
+      if (!cfg || !cfg.apiKey || !cfg.projectId) {
+        isCloudConnected = false;
+        return;
+      }
+
+      try {
+        const fbApp = initializeApp(cfg, "tree-of-life-app-instance");
+        db = getFirestore(fbApp);
+        const docRef = doc(db, FIRESTORE_DOC_PATH[0], FIRESTORE_DOC_PATH[1]);
+
+        onSnapshot(
+          docRef,
+          (snap) => {
+            isCloudConnected = true;
+            if (suppressNextSnapshot) {
+              suppressNextSnapshot = false;
+              render();
+              return;
+            }
+            if (snap.exists()) {
+              const data = snap.data();
+              if (data && data.stateJson) {
+                try {
+                  const remoteState = JSON.parse(data.stateJson);
+                  if (!remoteState.updatedAt || remoteState.updatedAt >= (state.updatedAt || 0)) {
+                    state = mergeDeep(structuredClone(DEFAULT_STATE), remoteState);
+                    localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state));
+                    applyTheme();
+                  }
+                } catch (e) {}
+              }
+            }
+            render();
+          },
+          (err) => {
+            isCloudConnected = false;
+            console.warn("Firestore snapshot notice:", err.message);
+            render();
+          }
+        );
+      } catch (err) {
+        isCloudConnected = false;
+        console.warn("Firebase init notice:", err.message);
+      }
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      root.style.setProperty("--bg-primary", state.theme.primaryBg || "#071326");
+      root.style.setProperty("--bg-card", state.theme.cardBg || "#12284d");
+      root.style.setProperty("--gold-primary", state.theme.goldColor || "#d4af37");
+      document.title = `${state.theme.appTitle || "Tree of Life Fellowship"} — ELCCmt`;
+    }
+
+    function currentActorName(fallback = "Member") {
+      if (isAdminUnlocked) return "Admin";
+      return session.username ? session.username : fallback;
+    }
+
+    function getYoutubeEmbedSrc() {
+      const raw = (state.live.youtubeEmbedUrl || "").trim();
+      if (raw) {
+        const watchMatch = raw.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
+        if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}?autoplay=1`;
+        const shortMatch = raw.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
+        if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}?autoplay=1`;
+        return raw;
+      }
+      const handle = (state.live.youtubeChannelHandle || "@ELCCmt").replace(/^@/, "");
+      return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(handle)}&autoplay=1`;
+    }
+
+    function removeWhiteBackgroundFromFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width;
+            canvas.height = img.height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0);
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+              const r = d[i], g = d[i + 1], b = d[i + 2];
+              if (r > 235 && g > 235 && b > 235) {
+                d[i + 3] = 0;
+              }
+            }
+            ctx.putImageData(imgData, 0, 0);
+            resolve(canvas.toDataURL("image/png"));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // RENDER ENGINE
+    // =========================================================================
+    function render() {
+      applyTheme();
+      const visibleTabs = state.tabs.filter(t => t.visible);
+      if (!isAdminUnlocked && !visibleTabs.some(t => t.id === activeTab)) {
+        activeTab = visibleTabs[0]?.id || "home";
+      }
+
+      const appEl = document.getElementById("app");
+      appEl.innerHTML = `
+        <header class="top-header">
+          <div class="brand-left">
+            <img class="brand-logo" src="${escapeHtml(state.theme.logoUrl || DEFAULT_LOGO_SVG)}" alt="Logo" />
+            <div class="brand-titles">
+              <div class="brand-title">${escapeHtml(state.theme.appTitle)}</div>
+              <div class="brand-subtitle">
+                <span>${escapeHtml(session.username ? "Signed in: " + session.username : "Guest Mode")}</span>
+                <span class="sync-pill ${isCloudConnected ? "live" : ""}">
+                  <span class="sync-dot"></span>
+                  ${isCloudConnected ? "Live Sync" : "Local / Ready"}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="icon-btn" id="btn-qr" title="QR Code & Install">📱</button>
+            <button class="icon-btn" id="btn-user" title="Sign In / Settings">👤</button>
+            <button class="icon-btn ${isAdminUnlocked ? "admin-active" : ""}" id="btn-admin" title="Admin Control Center">🛡️</button>
+          </div>
+        </header>
+
+        ${toastMessage ? `<div class="toast-bar">${escapeHtml(toastMessage)}</div>` : ""}
+
+        ${state.live.isLive ? `
+          <div class="live-alert-banner">
+            <div>
+              <span class="live-badge">LIVE NOW</span>
+              <strong style="margin-left:6px;">${escapeHtml(state.live.title)}</strong>
+            </div>
+            <button class="btn btn-sm btn-gold" id="btn-jump-live">Watch</button>
+          </div>
+        ` : ""}
+
+        <main class="main-content" id="main-content">
+          ${isAdminUnlocked && activeTab === "__admin__" ? renderAdminPanel() : renderTabContent(activeTab)}
+        </main>
+
+        <nav class="bottom-nav">
+          ${visibleTabs.map(tab => `
+            <button class="nav-item ${!isAdminUnlocked && activeTab === tab.id ? "active" : ""}" data-tab="${escapeHtml(tab.id)}">
+              <span>${escapeHtml(tab.icon || "•")}</span>
+              <span>${escapeHtml(tab.label)}</span>
+            </button>
+          `).join("")}
+          ${isAdminUnlocked ? `
+            <button class="nav-item ${activeTab === "__admin__" ? "active" : ""}" data-tab="__admin__">
+              <span>⚙️</span>
+              <span>Admin</span>
+            </button>
+          ` : ""}
+        </nav>
+
+        ${showQrModal ? renderQrModal() : ""}
+        ${showAuthModal ? renderAuthModal() : ""}
+      `;
+
+      bindEvents();
+    }
+
+    function renderTabContent(tabId) {
+      if (tabId === "home") return renderHomeTab();
+      if (tabId === "prayer") return renderPrayerTab();
+      if (tabId === "donate") return renderDonateTab();
+      if (tabId === "volunteer") return renderVolunteerTab();
+      if (tabId === "events") return renderEventsTab();
+      if (tabId === "community") return renderCommunityTab();
+      if (tabId === "live") return renderLiveTab();
+
+      const customText = state.customTabSections?.[tabId]?.body || "Custom fellowship section.";
+      const customTab = state.tabs.find(t => t.id === tabId);
+      return `
+        <section class="card">
+          <h2 class="card-title">${escapeHtml(customTab?.label || tabId)}</h2>
+          <p class="muted" style="margin-top:8px; white-space:pre-line;">${escapeHtml(customText)}</p>
+        </section>
+      `;
+    }
+
+    function renderHomeTab() {
+      const h = state.homeInfo;
+      return `
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Announcements</h2>
+            <span class="tag">ELCCmt</span>
+          </div>
+          ${(h.announcements || []).map(a => `<p class="muted" style="margin:6px 0;">• ${escapeHtml(a)}</p>`).join("")}
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Hours & Location</h2>
+          <p class="muted" style="margin:8px 0 4px;"><strong>Hours:</strong> ${escapeHtml(h.hours)}</p>
+          <p class="muted" style="margin:0;"><strong>Location:</strong> ${escapeHtml(h.location)}</p>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Contact & Channels</h2>
+          <p class="muted" style="margin:6px 0;"><strong>Pastoral:</strong> ${escapeHtml(h.contacts.pastoral)}</p>
+          <p class="muted" style="margin:6px 0;"><strong>Administrative:</strong> ${escapeHtml(h.contacts.administrative)}</p>
+          <p class="muted" style="margin:6px 0;"><strong>Tech Support:</strong> ${escapeHtml(h.contacts.techSupport)}</p>
+          <p class="muted" style="margin:6px 0;"><strong>Facebook:</strong> ${escapeHtml(h.contacts.facebook)} • <strong>YouTube:</strong> ${escapeHtml(h.contacts.youtube)}</p>
+          <p class="muted" style="margin:6px 0;"><strong>Websites:</strong> ${(h.contacts.websites || []).map(escapeHtml).join(" • ")}</p>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Personal Settings</h2>
+          <p class="muted">Status: <strong>${escapeHtml(session.username ? "Signed in as " + session.username : "Signed out (Guest)")}</strong></p>
+          <div class="row-actions" style="margin-top:8px;">
+            <button class="btn btn-sm btn-gold" id="home-open-auth">${session.username ? "Account / Sign Out" : "Sign In / Create Login"}</button>
+            <button class="btn btn-sm" id="home-open-qr">QR Code & App Install</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">FAQ</h2>
+          ${(h.faq || []).map(item => `
+            <div class="thread-box">
+              <div style="font-weight:700; color:var(--gold-light); font-size:0.88rem;">${escapeHtml(item.q)}</div>
+              <div class="muted" style="margin-top:4px;">${escapeHtml(item.a)}</div>
+            </div>
+          `).join("")}
+        </section>
+      `;
+    }
+
+    function renderPrayerTab() {
+      return `
+        <section class="card">
+          <h2 class="card-title">Prayer Wall</h2>
+          <p class="muted" style="margin:6px 0 12px;">Post a prayer request anonymously or with your name. You receive notifications only for prayer requests you post or threads you reply to.</p>
+          <label for="prayer-text">Your Prayer Request</label>
+          <textarea id="prayer-text" placeholder="Share what you'd like the fellowship to pray for..."></textarea>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="prayer-anon" />
+            <span>Post anonymously</span>
+          </label>
+          <button class="btn btn-gold" id="btn-post-prayer">Submit Prayer Request</button>
+        </section>
+
+        ${(state.prayers || []).map(p => `
+          <section class="card" data-prayer-id="${escapeHtml(p.id)}">
+            <div class="thread-meta">
+              <strong>${escapeHtml(p.isAnonymous ? "Anonymous" : p.author)}</strong>
+              <span>${escapeHtml(p.createdAt || "")}</span>
+            </div>
+            <p class="muted" style="margin:4px 0 10px; color:var(--text-primary);">${escapeHtml(p.text)}</p>
+            ${(p.replies || []).map(r => `
+              <div class="reply-item">
+                <strong style="color:var(--gold-light);">${escapeHtml(r.author)}:</strong> ${escapeHtml(r.text)}
+              </div>
+            `).join("")}
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <input type="text" class="prayer-reply-input" placeholder="Reply to this prayer..." style="margin-bottom:0;" />
+              <button class="btn btn-sm btn-gold btn-prayer-reply">Reply</button>
+            </div>
+          </section>
+        `).join("")}
+      `;
+    }
+
+    function renderDonateTab() {
+      const visibleDonations = (state.donations || []).filter(d => d.visible !== false);
+      return `
+        <section class="card">
+          <h2 class="card-title">Give & Support</h2>
+          <p class="muted" style="margin:6px 0 0;">Choose a giving platform below. Copy the account handle or open the direct link.</p>
+        </section>
+
+        ${visibleDonations.map(d => `
+          <section class="card">
+            <div class="card-header">
+              <h3 class="card-title" style="font-size:0.95rem;">${escapeHtml(d.name)}</h3>
+              <span class="tag">Active</span>
+            </div>
+            <p class="muted" style="margin:4px 0;"><strong>Account / Handle:</strong> ${escapeHtml(d.handle || "Not set")}</p>
+            ${d.memo ? `<p class="small" style="margin:4px 0 10px;">${escapeHtml(d.memo)}</p>` : ""}
+            <div class="row-actions">
+              <button class="btn btn-sm btn-copy-handle" data-handle="${escapeHtml(d.handle || "")}">Copy Handle</button>
+              ${d.url ? `<a class="btn btn-sm btn-gold" href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer">Open ${escapeHtml(d.name)}</a>` : ""}
+            </div>
+          </section>
+        `).join("")}
+      `;
+    }
+
+    function renderVolunteerTab() {
+      const actor = currentActorName("");
+      return `
+        <section class="card">
+          <h2 class="card-title">Volunteer Duties</h2>
+          <p class="muted" style="margin:6px 0 12px;">Select a long-term or short-term duty below. Once volunteered, you can post and reply in that duty's thread and receive notifications for that duty.</p>
+          <label for="volunteer-select">Choose Volunteer Duty</label>
+          <select id="volunteer-select">
+            ${(state.volunteerDuties || []).map(d => `
+              <option value="${escapeHtml(d.id)}">${escapeHtml(d.title)} (${escapeHtml(d.term)})</option>
+            `).join("")}
+          </select>
+          <button class="btn btn-gold" id="btn-join-duty">Volunteer for Selected Duty</button>
+        </section>
+
+        ${(state.volunteerDuties || []).map(duty => {
+          const isVol = isAdminUnlocked || (actor && (duty.volunteers || []).includes(actor));
+          return `
+            <section class="card" data-duty-id="${escapeHtml(duty.id)}">
+              <div class="card-header">
+                <h3 class="card-title" style="font-size:0.95rem;">${escapeHtml(duty.title)}</h3>
+                <span class="tag">${escapeHtml(duty.term)}</span>
+              </div>
+              <p class="muted" style="margin:4px 0 8px;">${escapeHtml(duty.description)}</p>
+              <p class="small" style="margin:0 0 10px;"><strong>Volunteers:</strong> ${(duty.volunteers || []).length ? duty.volunteers.map(escapeHtml).join(", ") : "None yet"}</p>
+
+              ${isVol ? `
+                <div style="margin-bottom:10px;">
+                  <input type="text" class="duty-post-input" placeholder="Post an update for ${escapeHtml(duty.title)}..." style="margin-bottom:6px;" />
+                  <button class="btn btn-sm btn-gold btn-duty-post">Post to Duty Thread</button>
+                </div>
+                ${(duty.threads || []).map(t => `
+                  <div class="thread-box" data-thread-id="${escapeHtml(t.id)}">
+                    <div class="thread-meta">
+                      <strong>${escapeHtml(t.author)}</strong>
+                      <span>${escapeHtml(t.createdAt || "")}</span>
+                    </div>
+                    <div style="font-size:0.86rem;">${escapeHtml(t.text)}</div>
+                    ${(t.replies || []).map(r => `
+                      <div class="reply-item">
+                        <strong style="color:var(--gold-light);">${escapeHtml(r.author)}:</strong> ${escapeHtml(r.text)}
+                      </div>
+                    `).join("")}
+                    <div style="margin-top:8px; display:flex; gap:6px;">
+                      <input type="text" class="duty-reply-input" placeholder="Reply..." style="margin-bottom:0;" />
+                      <button class="btn btn-sm btn-duty-reply">Reply</button>
+                    </div>
+                  </div>
+                `).join("")}
+              ` : `
+                <div class="small" style="padding:8px 10px; border-radius:8px; background:rgba(7,19,38,0.55);">
+                  Volunteer for <strong>${escapeHtml(duty.title)}</strong> above to read and post in this duty's thread.
+                </div>
+              `}
+            </section>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderEventsTab() {
+      return `
+        <section class="card">
+          <h2 class="card-title">Fellowship Events</h2>
+          <p class="muted" style="margin:6px 0 0;">Join event chat threads below. For volunteering, use the Volunteer tab so duties stay separate.</p>
+        </section>
+
+        ${(state.events || []).map(ev => `
+          <section class="card" data-event-id="${escapeHtml(ev.id)}">
+            <div class="card-header">
+              <h3 class="card-title" style="font-size:0.95rem;">${escapeHtml(ev.title)}</h3>
+              <span class="tag">${escapeHtml(ev.dateTime || "Event")}</span>
+            </div>
+            ${ev.location ? `<p class="small" style="margin:0 0 4px;"><strong>Location:</strong> ${escapeHtml(ev.location)}</p>` : ""}
+            <p class="muted" style="margin:4px 0 10px;">${escapeHtml(ev.description || "")}</p>
+
+            ${(ev.messages || []).map(m => `
+              <div class="reply-item">
+                <strong style="color:var(--gold-light);">${escapeHtml(m.author)}:</strong> ${escapeHtml(m.text)}
+              </div>
+            `).join("")}
+
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <input type="text" class="event-msg-input" placeholder="Message event chat..." style="margin-bottom:0;" />
+              <button class="btn btn-sm btn-gold btn-event-send">Send</button>
+            </div>
+          </section>
+        `).join("")}
+      `;
+    }
+
+    function renderCommunityTab() {
+      return `
+        <section class="card">
+          <h2 class="card-title">Community & Bible Study</h2>
+          <p class="muted" style="margin:6px 0 12px;">Start a fellowship or Bible study thread. Notifications apply to the specific thread you post or reply in.</p>
+          <label for="comm-title">Thread Topic</label>
+          <input type="text" id="comm-title" placeholder="e.g., Weekly Torah & Scripture Notes" />
+          <label for="comm-text">Message</label>
+          <textarea id="comm-text" placeholder="Share a thought, verse, or question..."></textarea>
+          <button class="btn btn-gold" id="btn-create-comm">Start Thread</button>
+        </section>
+
+        ${(state.communityPosts || []).map(post => `
+          <section class="card" data-comm-id="${escapeHtml(post.id)}">
+            <div class="thread-meta">
+              <strong>${escapeHtml(post.author)}</strong>
+              <span>${escapeHtml(post.createdAt || "")}</span>
+            </div>
+            <h3 style="margin:0 0 6px; font-size:0.95rem; color:var(--gold-light);">${escapeHtml(post.title)}</h3>
+            <p class="muted" style="margin:0 0 10px; color:var(--text-primary);">${escapeHtml(post.text)}</p>
+            ${(post.replies || []).map(r => `
+              <div class="reply-item">
+                <strong style="color:var(--gold-light);">${escapeHtml(r.author)}:</strong> ${escapeHtml(r.text)}
+              </div>
+            `).join("")}
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <input type="text" class="comm-reply-input" placeholder="Reply to thread..." style="margin-bottom:0;" />
+              <button class="btn btn-sm btn-gold btn-comm-reply">Reply</button>
+            </div>
+          </section>
+        `).join("")}
+      `;
+    }
+
+    function renderLiveTab() {
+      const embedSrc = getYoutubeEmbedSrc();
+      return `
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Live Broadcast</h2>
+            <span class="tag">${state.live.isLive ? "LIVE" : "CHANNEL"}</span>
+          </div>
+          <p class="muted" style="margin:0 0 10px;">${escapeHtml(state.live.title)} • Channel: <strong>${escapeHtml(state.live.youtubeChannelHandle || "@ELCCmt")}</strong></p>
+          <div style="position:relative; width:100%; padding-bottom:56.25%; border-radius:12px; overflow:hidden; border:1px solid var(--border-gold); background:#000;">
+            <iframe
+              src="${escapeHtml(embedSrc)}"
+              title="YouTube Live Broadcast"
+              style="position:absolute; inset:0; width:100%; height:100%; border:0;"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="small" style="margin-top:10px;">${escapeHtml(state.live.announcement || "")}</p>
+        </section>
+      `;
+    }
+
+    function renderAdminPanel() {
+      return `
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Admin Control Center</h2>
+            <button class="btn btn-sm btn-danger" id="btn-lock-admin">Lock Admin</button>
+          </div>
+          <div class="admin-tabs-bar">
+            <button class="btn btn-sm ${adminSection === "donations" ? "btn-gold" : ""}" data-admin-sec="donations">Donations</button>
+            <button class="btn btn-sm ${adminSection === "tabs" ? "btn-gold" : ""}" data-admin-sec="tabs">Tabs & Theme</button>
+            <button class="btn btn-sm ${adminSection === "content" ? "btn-gold" : ""}" data-admin-sec="content">Content & Live</button>
+            <button class="btn btn-sm ${adminSection === "users" ? "btn-gold" : ""}" data-admin-sec="users">Users & Filter</button>
+          </div>
+
+          ${adminSection === "donations" ? renderAdminDonations() : ""}
+          ${adminSection === "tabs" ? renderAdminTabsAndTheme() : ""}
+          ${adminSection === "content" ? renderAdminContentAndLive() : ""}
+          ${adminSection === "users" ? renderAdminUsersAndFilter() : ""}
+        </section>
+      `;
+    }
+
+    function renderAdminDonations() {
+      return `
+        <div>
+          <h3 style="color:var(--gold-light); font-size:0.92rem; margin:0 0 10px;">Donation Platforms & Routing</h3>
+          ${(state.donations || []).map((d, idx) => `
+            <div class="thread-box" data-don-index="${idx}">
+              <div class="row-actions" style="justify-content:space-between; margin-bottom:8px;">
+                <strong>#${idx + 1} ${escapeHtml(d.name)}</strong>
+                <div class="row-actions">
+                  <button class="btn btn-sm btn-don-up">↑</button>
+                  <button class="btn btn-sm btn-don-down">↓</button>
+                  <button class="btn btn-sm btn-danger btn-don-del">Delete</button>
+                </div>
+              </div>
+              <label>Platform Name</label>
+              <input type="text" class="don-name" value="${escapeHtml(d.name)}" />
+              <label>Account Handle / Tag / Routing Info</label>
+              <input type="text" class="don-handle" value="${escapeHtml(d.handle || "")}" />
+              <label>Direct Payment Link (URL)</label>
+              <input type="url" class="don-url" value="${escapeHtml(d.url || "")}" />
+              <label>Memo / Giving Note</label>
+              <input type="text" class="don-memo" value="${escapeHtml(d.memo || "")}" />
+              <label class="checkbox-inline">
+                <input type="checkbox" class="don-visible" ${d.visible !== false ? "checked" : ""} />
+                <span>Show on Donate tab</span>
+              </label>
+            </div>
+          `).join("")}
+          <div class="row-actions">
+            <button class="btn btn-sm" id="btn-add-donation">+ Add Platform</button>
+            <button class="btn btn-sm btn-gold" id="btn-save-donations">Save & Sync Donations</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminTabsAndTheme() {
+      return `
+        <div>
+          <h3 style="color:var(--gold-light); font-size:0.92rem; margin:0 0 10px;">Brand Colors & Tree of Life Logo</h3>
+          <label>App Title</label>
+          <input type="text" id="adm-app-title" value="${escapeHtml(state.theme.appTitle)}" />
+          <label>Tagline</label>
+          <input type="text" id="adm-tagline" value="${escapeHtml(state.theme.tagline)}" />
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <div>
+              <label>Navy BG</label>
+              <input type="color" id="adm-bg-primary" value="${escapeHtml(state.theme.primaryBg)}" />
+            </div>
+            <div>
+              <label>Card Navy</label>
+              <input type="color" id="adm-bg-card" value="${escapeHtml(state.theme.cardBg)}" />
+            </div>
+            <div>
+              <label>Gold Accent</label>
+              <input type="color" id="adm-gold" value="${escapeHtml(state.theme.goldColor)}" />
+            </div>
+          </div>
+          <label>Upload Logo (Auto-removes white background)</label>
+          <input type="file" id="adm-logo-file" accept="image/*" style="margin-bottom:10px;" />
+          <button class="btn btn-sm btn-gold" id="btn-save-theme" style="margin-bottom:14px;">Save Theme</button>
+
+          <h3 style="color:var(--gold-light); font-size:0.92rem; margin:8px 0;">Tabs</h3>
+          ${(state.tabs || []).map((t, idx) => `
+            <div class="thread-box" data-tab-idx="${idx}">
+              <div class="row-actions" style="justify-content:space-between;">
+                <input type="text" class="adm-tab-label" value="${escapeHtml(t.label)}" style="width:140px; margin-bottom:0;" />
+                <label class="checkbox-inline" style="margin-bottom:0;">
+                  <input type="checkbox" class="adm-tab-vis" ${t.visible ? "checked" : ""} />
+                  <span>Visible</span>
+                </label>
+                <button class="btn btn-sm btn-danger btn-tab-del">Remove</button>
+              </div>
+            </div>
+          `).join("")}
+          <label style="margin-top:8px;">New Custom Tab Name</label>
+          <input type="text" id="adm-new-tab-name" placeholder="e.g., Study Guide" />
+          <label>New Custom Tab Text</label>
+          <textarea id="adm-new-tab-body" placeholder="Content for this new tab..."></textarea>
+          <div class="row-actions">
+            <button class="btn btn-sm" id="btn-add-tab">+ Add Tab</button>
+            <button class="btn btn-sm btn-gold" id="btn-save-tabs">Save Tabs</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminContentAndLive() {
+      return `
+        <div>
+          <h3 style="color:var(--gold-light); font-size:0.92rem; margin:0 0 10px;">Live Broadcast & Alert</h3>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="adm-is-live" ${state.live.isLive ? "checked" : ""} />
+            <span>Broadcast is LIVE right now (shows banner to all users)</span>
+          </label>
+          <label>Live Stream Title</label>
+          <input type="text" id="adm-live-title" value="${escapeHtml(state.live.title || "")}" />
+          <label>YouTube Channel Handle</label>
+          <input type="text" id="adm-live-handle" value="${escapeHtml(state.live.youtubeChannelHandle || "@ELCCmt")}" />
+          <label>Optional Specific YouTube Stream URL</label>
+          <input type="url" id="adm-live-url" value="${escapeHtml(state.live.youtubeEmbedUrl || "")}" />
+          <button class="btn btn-sm btn-gold" id="btn-save-live" style="margin-bottom:14px;">Update Live Status</button>
+
+          <h3 style="color:var(--gold-light); font-size:0.92rem; margin:8px 0;">Add New Event</h3>
+          <label>Event Title</label>
+          <input type="text" id="adm-ev-title" placeholder="Shabbat / Fellowship Gathering" />
+          <label>Date & Time</label>
+          <input type="text" id="adm-ev-time" placeholder="Saturday 10:00 AM MST" />
+          <label>Description</label>
+          <textarea id="adm-ev-desc" placeholder="Event details..."></textarea>
+          <button class="btn btn-sm btn-gold" id="btn-add-event" style="margin-bottom:14px;">Publish Event</button>
+
+          <h3 style="color:var(--gold-light); font-size:0.92rem; margin:8px 0;">Add New Volunteer Duty</h3>
+          <label>Duty Title</label>
+          <input type="text" id="adm-vol-title" placeholder="Audio / AV Tech" />
+          <label>Term</label>
+          <input type="text" id="adm-vol-term" placeholder="Long-Term or Short-Term" />
+          <label>Description</label>
+          <textarea id="adm-vol-desc" placeholder="Duty details..."></textarea>
+          <button class="btn btn-sm btn-gold" id="btn-add-duty">Add Duty</button>
+        </div>
+      `;
+    }
+
+    function renderAdminUsersAndFilter() {
+      return `
+        <div>
+          <h3 style="color:var(--gold-light); font-size:0.92rem; margin:0 0 10px;">Registered Users</h3>
+          ${(state.users || []).map((u, idx) => `
+            <div class="thread-box" data-user-idx="${idx}">
+              <div style="font-weight:700; color:var(--gold-light);">${escapeHtml(u.username)} ${u.blocked ? '<span class="tag">BLOCKED</span>' : ""}</div>
+              <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                <input type="text" class="adm-user-pw" value="${escapeHtml(u.password || "")}" placeholder="New password" style="width:150px; margin-bottom:0;" />
+                <button class="btn btn-sm btn-user-pw">Update PW</button>
+                <button class="btn btn-sm btn-user-block">${u.blocked ? "Unblock" : "Block"}</button>
+                <button class="btn btn-sm btn-danger btn-user-del">Delete</button>
+              </div>
+            </div>
+          `).join("")}
+
+          <h3 style="color:var(--gold-light); font-size:0.92rem; margin:14px 0 8px;">Profanity & Hate Speech Filter Terms</h3>
+          <label>Blocked Terms (comma-separated)</label>
+          <textarea id="adm-blocked-terms">${escapeHtml((state.blockedTerms || []).join(", "))}</textarea>
+          <button class="btn btn-sm btn-gold" id="btn-save-filter">Save Filter Terms</button>
+        </div>
+      `;
+    }
+
+    function renderQrModal() {
+      const shareUrl = window.location.href;
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shareUrl)}`;
+      return `
+        <div class="modal-backdrop" id="qr-backdrop">
+          <div class="modal-card">
+            <div class="card-header">
+              <h3 class="card-title">QR Code & Install</h3>
+              <button class="btn btn-sm" id="close-qr">Close</button>
+            </div>
+            <div style="text-align:center; margin:10px 0;">
+              <img src="${escapeHtml(qrSrc)}" alt="QR Code" style="width:200px; height:200px; border-radius:12px; border:2px solid var(--gold-primary);" />
+            </div>
+            <p class="muted">Scan with a phone camera to open the app, then tap <strong>Share / Menu &rarr; Add to Home Screen</strong> to keep the icon on the phone without a URL bar.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAuthModal() {
+      return `
+        <div class="modal-backdrop" id="auth-backdrop">
+          <div class="modal-card">
+            <div class="card-header">
+              <h3 class="card-title">Member Sign In / Sign Up</h3>
+              <button class="btn btn-sm" id="close-auth">Close</button>
+            </div>
+            ${session.username ? `
+              <p class="muted">Currently signed in as <strong>${escapeHtml(session.username)}</strong>.</p>
+              <button class="btn btn-danger" id="btn-logout-user">Log Out</button>
+            ` : `
+              <label for="auth-user">Name / Username</label>
+              <input type="text" id="auth-user" placeholder="Enter your name" />
+              <label for="auth-pass">Password</label>
+              <input type="password" id="auth-pass" placeholder="Create or enter password" />
+              <button class="btn btn-gold" id="btn-submit-auth">Sign In / Register</button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS
+    // =========================================================================
+    function bindEvents() {
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          render();
+        });
+      });
+
+      document.getElementById("btn-qr")?.addEventListener("click", () => {
+        showQrModal = true;
+        render();
+      });
+      document.getElementById("close-qr")?.addEventListener("click", () => {
+        showQrModal = false;
+        render();
+      });
+      document.getElementById("qr-backdrop")?.addEventListener("click", (e) => {
+        if (e.target.id === "qr-backdrop") {
+          showQrModal = false;
+          render();
+        }
+      });
+
+      document.getElementById("btn-user")?.addEventListener("click", () => {
+        showAuthModal = true;
+        render();
+      });
+      document.getElementById("close-auth")?.addEventListener("click", () => {
+        showAuthModal = false;
+        render();
+      });
+      document.getElementById("auth-backdrop")?.addEventListener("click", (e) => {
+        if (e.target.id === "auth-backdrop") {
+          showAuthModal = false;
+          render();
+        }
+      });
+
+      document.getElementById("btn-admin")?.addEventListener("click", () => {
+        if (isAdminUnlocked) {
+          activeTab = "__admin__";
+          render();
+          return;
+        }
+        const pw = prompt("Enter Admin Password:");
+        if (pw === ADMIN_PASSWORD) {
+          isAdminUnlocked = true;
+          session.isAdmin = true;
+          saveSession();
+          activeTab = "__admin__";
+          showToast("Admin Control Center unlocked.");
+          render();
+        } else if (pw !== null) {
+          showToast("Incorrect admin password.");
+        }
+      });
+
+      document.getElementById("btn-lock-admin")?.addEventListener("click", () => {
+        isAdminUnlocked = false;
+        session.isAdmin = false;
+        saveSession();
+        activeTab = "home";
+        render();
+      });
+
+      document.getElementById("btn-jump-live")?.addEventListener("click", () => {
+        activeTab = "live";
+        render();
+      });
+
+      document.getElementById("home-open-auth")?.addEventListener("click", () => {
+        showAuthModal = true;
+        render();
+      });
+      document.getElementById("home-open-qr")?.addEventListener("click", () => {
+        showQrModal = true;
+        render();
+      });
+
+      document.getElementById("btn-submit-auth")?.addEventListener("click", async () => {
+        const username = (document.getElementById("auth-user")?.value || "").trim();
+        const password = (document.getElementById("auth-pass")?.value || "").trim();
+        if (!username || !password) return showToast("Enter both name and password.");
+        if (containsBlockedLanguage(username)) return showToast("Name contains filtered language.");
+
+        const existing = (state.users || []).find(u => u.username.toLowerCase() === username.toLowerCase());
+        if (existing) {
+          if (existing.blocked) return showToast("This account is blocked.");
+          if (existing.password !== password) return showToast("Incorrect password for this account.");
+          session.username = existing.username;
+        } else {
+          state.users.push({ username, password, blocked: false });
+          session.username = username;
+          await persistState(true);
+        }
+        saveSession();
+        showAuthModal = false;
+        showToast(`Signed in as ${session.username}.`);
+        render();
+      });
+
+      document.getElementById("btn-logout-user")?.addEventListener("click", () => {
+        session.username = "";
+        saveSession();
+        showAuthModal = false;
+        showToast("Logged out.");
+        render();
+      });
+
+      // Prayer events
+      document.getElementById("btn-post-prayer")?.addEventListener("click", async () => {
+        const text = (document.getElementById("prayer-text")?.value || "").trim();
+        const isAnonymous = !!document.getElementById("prayer-anon")?.checked;
+        if (!text) return showToast("Enter a prayer request first.");
+        if (containsBlockedLanguage(text)) return showToast("Post blocked by content filter.");
+
+        const id = "p-" + Date.now();
+        state.prayers.unshift({
+          id,
+          author: currentActorName("Member"),
+          isAnonymous,
+          text,
+          createdAt: "Just now",
+          replies: []
+        });
+        session.subscribedThreads = Array.from(new Set([...(session.subscribedThreads || []), id]));
+        saveSession();
+        await persistState(true);
+        showToast("Prayer posted (notifications active for this request).");
+        render();
+      });
+
+      document.querySelectorAll(".btn-prayer-reply").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest("[data-prayer-id]");
+          const pid = card?.dataset.prayerId;
+          const input = card?.querySelector(".prayer-reply-input");
+          const text = (input?.value || "").trim();
+          if (!text) return;
+          if (containsBlockedLanguage(text)) return showToast("Reply blocked by content filter.");
+
+          const target = state.prayers.find(p => p.id === pid);
+          if (target) {
+            target.replies = target.replies || [];
+            target.replies.push({
+              id: "pr-" + Date.now(),
+              author: currentActorName("Member"),
+              text,
+              createdAt: "Just now"
+            });
+            session.subscribedThreads = Array.from(new Set([...(session.subscribedThreads || []), pid]));
+            saveSession();
+            await persistState(true);
+            showToast("Reply added (subscribed to this prayer thread).");
+            render();
+          }
+        });
+      });
+
+      // Donate copy
+      document.querySelectorAll(".btn-copy-handle").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const h = btn.dataset.handle || "";
+          try {
+            await navigator.clipboard.writeText(h);
+            showToast(`Copied: ${h}`);
+          } catch (e) {
+            showToast(`Handle: ${h}`);
+          }
+        });
+      });
+
+      // Volunteer events
+      document.getElementById("btn-join-duty")?.addEventListener("click", async () => {
+        const actor = currentActorName("");
+        if (!actor) {
+          showAuthModal = true;
+          render();
+          return showToast("Sign in first so your volunteer duty is saved.");
+        }
+        const dutyId = document.getElementById("volunteer-select")?.value;
+        const duty = (state.volunteerDuties || []).find(d => d.id === dutyId);
+        if (duty) {
+          duty.volunteers = duty.volunteers || [];
+          if (!duty.volunteers.includes(actor)) {
+            duty.volunteers.push(actor);
+            session.subscribedThreads = Array.from(new Set([...(session.subscribedThreads || []), duty.id]));
+            saveSession();
+            await persistState(true);
+            showToast(`You volunteered for ${duty.title}.`);
+            render();
+          } else {
+            showToast(`Already signed up for ${duty.title}.`);
+          }
+        }
+      });
+
+      document.querySelectorAll(".btn-duty-post").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest("[data-duty-id]");
+          const dutyId = card?.dataset.dutyId;
+          const input = card?.querySelector(".duty-post-input");
+          const text = (input?.value || "").trim();
+          if (!text) return;
+          if (containsBlockedLanguage(text)) return showToast("Post blocked by content filter.");
+
+          const duty = state.volunteerDuties.find(d => d.id === dutyId);
+          if (duty) {
+            duty.threads = duty.threads || [];
+            duty.threads.unshift({
+              id: "vt-" + Date.now(),
+              author: currentActorName("Volunteer"),
+              text,
+              createdAt: "Just now",
+              replies: []
+            });
+            await persistState(true);
+            showToast("Posted to duty thread.");
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll(".btn-duty-reply").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest("[data-duty-id]");
+          const threadBox = btn.closest("[data-thread-id]");
+          const duty = state.volunteerDuties.find(d => d.id === card?.dataset.dutyId);
+          const thread = duty?.threads?.find(t => t.id === threadBox?.dataset.threadId);
+          const input = threadBox?.querySelector(".duty-reply-input");
+          const text = (input?.value || "").trim();
+          if (!text || !thread) return;
+          if (containsBlockedLanguage(text)) return showToast("Reply blocked by content filter.");
+
+          thread.replies = thread.replies || [];
+          thread.replies.push({
+            id: "vtr-" + Date.now(),
+            author: currentActorName("Volunteer"),
+            text,
+            createdAt: "Just now"
+          });
+          await persistState(true);
+          render();
+        });
+      });
+
+      // Event chat
+      document.querySelectorAll(".btn-event-send").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest("[data-event-id]");
+          const ev = state.events.find(e => e.id === card?.dataset.eventId);
+          const input = card?.querySelector(".event-msg-input");
+          const text = (input?.value || "").trim();
+          if (!text || !ev) return;
+          if (containsBlockedLanguage(text)) return showToast("Message blocked by content filter.");
+
+          ev.messages = ev.messages || [];
+          ev.messages.push({
+            id: "em-" + Date.now(),
+            author: currentActorName("Member"),
+            text,
+            createdAt: "Just now"
+          });
+          await persistState(true);
+          render();
+        });
+      });
+
+      // Community threads
+      document.getElementById("btn-create-comm")?.addEventListener("click", async () => {
+        const title = (document.getElementById("comm-title")?.value || "").trim();
+        const text = (document.getElementById("comm-text")?.value || "").trim();
+        if (!title || !text) return showToast("Enter a topic and message.");
+        if (containsBlockedLanguage(title) || containsBlockedLanguage(text)) {
+          return showToast("Thread blocked by content filter.");
+        }
+        const id = "c-" + Date.now();
+        state.communityPosts.unshift({
+          id,
+          author: currentActorName("Member"),
+          title,
+          text,
+          createdAt: "Just now",
+          replies: []
+        });
+        session.subscribedThreads = Array.from(new Set([...(session.subscribedThreads || []), id]));
+        saveSession();
+        await persistState(true);
+        showToast("Community thread published.");
+        render();
+      });
+
+      document.querySelectorAll(".btn-comm-reply").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest("[data-comm-id]");
+          const post = state.communityPosts.find(p => p.id === card?.dataset.commId);
+          const input = card?.querySelector(".comm-reply-input");
+          const text = (input?.value || "").trim();
+          if (!text || !post) return;
+          if (containsBlockedLanguage(text)) return showToast("Reply blocked by content filter.");
+
+          post.replies = post.replies || [];
+          post.replies.push({
+            id: "cr-" + Date.now(),
+            author: currentActorName("Member"),
+            text,
+            createdAt: "Just now"
+          });
+          session.subscribedThreads = Array.from(new Set([...(session.subscribedThreads || []), post.id]));
+          saveSession();
+          await persistState(true);
+          render();
+        });
+      });
+
+      // Admin section switching
+      document.querySelectorAll("[data-admin-sec]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          adminSection = btn.dataset.adminSec;
+          render();
+        });
+      });
+
+      // Admin Donations
+      document.getElementById("btn-add-donation")?.addEventListener("click", () => {
+        state.donations.push({
+          id: "don-" + Date.now(),
+          name: "New Giving Platform",
+          handle: "",
+          url: "",
+          memo: "",
+          visible: true
+        });
+        render();
+      });
+
+      document.querySelectorAll(".btn-don-up").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.closest("[data-don-index]").dataset.donIndex);
+          if (idx > 0) {
+            const temp = state.donations[idx - 1];
+            state.donations[idx - 1] = state.donations[idx];
+            state.donations[idx] = temp;
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll(".btn-don-down").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.closest("[data-don-index]").dataset.donIndex);
+          if (idx < state.donations.length - 1) {
+            const temp = state.donations[idx + 1];
+            state.donations[idx + 1] = state.donations[idx];
+            state.donations[idx] = temp;
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll(".btn-don-del").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.closest("[data-don-index]").dataset.donIndex);
+          state.donations.splice(idx, 1);
+          render();
+        });
+      });
+
+      document.getElementById("btn-save-donations")?.addEventListener("click", async () => {
+        const cards = document.querySelectorAll("[data-don-index]");
+        state.donations = Array.from(cards).map((box, i) => ({
+          id: state.donations[i]?.id || ("don-" + i),
+          name: box.querySelector(".don-name").value.trim() || "Giving Method",
+          handle: box.querySelector(".don-handle").value.trim(),
+          url: box.querySelector(".don-url").value.trim(),
+          memo: box.querySelector(".don-memo").value.trim(),
+          visible: !!box.querySelector(".don-visible").checked
+        }));
+        await persistState(true);
+        showToast("Donation platforms saved and synced.");
+        render();
+      });
+
+      // Admin Theme & Tabs
+      document.getElementById("btn-save-theme")?.addEventListener("click", async () => {
+        state.theme.appTitle = (document.getElementById("adm-app-title")?.value || "").trim() || state.theme.appTitle;
+        state.theme.tagline = (document.getElementById("adm-tagline")?.value || "").trim();
+        state.theme.primaryBg = document.getElementById("adm-bg-primary")?.value || state.theme.primaryBg;
+        state.theme.cardBg = document.getElementById("adm-bg-card")?.value || state.theme.cardBg;
+        state.theme.goldColor = document.getElementById("adm-gold")?.value || state.theme.goldColor;
+
+        const fileInput = document.getElementById("adm-logo-file");
+        if (fileInput && fileInput.files && fileInput.files[0]) {
+          state.theme.logoUrl = await removeWhiteBackgroundFromFile(fileInput.files[0]);
+        }
+        await persistState(true);
+        showToast("Theme & logo updated.");
+        render();
+      });
+
+      document.getElementById("btn-add-tab")?.addEventListener("click", async () => {
+        const name = (document.getElementById("adm-new-tab-name")?.value || "").trim();
+        const body = (document.getElementById("adm-new-tab-body")?.value || "").trim();
+        if (!name) return showToast("Enter a tab name.");
+        const id = "custom-" + Date.now();
+        state.tabs.push({ id, label: name, icon: "✨", visible: true });
+        state.customTabSections[id] = { body: body || "Custom fellowship content." };
+        await persistState(true);
+        showToast(`Added tab "${name}".`);
+        render();
+      });
+
+      document.querySelectorAll(".btn-tab-del").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.closest("[data-tab-idx]").dataset.tabIdx);
+          state.tabs.splice(idx, 1);
+          render();
+        });
+      });
+
+      document.getElementById("btn-save-tabs")?.addEventListener("click", async () => {
+        document.querySelectorAll("[data-tab-idx]").forEach(box => {
+          const idx = Number(box.dataset.tabIdx);
+          if (state.tabs[idx]) {
+            state.tabs[idx].label = box.querySelector(".adm-tab-label").value.trim() || state.tabs[idx].label;
+            state.tabs[idx].visible = !!box.querySelector(".adm-tab-vis").checked;
+          }
+        });
+        await persistState(true);
+        showToast("Tabs updated.");
+        render();
+      });
+
+      // Admin Content & Live
+      document.getElementById("btn-save-live")?.addEventListener("click", async () => {
+        state.live.isLive = !!document.getElementById("adm-is-live")?.checked;
+        state.live.title = (document.getElementById("adm-live-title")?.value || "").trim() || state.live.title;
+        state.live.youtubeChannelHandle = (document.getElementById("adm-live-handle")?.value || "").trim() || "@ELCCmt";
+        state.live.youtubeEmbedUrl = (document.getElementById("adm-live-url")?.value || "").trim();
+        await persistState(true);
+        showToast("Live broadcast settings updated.");
+        render();
+      });
+
+      document.getElementById("btn-add-event")?.addEventListener("click", async () => {
+        const title = (document.getElementById("adm-ev-title")?.value || "").trim();
+        const dateTime = (document.getElementById("adm-ev-time")?.value || "").trim();
+        const description = (document.getElementById("adm-ev-desc")?.value || "").trim();
+        if (!title) return showToast("Enter an event title.");
+        state.events.unshift({
+          id: "ev-" + Date.now(),
+          title,
+          dateTime,
+          location: state.homeInfo.location,
+          description,
+          messages: []
+        });
+        await persistState(true);
+        showToast("Event added.");
+        render();
+      });
+
+      document.getElementById("btn-add-duty")?.addEventListener("click", async () => {
+        const title = (document.getElementById("adm-vol-title")?.value || "").trim();
+        const term = (document.getElementById("adm-vol-term")?.value || "").trim() || "Long-Term";
+        const description = (document.getElementById("adm-vol-desc")?.value || "").trim();
+        if (!title) return showToast("Enter a duty title.");
+        state.volunteerDuties.push({
+          id: "duty-" + Date.now(),
+          title,
+          term,
+          description,
+          volunteers: [],
+          threads: []
+        });
+        await persistState(true);
+        showToast("Volunteer duty added.");
+        render();
+      });
+
+      // Admin Users & Filter
+      document.querySelectorAll(".btn-user-pw").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const box = btn.closest("[data-user-idx]");
+          const idx = Number(box.dataset.userIdx);
+          const newPw = box.querySelector(".adm-user-pw").value.trim();
+          if (newPw && state.users[idx]) {
+            state.users[idx].password = newPw;
+            await persistState(true);
+            showToast("User password updated.");
+          }
+        });
+      });
+
+      document.querySelectorAll(".btn-user-block").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.closest("[data-user-idx]").dataset.userIdx);
+          if (state.users[idx]) {
+            state.users[idx].blocked = !state.users[idx].blocked;
+            await persistState(true);
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll(".btn-user-del").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.closest("[data-user-idx]").dataset.userIdx);
+          state.users.splice(idx, 1);
+          await persistState(true);
+          render();
+        });
+      });
+
+      document.getElementById("btn-save-filter")?.addEventListener("click", async () => {
+        const raw = document.getElementById("adm-blocked-terms")?.value || "";
+        state.blockedTerms = raw.split(",").map(s => s.trim()).filter(Boolean);
+        await persistState(true);
+        showToast("Content filter updated.");
+        render();
+      });
+    }
+
+    initRealtimeSync();
+    render();
+  </script>
+</body>
+</html>
