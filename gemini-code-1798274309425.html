@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <!-- PWA / Native App Meta Tags (Hides URL bar when added to Home Screen) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tree of Life" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0A192F" />
+  <!-- Standalone App Icon (Tree of Life Logo) -->
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="Gemini_Generated_Image_38a7ea8bf0db7504_3.png" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="Gemini_Generated_Image_38a7ea8bf0db7504_3.png" />
+  <title>Tree of Life Fellowship | ELCCmt</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel (Hebrew/Royal Serif) & Inter (Clean Native UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-primary: #0A192F;
+      --bg-surface: #112240;
+      --bg-card: #172A46;
+      --accent-gold: #D4AF37;
+      --accent-gold-light: #F3E5AB;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #050C17;
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Native App Shell Container (Full screen on mobile, centered phone frame on desktop) */
+    #app-shell {
+      width: 100%;
+      max-width: 540px;
+      height: 100dvh;
+      background-color: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
+      border-left: 1px solid rgba(212, 175, 55, 0.18);
+      border-right: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .font-royal {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    /* Subtle Hebrew / Geometric Sacred Lattice Pattern */
+    .hebrew-pattern {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+                        radial-gradient(rgba(212, 175, 55, 0.05) 1px, var(--bg-primary) 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, var(--accent-gold-light) 0%, var(--accent-gold) 55%, #AA771C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, var(--accent-gold) 0%, #B8860B 100%);
+      color: #0A192F;
+      font-weight: 700;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .gold-btn:active {
+      transform: scale(0.97);
+      filter: brightness(1.08);
+    }
+
+    .card-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 16px;
+    }
+
+    .subcard-surface {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 12px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      background: rgba(10, 25, 47, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      padding-bottom: env(safe-area-inset-bottom, 6px);
+    }
+
+    .nav-item.active {
+      color: var(--accent-gold);
+    }
+    .nav-item.active .nav-indicator {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0); }
+    }
+    .live-pulse {
+      animation: pulseGold 2s infinite;
+    }
+
+    /* Compact FAQ Dropdown Styling */
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-chevron {
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell" class="hebrew-pattern">
+    <!-- TOP NATIVE HEADER -->
+    <header class="px-4 pt-3 pb-2.5 flex items-center justify-between border-b border-[#D4AF37]/25 bg-[#0A192F]/95 backdrop-blur-md z-20 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- App Logo (Supports Custom PNG Upload in Admin) -->
+        <div id="header-logo-container" class="w-10 h-10 rounded-xl bg-[#112240] border border-[#D4AF37]/50 flex items-center justify-center shrink-0 overflow-hidden shadow-md">
+          <svg id="default-logo-svg" class="hidden w-7 h-7 text-[#D4AF37]" viewBox="0 0 64 64" fill="none">
+            <!-- Tree of Life / Menorah Inspired Emblem -->
+            <path d="M32 6V56M22 56H42M26 52H38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M32 42C20 42 12 34 12 22V16M32 42C44 42 52 34 52 22V16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M32 32C24 32 19 26 19 18V13M32 32C40 32 45 26 45 18V13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="32" cy="7" r="2.5" fill="#F3E5AB"/>
+            <circle cx="12" cy="14" r="2" fill="#F3E5AB"/>
+            <circle cx="52" cy="14" r="2" fill="#F3E5AB"/>
+            <circle cx="19" cy="11" r="2" fill="#F3E5AB"/>
+            <circle cx="45" cy="11" r="2" fill="#F3E5AB"/>
+          </svg>
+          <img id="custom-logo-img" src="Gemini_Generated_Image_38a7ea8bf0db7504_3.png" alt="Tree of Life Logo" class="w-full h-full object-contain p-0.5" onerror="this.classList.add('hidden'); document.getElementById('default-logo-svg').classList.remove('hidden');" />
+        </div>
+        <div class="min-w-0">
+          <h1 id="header-app-title" class="font-royal text-base sm:text-lg font-bold tracking-wide gold-gradient-text truncate">
+            Tree of Life Fellowship
+          </h1>
+          <p id="header-subtitle" class="text-[11px] text-slate-300 truncate flex items-center gap-1.5">
+            <span>ELCCmt • Billings, MT</span>
+            <span id="admin-badge" class="hidden px-1.5 py-0.2 bg-[#D4AF37] text-[#0A192F] font-bold rounded text-[9px] uppercase">Admin</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Actions: QR Install, Notifications, User/Admin -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- QR & Install App Button -->
+        <button onclick="openModal('qr-modal')" title="Install App & QR Code" class="w-9 h-9 rounded-xl bg-[#112240] border border-[#D4AF37]/30 text-[#D4AF37] flex items-center justify-center active:scale-95">
+          <i class="fa-solid fa-qrcode text-sm"></i>
+        </button>
+
+        <!-- Thread-Scoped Notifications Bell -->
+        <button onclick="openModal('notif-modal')" title="Notifications" class="relative w-9 h-9 rounded-xl bg-[#112240] border border-[#D4AF37]/30 text-[#D4AF37] flex items-center justify-center active:scale-95">
+          <i class="fa-solid fa-bell text-sm"></i>
+          <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center border border-[#0A192F]">0</span>
+        </button>
+
+        <!-- Account / Admin Lock Button -->
+        <button onclick="openModal('auth-modal')" title="Account & Admin" class="w-9 h-9 rounded-xl bg-[#112240] border border-[#D4AF37]/30 text-[#F3E5AB] flex items-center justify-center active:scale-95">
+          <i id="header-user-icon" class="fa-solid fa-user-shield text-sm"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- LIVE BROADCAST BANNER (Shows when Live alert is active) -->
+    <div id="live-alert-banner" class="hidden bg-gradient-to-r from-red-900 via-red-700 to-red-900 text-white px-4 py-2 text-xs flex items-center justify-between border-b border-[#D4AF37]/50 z-10 shrink-0">
+      <div class="flex items-center gap-2 font-semibold">
+        <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
+        <span>SHALOM! Tree of Life Fellowship is LIVE now!</span>
+      </div>
+      <button onclick="switchTab('live')" class="px-2.5 py-1 bg-[#D4AF37] text-[#0A192F] font-bold rounded-lg text-[11px]">
+        Watch
+      </button>
+    </div>
+
+    <!-- MAIN SCROLLABLE CONTENT VIEWPORT -->
+    <main id="main-content" class="flex-1 overflow-y-auto px-4 py-4 space-y-4 pb-24">
+      <!-- Dynamic tab content injected here -->
+    </main>
+
+    <!-- BOTTOM NATIVE TAB BAR -->
+    <nav id="bottom-nav" class="bottom-nav grid grid-cols-5 items-center pt-1.5 px-1 z-20 shrink-0">
+      <!-- Rendered dynamically from state.tabs -->
+    </nav>
+
+    <!-- ALL TABS DRAWER (For additional & Admin-created custom tabs) -->
+    <div id="more-tabs-drawer" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-end justify-center">
+      <div class="w-full max-w-[540px] bg-[#0A192F] border-t-2 border-[#D4AF37] rounded-t-3xl p-5 pb-8 space-y-4 animate-slide-up">
+        <div class="flex items-center justify-between border-b border-[#D4AF37]/20 pb-3">
+          <h3 class="font-royal text-lg font-bold text-[#D4AF37]">All Fellowship Tabs</h3>
+          <button onclick="closeMoreDrawer()" class="w-8 h-8 rounded-full bg-[#112240] text-slate-300 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="drawer-tabs-grid" class="grid grid-cols-3 gap-3">
+          <!-- All tabs listed here -->
+        </div>
+        <div id="drawer-admin-shortcut" class="pt-2">
+          <button onclick="closeMoreDrawer(); openAdminPanel();" class="w-full py-3 rounded-xl bg-[#112240] border border-[#D4AF37]/50 text-[#F3E5AB] font-semibold text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-sliders text-[#D4AF37]"></i>
+            <span>Admin Control Center</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST / CUSTOM MESSAGE BANNER (Replaces alert/confirm) -->
+    <div id="toast-box" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[460px] bg-[#112240] border-2 border-[#D4AF37] text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm">
+      <i id="toast-icon" class="fa-solid fa-circle-info text-[#D4AF37] text-lg shrink-0"></i>
+      <span id="toast-msg" class="flex-1 leading-snug"></span>
+    </div>
+
+    <!-- MODALS CONTAINER -->
+    <!-- 1. AUTH & ADMIN UNLOCK MODAL -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-[440px] card-surface p-5 space-y-4 max-h-[90dvh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-[#D4AF37]/20 pb-3">
+          <h3 class="font-royal text-lg font-bold text-[#D4AF37]">Member & Admin Access</h3>
+          <button onclick="closeModal('auth-modal')" class="w-8 h-8 rounded-full bg-[#172A46] text-slate-300 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Current Session Status -->
+        <div id="session-status-box" class="subcard-surface p-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-xs text-slate-400">Signed in as</p>
+            <p id="current-user-display" class="font-bold text-white text-sm">Guest Member</p>
+            <p id="current-user-role" class="text-[11px] text-[#D4AF37]">Standard Access</p>
+          </div>
+          <button id="sign-out-btn" onclick="signOutUser()" class="hidden px-3 py-1.5 rounded-lg bg-red-900/60 border border-red-500/40 text-red-200 text-xs font-semibold">
+            Sign Out
+          </button>
+        </div>
+
+        <!-- Member Sign In / Register with Email, Username, Password Verify & Optional Photo -->
+        <div id="member-login-section" class="space-y-2.5">
+          <div class="flex gap-1.5 bg-[#0A192F] p-1 rounded-xl border border-[#D4AF37]/25">
+            <button id="auth-tab-signin" onclick="switchAuthMode('signin')" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-[#D4AF37] text-[#0A192F]">Sign In</button>
+            <button id="auth-tab-signup" onclick="switchAuthMode('signup')" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-300">Create Account</button>
+          </div>
+
+          <div id="signin-fields" class="space-y-2.5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#F3E5AB]">Member Sign In & Restore Preferences</p>
+            <input id="login-email" type="email" placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
+            <input id="login-password" type="password" placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
+            <button onclick="signInMember()" class="w-full py-2.5 rounded-xl gold-btn text-sm">
+              Sign In & Restore Preferences
+            </button>
+          </div>
+
+          <div id="signup-fields" class="hidden space-y-2.5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#F3E5AB]">Create Fellowship Account</p>
+            <input id="signup-username" type="text" placeholder="Username (e.g., David)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
+            <input id="signup-email" type="email" placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
+            <input id="signup-password" type="password" placeholder="Create Password" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
+            <input id="signup-password-confirm" type="password" placeholder="Verify / Confirm Password" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
+
+            <label class="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#0A192F] border border-dashed border-[#D4AF37]/40 cursor-pointer">
+              <img id="signup-avatar-preview" src="" alt="Profile Preview" class="hidden w-9 h-9 rounded-full object-cover border border-[#D4AF37]" />
+              <div id="signup-avatar-placeholder" class="w-9 h-9 rounded-full bg-[#172A46] flex items-center justify-center text-[#D4AF37] shrink-0">
+                <i class="fa-solid fa-camera text-xs"></i>
+              </div>
+              <div class="text-xs text-slate-300 flex-1 min-w-0">
+                <p class="font-semibold text-[#F3E5AB]">Profile Picture (Optional)</p>
+                <p class="text-[10px] text-slate-400 truncate">Choose a photo to include with your account</p>
+              </div>
+              <input id="signup-avatar-input" type="file" accept="image/*" class="hidden" onchange="previewSignupAvatar(this)" />
+            </label>
+
+            <button onclick="signUpMember()" class="w-full py-2.5 rounded-xl gold-btn text-sm">
+              Create Account & Confirm Email
+            </button>
+          </div>
+
+          <div id="email-confirm-box" class="hidden subcard-surface p-3.5 space-y-2 border border-[#D4AF37]/50">
+            <p class="text-xs font-bold text-[#F3E5AB]"><i class="fa-solid fa-envelope-circle-check mr-1"></i> Email Confirmation</p>
+            <p class="text-[11px] text-slate-300">Confirmation code sent to <strong id="confirm-email-display" class="text-white"></strong>:</p>
+            <div class="flex gap-2">
+              <input id="confirm-code-input" type="text" placeholder="Enter confirmation code" class="flex-1 px-3 py-2 rounded-lg bg-[#0A192F] border border-[#D4AF37]/40 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
+              <button onclick="confirmUserEmail()" class="px-3.5 py-2 rounded-lg gold-btn text-xs shrink-0">Confirm</button>
+            </div>
+            <button onclick="resendConfirmCode()" class="text-[11px] text-[#D4AF37] underline">Resend confirmation email</button>
+          </div>
+        </div>
+
+        <!-- Password-Only Admin Unlock (No 2FA) -->
+        <div class="pt-3 border-t border-[#D4AF37]/20 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#D4AF37]">
+              <i class="fa-solid fa-crown mr-1"></i> Admin Control Unlock
+            </p>
+            <span class="text-[10px] text-slate-400">Password Only • No 2FA</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="admin-pass-input" type="password" placeholder="Enter Admin Password" class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0A192F] border border-[#D4AF37]/40 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
+            <button onclick="unlockAdmin()" class="px-4 py-2.5 rounded-xl gold-btn text-sm shrink-0">
+              Unlock
+            </button>
+          </div>
+          <button id="open-admin-dashboard-btn" onclick="closeModal('auth-modal'); openAdminPanel();" class="hidden w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-gears"></i> Open Full Admin Control Center
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. NOTIFICATIONS MODAL (Thread-Scoped + Live Broadcasts) -->
+    <div id="notif-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-[440px] card-surface p-5 space-y-4 max-h-[85dvh] flex flex-col">
+        <div class="flex items-center justify-between border-b border-[#D4AF37]/20 pb-3 shrink-0">
+          <div>
+            <h3 class="font-royal text-lg font-bold text-[#D4AF37]">Thread Notifications</h3>
+            <p class="text-[11px] text-slate-400">Scoped strictly to threads you created, replied to, or volunteered for</p>
+          </div>
+          <button onclick="closeModal('notif-modal')" class="w-8 h-8 rounded-full bg-[#172A46] text-slate-300 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="notif-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
+          <!-- Scoped notifications injected here -->
+        </div>
+        <button onclick="markAllNotifsRead()" class="w-full py-2.5 rounded-xl bg-[#172A46] border border-[#D4AF37]/30 text-[#F3E5AB] text-xs font-semibold shrink-0">
+          Mark All as Read
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. QR CODE & NATIVE HOME SCREEN INSTALL MODAL -->
+    <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-[420px] card-surface p-5 space-y-4 text-center">
+        <div class="flex items-center justify-between border-b border-[#D4AF37]/20 pb-3">
+          <h3 class="font-royal text-lg font-bold text-[#D4AF37]">Install Native App</h3>
+          <button onclick="closeModal('qr-modal')" class="w-8 h-8 rounded-full bg-[#172A46] text-slate-300 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Scan this QR code with your phone camera to open <strong>Tree of Life Fellowship</strong> and install it directly to your Home Screen with <strong>no URL bar</strong>.
+        </p>
+        <div class="mx-auto w-44 h-44 bg-white p-3 rounded-2xl border-4 border-[#D4AF37] shadow-lg flex items-center justify-center">
+          <img id="qr-code-img" src="" alt="QR Code" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/180x180/FFFFFF/0A192F?text=ELCCmt+App+QR'" />
+        </div>
+        <div class="subcard-surface p-3 text-left text-xs space-y-1.5 text-slate-300">
+          <p class="font-bold text-[#F3E5AB]"><i class="fa-brands fa-apple mr-1.5"></i> iPhone (Safari):</p>
+          <p>Tap the <strong>Share</strong> icon <i class="fa-solid fa-arrow-up-from-bracket text-[#D4AF37]"></i> at the bottom, then tap <strong>"Add to Home Screen"</strong>.</p>
+          <p class="font-bold text-[#F3E5AB] pt-1"><i class="fa-brands fa-android mr-1.5"></i> Android (Chrome):</p>
+          <p>Tap the <strong>3 dots</strong> menu <i class="fa-solid fa-ellipsis-vertical text-[#D4AF37]"></i>, then tap <strong>"Install App"</strong> or <strong>"Add to Home screen"</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. FULL ADMIN CONTROL CENTER MODAL (100% Real-Time Control) -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-[#050C17]/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+      <div class="w-full max-w-[540px] h-[94dvh] card-surface flex flex-col overflow-hidden border-2 border-[#D4AF37]">
+        <!-- Admin Header -->
+        <div class="px-4 py-3 bg-[#0A192F] border-b border-[#D4AF37]/40 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-crown text-[#D4AF37]"></i>
+            <h2 class="font-royal text-base sm:text-lg font-bold text-[#F3E5AB]">Admin Control Center</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="saveAndPushGlobal()" class="px-3 py-1.5 rounded-lg gold-btn text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Save & Push</span>
+            </button>
+            <button onclick="resetDemoState()" class="px-2.5 py-1.5 rounded-lg bg-red-950/70 border border-red-500/40 text-red-200 text-xs font-semibold">
+              Reset
+            </button>
+            <button onclick="closeModal('admin-modal')" class="px-3 py-1.5 rounded-lg bg-[#172A46] text-xs font-semibold text-white">
+              Done
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Sub-Navigation -->
+        <div class="flex overflow-x-auto gap-1.5 px-3 py-2 bg-[#0A192F]/80 border-b border-[#D4AF37]/20 shrink-0">
+          <button onclick="switchAdminSection('branding')" id="admin-nav-branding" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#D4AF37] text-[#0A192F] shrink-0">Theme & Logo</button>
+          <button onclick="switchAdminSection('donations')" id="admin-nav-donations" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#172A46] text-slate-200 shrink-0">Donations & Giving</button>
+          <button onclick="switchAdminSection('tabs')" id="admin-nav-tabs" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#172A46] text-slate-200 shrink-0">Tabs & Menus</button>
+          <button onclick="switchAdminSection('content')" id="admin-nav-content" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#172A46] text-slate-200 shrink-0">Content & Duties</button>
+          <button onclick="switchAdminSection('users')" id="admin-nav-users" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#172A46] text-slate-200 shrink-0">Users & Filter</button>
+          <button onclick="switchAdminSection('firebase')" id="admin-nav-firebase" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#172A46] text-slate-200 shrink-0">Live Sync Setup</button>
+        </div>
+
+        <!-- Admin Section Content -->
+        <div id="admin-section-body" class="flex-1 overflow-y-auto p-4 space-y-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC & REAL-TIME STATE ENGINE -->
+  <script>
+    /*************************************************************************
+     * FIREBASE REALTIME DATABASE REAL-TIME SYNC (PROJECT: tree-of-life-app-418bf)
+     *************************************************************************/
+    const ENABLE_FIREBASE = true;
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBeXSuiVlrxklsxzIGGNKCPI3TqznsXpeo",
+      authDomain: "tree-of-life-app-418bf.firebaseapp.com",
+      databaseURL: "https://tree-of-life-app-418bf-default-rtdb.firebaseio.com",
+      projectId: "tree-of-life-app-418bf",
+      storageBucket: "tree-of-life-app-418bf.firebasestorage.app",
+      messagingSenderId: "1007558877678",
+      appId: "1:1007558877678:web:93e1a97b929fd90927eeff",
+      measurementId: "G-VLJ8D0LP6T"
+    };
+
+    const ADMIN_PASSCODE = 'shalom613';
+    const RTDB_STATE_URL = `${FIREBASE_CONFIG.databaseURL.replace(/\/$/, '')}/treeOfLifeState.json`;
+
+    let rtdbPollTimer = null;
+    let isApplyingRemoteState = false;
+    let tempAvatarDataUrl = '';
+    let pendingConfirmUser = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function playNotificationSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.4);
+      } catch (_) {}
+    }
+
+    function applyPwaIconFromLogo() {
+      const logoUrl = appState.theme.logoDataUrl || 'Gemini_Generated_Image_38a7ea8bf0db7504_3.png';
+      const fav = document.getElementById('dynamic-favicon');
+      const apple = document.getElementById('dynamic-apple-icon');
+      if (fav) fav.href = logoUrl;
+      if (apple) apple.href = logoUrl;
+    }
+
+    function createDefaultState() {
+      return {
+        currentUser: {
+          id: 'guest_1',
+          name: 'Guest Member',
+          email: '',
+          avatarUrl: '',
+          isLoggedIn: false,
+          isAdmin: false,
+          blocked: false
+        },
+        activeTab: 'home',
+        adminSection: 'branding',
+        isLiveNow: false,
+        theme: {
+          appTitle: 'Tree of Life Fellowship',
+          subtitle: 'ELCCmt • Billings, MT',
+          primaryNavy: '#0A192F',
+          surfaceNavy: '#112240',
+          accentGold: '#D4AF37',
+          logoDataUrl: 'Gemini_Generated_Image_38a7ea8bf0db7504_3.png'
+        },
+        tabs: [
+          { id: 'home', label: 'Home', icon: 'fa-house', type: 'builtin' },
+          { id: 'prayer', label: 'Prayer', icon: 'fa-hands-praying', type: 'builtin' },
+          { id: 'donate', label: 'Donate', icon: 'fa-hand-holding-heart', type: 'builtin' },
+          { id: 'volunteer', label: 'Volunteer', icon: 'fa-people-carry-box', type: 'builtin' },
+          { id: 'events', label: 'Events', icon: 'fa-calendar-days', type: 'builtin' },
+          { id: 'community', label: 'Community', icon: 'fa-users', type: 'builtin' },
+          { id: 'live', label: 'Live', icon: 'fa-tower-broadcast', type: 'builtin' }
+        ],
+        announcements: [
+          {
+            id: 'ann_1',
+            title: 'Shalom & Welcome to Tree of Life Fellowship!',
+            body: 'Join us on Shabbat (Potluck at 1:00 PM, Service at 1:45 PM) and every Wednesday evening at 6:30 PM MST for our interactive Torah Study at 1304 Central Ave. Bring your Bible and a heart ready to learn.',
+            date: 'Pinned Announcement'
+          },
+          {
+            id: 'ann_2',
+            title: 'Winter Snow Removal Volunteers Needed',
+            body: 'Please visit the Volunteer tab to sign up for the Snow Removal team so we can keep our walkways clear and safe for Shabbat and midweek gatherings.',
+            date: 'This Week'
+          }
+        ],
+        hours: 'Sabbath: Potluck 1:00 PM • Service 1:45 PM | Wed Torah Study: 6:30 PM MST',
+        contact: {
+          pastoral: 'PastorSteve@elccmt.org',
+          admin: 'Admin@elccmt.org',
+          techPhone: '406.306.4060',
+          facebook: '@ELCC613',
+          youtube: '@ELCCmt',
+          website1: 'ELCCmt.org',
+          website2: 'CalledToBeMen.org',
+          address: '1304 Central Ave, Billings, MT 59102'
+        },
+        faqs: [
+          {
+            id: 'faq_1',
+            q: 'What should I expect when visiting Tree of Life Fellowship?',
+            a: 'You will be warmly welcomed into a Christ-centered fellowship rooted in the Hebraic foundations of Scripture. Come as you are!'
+          },
+          {
+            id: 'faq_2',
+            q: 'When are Sabbath Service, Potluck, and Torah Study held?',
+            a: 'Sabbath Potluck starts at 1:00 PM and Sabbath Service begins at 1:45 PM. Wednesday Night Torah Study begins at 6:30 PM MST at 1304 Central Ave, Billings, MT.'
+          },
+          {
+            id: 'faq_3',
+            q: 'How do thread notifications work in this app?',
+            a: 'To protect your peace and avoid spam, you only receive notifications for Prayer threads, Community posts, Event chats, or Volunteer duties that you personally post in, reply to, or sign up for—plus live broadcast alerts.'
+          }
+        ],
+        pendingFaqs: [],
+        prayers: [
+          {
+            id: 'pray_1',
+            authorId: 'user_sarah',
+            authorName: 'Sarah M.',
+            isAnonymous: false,
+            text: 'Please pray for healing and strength for my father as he recovers from surgery this week. Thank you mishpacha!',
+            timestamp: '2h ago',
+            subscribers: ['user_sarah'],
+            replies: [
+              { id: 'pr_1', authorId: 'user_pastor', authorName: 'Pastor Steve', text: 'Praying for complete shalom and swift recovery over your father!', timestamp: '1h ago' }
+            ]
+          },
+          {
+            id: 'pray_2',
+            authorId: 'user_anon_99',
+            authorName: 'Anonymous Member',
+            isAnonymous: true,
+            text: 'Asking for prayer for wisdom in an upcoming family decision and financial provision.',
+            timestamp: '5h ago',
+            subscribers: ['user_anon_99'],
+            replies: []
+          }
+        ],
+        donations: [
+          { id: 'don_1', name: 'Tithe.ly', handle: 'Tree of Life Fellowship (ELCCmt)', url: 'https://tithe.ly', memo: 'Select Tithe, Offering, or Building Fund in the dropdown.', enabled: true, icon: 'fa-church', color: '#10B981' },
+          { id: 'don_2', name: 'PayPal', handle: 'PastorSteve@elccmt.org', url: 'https://paypal.me/ELCCmt', memo: 'Choose "Friends & Family" or include Tithe/Offering in the memo.', enabled: true, icon: 'fa-brands fa-paypal', color: '#3B82F6' },
+          { id: 'don_3', name: 'Venmo', handle: '@ELCCmt', url: 'https://venmo.com/u/ELCCmt', memo: 'Include "Tithe" or "Fellowship Offering" in the note.', enabled: true, icon: 'fa-v', color: '#0EA5E9' },
+          { id: 'don_4', name: 'Cash App', handle: '$ELCCmt', url: 'https://cash.app/$ELCCmt', memo: 'Add your name and fund designation in the "For" line.', enabled: true, icon: 'fa-dollar-sign', color: '#22C55E' },
+          { id: 'don_5', name: 'Chime', handle: '$ELCCmt', url: 'https://chime.com', memo: 'Send via Chime Pay Anyone using our $ChimeSign or email.', enabled: true, icon: 'fa-building-columns', color: '#34D399' }
+        ],
+        selectedDutyId: 'vol_snow',
+        selectedDutyDate: new Date().toISOString().slice(0, 10),
+        volunteerDuties: [
+          {
+            id: 'vol_snow',
+            title: 'Snow Removal Team',
+            term: 'Short-Term / Seasonal',
+            capacity: 4,
+            schedule: {},
+            description: 'Clearing front steps, sidewalks, and handicap access ramps at 1304 Central Ave prior to Wednesday Torah Study and weekend services.',
+            volunteers: ['user_caleb'],
+            posts: [
+              { id: 'vp_1', authorId: 'user_caleb', authorName: 'Caleb R.', text: 'I can bring my snowblower Wednesday at 5:15 PM before Torah study!', timestamp: 'Yesterday', replies: [] }
+            ]
+          },
+          {
+            id: 'vol_greeters',
+            title: 'Greeters & Sermon Notes',
+            term: 'Long-Term',
+            capacity: 3,
+            schedule: {},
+            description: 'Welcoming members and guests at the main entrance with a warm Shalom and handing out printed sermon notes.',
+            volunteers: [],
+            posts: [
+              { id: 'vp_2', authorId: 'admin', authorName: 'Admin', text: 'Please arrive 20 minutes early to pick up the printed notes stack from the foyer desk.', timestamp: '3d ago', replies: [] }
+            ]
+          },
+          {
+            id: 'vol_readers',
+            title: 'Scripture Readers',
+            term: 'Long-Term',
+            capacity: 2,
+            schedule: {},
+            description: 'Reading the weekly Torah, Haftarah, and Brit Chadashah passages aloud during the congregation gathering.',
+            volunteers: [],
+            posts: []
+          },
+          {
+            id: 'vol_children',
+            title: "Children's Ministry",
+            term: 'Long-Term',
+            capacity: 4,
+            schedule: {},
+            description: 'Teaching and caring for our young ones with age-appropriate Bible lessons and activities.',
+            volunteers: [],
+            posts: []
+          }
+        ],
+        events: [
+          {
+            id: 'evt_1',
+            title: 'Wednesday Night Torah Study',
+            date: 'Every Wednesday',
+            time: '6:30 PM MST',
+            location: '1304 Central Ave, Billings, MT',
+            description: 'Verse-by-verse study through the Torah and its fulfillment in Messiah Yeshua. Open discussion and fellowship.',
+            subscribers: ['user_pastor'],
+            chat: [
+              { id: 'ec_1', authorId: 'user_pastor', authorName: 'Pastor Steve', text: 'Looking forward to studying together this Wednesday at 6:30 PM!', timestamp: '4h ago' }
+            ]
+          },
+          {
+            id: 'evt_2',
+            title: 'Called To Be Men Fellowship Breakfast',
+            date: 'Saturday, Dec 20',
+            time: '8:30 AM MST',
+            location: 'Fellowship Hall • 1304 Central Ave',
+            description: 'Men sharpening men in Scripture, prayer, and accountability. Visit CalledToBeMen.org for resources.',
+            subscribers: [],
+            chat: []
+          }
+        ],
+        communityPosts: [
+          {
+            id: 'com_1',
+            category: 'Bible Study',
+            authorId: 'user_pastor',
+            authorName: 'Pastor Steve',
+            title: 'Notes from this week’s Torah Portion',
+            body: 'What stood out to you most during our study Wednesday night? Share your reflections below.',
+            timestamp: '1d ago',
+            subscribers: ['user_pastor'],
+            replies: [
+              { id: 'cr_1', authorId: 'user_sarah', authorName: 'Sarah M.', text: 'The connection between the Tabernacle pattern and Messiah was so encouraging!', timestamp: '18h ago' }
+            ]
+          }
+        ],
+        customTabData: {},
+        liveConfig: {
+          youtubeHandle: '@ELCCmt',
+          channelId: 'UC_ELCCmt_AutoLive',
+          streamTitle: 'Tree of Life Fellowship • Live Broadcast (@ELCCmt)'
+        },
+        users: [
+          { id: 'user_pastor', name: 'Pastor Steve', email: 'PastorSteve@elccmt.org', password: 'password123', role: 'Elder / Teacher', verified: true, avatarUrl: '', blocked: false, preferences: {} },
+          { id: 'user_sarah', name: 'Sarah M.', email: 'sarah@example.com', password: 'password123', role: 'Member', verified: true, avatarUrl: '', blocked: false, preferences: {} },
+          { id: 'user_caleb', name: 'Caleb R.', email: 'caleb@example.com', password: 'password123', role: 'Member', verified: true, avatarUrl: '', blocked: false, preferences: {} }
+        ],
+        bannedWords: ['damn', 'hell', 'shit', 'fuck', 'bitch', 'asshole', 'bastard', 'slur', 'hate', 'nazi', 'kill'],
+        notifications: [
+          {
+            id: 'n_1',
+            text: 'Welcome to Tree of Life Fellowship! You will only receive notifications for threads you start, reply to, or volunteer for.',
+            tab: 'home',
+            read: false,
+            time: 'Just now'
+          }
+        ]
+      };
+    }
+
+    const appState = createDefaultState();
+
+    // =========================================================================
+    // AUTHENTICATION & ADMIN UNLOCK HANDLERS
+    // =========================================================================
+    function switchAuthMode(mode) {
+      const signinFields = document.getElementById('signin-fields');
+      const signupFields = document.getElementById('signup-fields');
+      const tabSignin = document.getElementById('auth-tab-signin');
+      const tabSignup = document.getElementById('auth-tab-signup');
+      const isSignup = mode === 'signup';
+      if (signinFields) signinFields.classList.toggle('hidden', isSignup);
+      if (signupFields) signupFields.classList.toggle('hidden', !isSignup);
+      if (tabSignin) {
+        tabSignin.className = `flex-1 py-1.5 rounded-lg text-xs font-bold ${!isSignup ? 'bg-[#D4AF37] text-[#0A192F]' : 'text-slate-300'}`;
+      }
+      if (tabSignup) {
+        tabSignup.className = `flex-1 py-1.5 rounded-lg text-xs font-bold ${isSignup ? 'bg-[#D4AF37] text-[#0A192F]' : 'text-slate-300'}`;
+      }
+    }
+
+    function previewSignupAvatar(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        tempAvatarDataUrl = String(e.target.result || '');
+        const img = document.getElementById('signup-avatar-preview');
+        const placeholder = document.getElementById('signup-avatar-placeholder');
+        if (img) {
+          img.src = tempAvatarDataUrl;
+          img.classList.remove('hidden');
+        }
+        if (placeholder) placeholder.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function signInMember() {
+      const email = (document.getElementById('login-email').value || '').trim().toLowerCase();
+      const password = (document.getElementById('login-password').value || '').trim();
+      if (!email || !password) return showToast('Enter your email and password.', 'error');
+
+      const user = appState.users.find((u) => (u.email || '').toLowerCase() === email && u.password === password);
+      if (!user) return showToast('Invalid email or password.', 'error');
+      if (user.blocked) return showToast('This account is restricted. Contact administration.', 'error');
+
+      appState.currentUser = {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        avatarUrl: user.avatarUrl || '',
+        isLoggedIn: true,
+        isAdmin: appState.currentUser.isAdmin || false,
+        blocked: false
+      };
+
+      if (user.preferences) {
+        if (user.preferences.activeTab) appState.activeTab = user.preferences.activeTab;
+        if (user.preferences.selectedDutyId) appState.selectedDutyId = user.preferences.selectedDutyId;
+        if (user.preferences.selectedDutyDate) appState.selectedDutyDate = user.preferences.selectedDutyDate;
+        if (user.preferences.theme) Object.assign(appState.theme, user.preferences.theme);
+      }
+
+      saveState();
+      syncAuthModalUI();
+      renderAll();
+      showToast(`Shalom, ${user.name}! Preferences restored.`, 'success');
+    }
+
+    function signUpMember() {
+      const username = (document.getElementById('signup-username').value || '').trim();
+      const email = (document.getElementById('signup-email').value || '').trim().toLowerCase();
+      const password = (document.getElementById('signup-password').value || '').trim();
+      const confirmPw = (document.getElementById('signup-password-confirm').value || '').trim();
+
+      if (!username || !email || !password) return showToast('Please fill out all required fields.', 'error');
+      if (password !== confirmPw) return showToast('Passwords do not match.', 'error');
+      if (appState.users.some((u) => (u.email || '').toLowerCase() === email)) {
+        return showToast('An account with this email already exists.', 'error');
+      }
+
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      pendingConfirmUser = {
+        id: 'user_' + Date.now(),
+        name: username,
+        email,
+        password,
+        role: 'Member',
+        verified: false,
+        avatarUrl: tempAvatarDataUrl || '',
+        blocked: false,
+        preferences: {},
+        confirmCode: code
+      };
+
+      const box = document.getElementById('email-confirm-box');
+      const disp = document.getElementById('confirm-email-display');
+      if (disp) disp.textContent = email;
+      if (box) box.classList.remove('hidden');
+      showToast(`Demo confirmation code for ${email}: ${code}`, 'info');
+    }
+
+    function confirmUserEmail() {
+      if (!pendingConfirmUser) return;
+      const entered = (document.getElementById('confirm-code-input').value || '').trim();
+      if (entered !== pendingConfirmUser.confirmCode) {
+        return showToast('Incorrect confirmation code.', 'error');
+      }
+
+      const newUser = { ...pendingConfirmUser, verified: true };
+      delete newUser.confirmCode;
+      appState.users.push(newUser);
+      appState.currentUser = {
+        id: newUser.id,
+        name: newUser.name,
+        email: newUser.email,
+        avatarUrl: newUser.avatarUrl || '',
+        isLoggedIn: true,
+        isAdmin: false,
+        blocked: false
+      };
+
+      pendingConfirmUser = null;
+      tempAvatarDataUrl = '';
+      const box = document.getElementById('email-confirm-box');
+      if (box) box.classList.add('hidden');
+
+      saveState();
+      pushGlobalStateToFirebase();
+      syncAuthModalUI();
+      renderAll();
+      showToast(`Account confirmed! Welcome, ${newUser.name}.`, 'success');
+    }
+
+    function resendConfirmCode() {
+      if (!pendingConfirmUser) return;
+      showToast(`Confirmation code resent: ${pendingConfirmUser.confirmCode}`, 'info');
+    }
+
+    function signOutUser() {
+      appState.currentUser = {
+        id: 'guest_1',
+        name: 'Guest Member',
+        email: '',
+        avatarUrl: '',
+        isLoggedIn: false,
+        isAdmin: false,
+        blocked: false
+      };
+      saveState();
+      syncAuthModalUI();
+      renderAll();
+      showToast('Signed out.', 'info');
+    }
+
+    function unlockAdmin() {
+      const input = document.getElementById('admin-pass-input');
+      const pass = (input && input.value || '').trim();
+      if (pass !== ADMIN_PASSCODE) {
+        showToast('Incorrect Admin password.', 'error');
+        return;
+      }
+      appState.currentUser.isAdmin = true;
+      if (input) input.value = '';
+      saveState();
+      syncAuthModalUI();
+      updateHeaderUserUI();
+      renderMainContent();
+      showToast('Admin Control Center unlocked!', 'success');
+    }
+
+    // =========================================================================
+    // FULL ADMIN CONTROL CENTER ENGINE
+    // =========================================================================
+    function openAdminPanel(section = null) {
+      if (!appState.currentUser.isAdmin) {
+        openModal('auth-modal');
+        showToast('Enter the Admin password to open Admin Control Center.', 'info');
+        return;
+      }
+      if (section) appState.adminSection = section;
+      document.getElementById('admin-modal').classList.remove('hidden');
+      renderAdminSection();
+    }
+
+    function switchAdminSection(sec) {
+      appState.adminSection = sec;
+      document.querySelectorAll('.admin-sec-btn').forEach((btn) => {
+        const active = btn.id === 'admin-nav-' + sec;
+        btn.className = `admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 ${active ? 'bg-[#D4AF37] text-[#0A192F]' : 'bg-[#172A46] text-slate-200'}`;
+      });
+      renderAdminSection();
+    }
+
+    function renderAdminSection() {
+      const body = document.getElementById('admin-section-body');
+      if (!body) return;
+      const sec = appState.adminSection;
+
+      document.querySelectorAll('.admin-sec-btn').forEach((btn) => {
+        const active = btn.id === 'admin-nav-' + sec;
+        btn.className = `admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 ${active ? 'bg-[#D4AF37] text-[#0A192F]' : 'bg-[#172A46] text-slate-200'}`;
+      });
+
+      if (sec === 'branding') {
+        body.innerHTML = `
+          <div class="subcard-surface p-4 space-y-3">
+            <h3 class="font-bold text-sm text-[#F3E5AB]">App Name & Header Subtitle</h3>
+            <input id="adm-app-title" type="text" value="${escapeHtml(appState.theme.appTitle)}" class="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-xs text-white" />
+            <input id="adm-app-sub" type="text" value="${escapeHtml(appState.theme.subtitle)}" class="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-xs text-white" />
+            <button onclick="saveBrandingText()" class="w-full py-2.5 rounded-xl gold-btn text-xs">Save Title & Subtitle</button>
+          </div>
+
+          <div class="subcard-surface p-4 space-y-3">
+            <h3 class="font-bold text-sm text-[#F3E5AB]">Color Palette</h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <label class="space-y-1">
+                <span class="text-[10px] text-slate-300 block">Primary Navy</span>
+                <input id="adm-col-primary" type="color" value="${escapeHtml(appState.theme.primaryNavy)}" class="w-full h-9 rounded bg-transparent cursor-pointer" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[10px] text-slate-300 block">Surface Navy</span>
+                <input id="adm-col-surface" type="color" value="${escapeHtml(appState.theme.surfaceNavy)}" class="w-full h-9 rounded bg-transparent cursor-pointer" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[10px] text-slate-300 block">Gold Accent</span>
+                <input id="adm-col-gold" type="color" value="${escapeHtml(appState.theme.accentGold)}" class="w-full h-9 rounded bg-transparent cursor-pointer" />
+              </label>
+            </div>
+            <button onclick="saveThemeColors()" class="w-full py-2.5 rounded-xl gold-btn text-xs">Apply Colors</button>
+          </div>
+
+          <div class="subcard-surface p-4 space-y-3">
+            <h3 class="font-bold text-sm text-[#F3E5AB]">Custom PNG App Logo</h3>
+            <input type="file" accept="image/png,image/*" onchange="handleLogoUpload(this)" class="w-full text-xs text-slate-300" />
+            ${appState.theme.logoDataUrl ? `<button onclick="clearCustomLogo()" class="px-3 py-1.5 rounded-lg bg-red-900/60 text-red-200 text-xs font-semibold">Remove Custom Logo</button>` : ''}
+          </div>
+        `;
+      } else if (sec === 'donations') {
+        body.innerHTML = `
+          <div class="space-y-2.5">
+            ${appState.donations.map((d, idx) => `
+              <div class="subcard-surface p-3.5 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-xs text-[#F3E5AB]">${escapeHtml(d.name)}</span>
+                  <label class="flex items-center gap-1.5 text-xs text-slate-200">
+                    <input type="checkbox" ${d.enabled ? 'checked' : ''} onchange="toggleDonationEnabled(${idx}, this.checked)" class="accent-[#D4AF37]" />
+                    <span>Enabled</span>
+                  </label>
+                </div>
+                <input id="don-handle-${idx}" type="text" value="${escapeHtml(d.handle)}" placeholder="Handle / Email / Org" class="w-full px-3 py-1.5 rounded-lg bg-[#0A192F] border border-[#D4AF37]/25 text-xs text-white" />
+                <input id="don-url-${idx}" type="text" value="${escapeHtml(d.url)}" placeholder="https://..." class="w-full px-3 py-1.5 rounded-lg bg-[#0A192F] border border-[#D4AF37]/25 text-xs text-white" />
+                <input id="don-memo-${idx}" type="text" value="${escapeHtml(d.memo)}" placeholder="Memo instructions" class="w-full px-3 py-1.5 rounded-lg bg-[#0A192F] border border-[#D4AF37]/25 text-xs text-white" />
+                <button onclick="saveDonationItem(${idx})" class="px-3 py-1.5 rounded-lg gold-btn text-xs">Save ${escapeHtml(d.name)}</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (sec === 'tabs') {
+        body.innerHTML = `
+          <div class="subcard-surface p-4 space-y-2.5">
+            <h3 class="font-bold text-sm text-[#F3E5AB]">Create New Tab</h3>
+            <input id="new-tab-label" type="text" placeholder="Tab Name (e.g., Torah Notes)" class="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-xs text-white" />
+            <input id="new-tab-icon" type="text" placeholder="FontAwesome icon (e.g., fa-book-open)" value="fa-star" class="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-xs text-white" />
+            <button onclick="createCustomTab()" class="w-full py-2.5 rounded-xl gold-btn text-xs">Add Tab</button>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-[#F3E5AB]">Active Tabs (${appState.tabs.length})</h3>
+            ${appState.tabs.map((t, i) => `
+              <div class="subcard-surface p-3 flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 min-w-0">
+                  <i class="fa-solid ${escapeHtml(t.icon)} text-[#D4AF37]"></i>
+                  <span class="font-semibold text-white truncate">${escapeHtml(t.label)}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="moveTab(${i}, -1)" class="px-2 py-1 rounded bg-[#0A192F] text-slate-200"><i class="fa-solid fa-arrow-up"></i></button>
+                  <button onclick="moveTab(${i}, 1)" class="px-2 py-1 rounded bg-[#0A192F] text-slate-200"><i class="fa-solid fa-arrow-down"></i></button>
+                  ${appState.tabs.length > 1 ? `<button onclick="deleteTab(${i})" class="px-2 py-1 rounded bg-red-900/70 text-red-200"><i class="fa-solid fa-trash"></i></button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (sec === 'content') {
+        body.innerHTML = `
+          <div class="subcard-surface p-4 space-y-3">
+            <h3 class="font-bold text-sm text-[#F3E5AB]">New Fellowship Announcement</h3>
+            <input id="adm-ann-title" type="text" placeholder="Announcement headline" class="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-xs text-white" />
+            <textarea id="adm-ann-body" rows="2" placeholder="Announcement details..." class="w-full p-3 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-xs text-white"></textarea>
+            <button onclick="addAnnouncement()" class="w-full py-2.5 rounded-xl gold-btn text-xs">Publish Announcement</button>
+          </div>
+          <div class="subcard-surface p-4 space-y-2.5">
+            <h3 class="font-bold text-sm text-[#F3E5AB]">Volunteer Duty Capacity & YouTube Live Channel</h3>
+            ${appState.volunteerDuties.map((d, dIdx) => `
+              <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#0A192F] text-xs">
+                <span class="font-semibold text-white truncate">${escapeHtml(d.title)}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-[10px] text-slate-400">Needed:</span>
+                  <input type="number" min="1" max="50" value="${escapeHtml(d.capacity || 4)}" onchange="updateDutyCapacity(${dIdx}, this.value)" class="w-14 px-2 py-1 rounded bg-[#172A46] border border-[#D4AF37]/30 text-white text-xs" />
+                </div>
+              </div>
+            `).join('')}
+            <input id="adm-yt-handle" type="text" value="${escapeHtml(appState.liveConfig.youtubeHandle)}" placeholder="YouTube @Handle" class="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-xs text-white" />
+            <input id="adm-yt-channel" type="text" value="${escapeHtml(appState.liveConfig.channelId)}" placeholder="YouTube Channel ID (UC...)" class="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-xs text-white" />
+            <button onclick="saveLiveChannelConfig()" class="w-full py-2 rounded-xl bg-[#172A46] border border-[#D4AF37]/40 text-[#F3E5AB] text-xs font-bold">Save YouTube Channel</button>
+          </div>
+          <div class="subcard-surface p-4 space-y-2.5">
+            <h3 class="font-bold text-sm text-[#F3E5AB]">Pending FAQ Submissions (${appState.pendingFaqs.length})</h3>
+            ${appState.pendingFaqs.length ? appState.pendingFaqs.map((pf) => `
+              <div class="p-3 rounded-xl bg-[#0A192F] border border-[#D4AF37]/20 space-y-2 text-xs">
+                <p class="font-bold text-white">Q: ${escapeHtml(pf.q)}</p>
+                <p class="text-[10px] text-slate-400">From ${escapeHtml(pf.authorName)} • ${escapeHtml(pf.submittedAt)}</p>
+                <input id="faq-ans-${escapeHtml(pf.id)}" type="text" placeholder="Write official answer..." class="w-full px-2.5 py-1.5 rounded-lg bg-[#112240] border border-[#D4AF37]/30 text-white text-xs" />
+                <button onclick="adminAnswerAndPostFaq('${escapeHtml(pf.id)}')" class="px-3 py-1.5 rounded-lg gold-btn text-xs">Answer & Post Globally</button>
+              </div>
+            `).join('') : `<p class="text-xs text-slate-400">No pending FAQ questions.</p>`}
+          </div>
+          <div class="subcard-surface p-4 space-y-2.5">
+            <h3 class="font-bold text-sm text-[#F3E5AB]">Service Hours & Live Alert</h3>
+            <input id="adm-hours" type="text" value="${escapeHtml(appState.hours)}" class="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-xs text-white" />
+            <button onclick="saveHours()" class="w-full py-2 rounded-xl bg-[#172A46] border border-[#D4AF37]/40 text-[#F3E5AB] text-xs font-bold">Update Hours</button>
+            <button onclick="toggleLiveAlert()" class="w-full py-2 rounded-xl ${appState.isLiveNow ? 'bg-slate-700 text-white' : 'bg-red-600 text-white'} text-xs font-bold">
+              ${appState.isLiveNow ? 'Turn Off Live Banner' : 'Trigger Live Service Banner'}
+            </button>
+          </div>
+        `;
+      } else if (sec === 'users') {
+        body.innerHTML = `
+          <div class="subcard-surface p-4 space-y-2.5">
+            <h3 class="font-bold text-sm text-[#F3E5AB]">Registered Users & Credentials (${appState.users.length})</h3>
+            ${appState.users.map((u, idx) => `
+              <div class="p-3 rounded-xl bg-[#0A192F] border border-[#D4AF37]/20 space-y-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-bold text-white">${escapeHtml(u.name)} ${u.blocked ? '<span class="text-red-400">(Blocked)</span>' : ''}</p>
+                    <p class="text-[11px] text-[#F3E5AB]">Email: ${escapeHtml(u.email || 'N/A')} • Confirmed: ${u.verified ? 'Yes' : 'No'}</p>
+                    <p class="text-[11px] text-slate-300">Password: <span class="font-mono text-[#D4AF37]">${escapeHtml(u.password)}</span></p>
+                  </div>
+                  <button onclick="toggleBlockUser(${idx})" class="px-2.5 py-1 rounded ${u.blocked ? 'bg-emerald-700 text-white' : 'bg-red-900/70 text-red-200'} text-[11px] font-semibold shrink-0">
+                    ${u.blocked ? 'Unblock' : 'Block'}
+                  </button>
+                </div>
+                <div class="flex gap-2">
+                  <input id="adm-reset-pw-${escapeHtml(u.id)}" type="text" placeholder="Set new password for ${escapeHtml(u.name)}" class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#112240] border border-[#D4AF37]/30 text-xs text-white" />
+                  <button onclick="adminSetUserPassword('${escapeHtml(u.id)}')" class="px-3 py-1.5 rounded-lg gold-btn text-xs shrink-0">Save Password</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="subcard-surface p-4 space-y-2.5">
+            <h3 class="font-bold text-sm text-[#F3E5AB]">Filtered Words</h3>
+            <p class="text-xs text-slate-300">${escapeHtml(appState.bannedWords.join(', '))}</p>
+            <div class="flex gap-2">
+              <input id="adm-ban-word" type="text" placeholder="Add word to filter..." class="flex-1 px-3 py-2 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-xs text-white" />
+              <button onclick="addBannedWord()" class="px-3.5 py-2 rounded-xl gold-btn text-xs">Add</button>
+            </div>
+          </div>
+        `;
+      } else if (sec === 'firebase') {
+        body.innerHTML = `
+          <div class="subcard-surface p-4 space-y-2.5 text-xs text-slate-300 leading-relaxed">
+            <h3 class="font-bold text-sm text-[#F3E5AB]">Realtime Cloud Sync Status</h3>
+            <p>Project: <strong class="text-white">${escapeHtml(FIREBASE_CONFIG.projectId)}</strong></p>
+            <p>Sync Mode: <strong class="${ENABLE_FIREBASE ? 'text-emerald-400' : 'text-amber-300'}">${ENABLE_FIREBASE ? 'Firebase Realtime Database Connected' : 'Local Browser Storage'}</strong></p>
+            <p class="text-[11px] text-slate-400">
+              Changes made in the Admin Control Center save locally and sync to Firebase Realtime Database so every device stays updated.
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    function saveBrandingText() {
+      appState.theme.appTitle = (document.getElementById('adm-app-title').value || '').trim() || 'Tree of Life Fellowship';
+      appState.theme.subtitle = (document.getElementById('adm-app-sub').value || '').trim() || 'ELCCmt • Billings, MT';
+      saveState();
+      pushGlobalStateToFirebase();
+      applyThemeToDOM();
+      showToast('Updated app title & subtitle.', 'success');
+    }
+
+    function saveThemeColors() {
+      appState.theme.primaryNavy = document.getElementById('adm-col-primary').value;
+      appState.theme.surfaceNavy = document.getElementById('adm-col-surface').value;
+      appState.theme.accentGold = document.getElementById('adm-col-gold').value;
+      saveState();
+      pushGlobalStateToFirebase();
+      applyThemeToDOM();
+      showToast('Theme colors applied.', 'success');
+    }
+
+    function handleLogoUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        appState.theme.logoDataUrl = String(e.target.result || '');
+        saveState();
+        pushGlobalStateToFirebase();
+        applyThemeToDOM();
+        renderAdminSection();
+        showToast('Custom PNG logo applied.', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomLogo() {
+      appState.theme.logoDataUrl = 'Gemini_Generated_Image_38a7ea8bf0db7504_3.png';
+      saveState();
+      pushGlobalStateToFirebase();
+      applyThemeToDOM();
+      renderAdminSection();
+      showToast('Reverted to default Tree of Life logo.', 'info');
+    }
+
+    function toggleDonationEnabled(idx, checked) {
+      if (!appState.donations[idx]) return;
+      appState.donations[idx].enabled = checked;
+      saveState();
+      pushGlobalStateToFirebase();
+    }
+
+    function saveDonationItem(idx) {
+      const item = appState.donations[idx];
+      if (!item) return;
+      item.handle = (document.getElementById('don-handle-' + idx).value || '').trim();
+      item.url = (document.getElementById('don-url-' + idx).value || '').trim();
+      item.memo = (document.getElementById('don-memo-' + idx).value || '').trim();
+      saveState();
+      pushGlobalStateToFirebase();
+      if (appState.activeTab === 'donate') renderMainContent();
+      showToast(`${item.name} giving details saved.`, 'success');
+    }
+
+    function createCustomTab() {
+      const label = (document.getElementById('new-tab-label').value || '').trim();
+      const icon = (document.getElementById('new-tab-icon').value || 'fa-star').trim();
+      if (!label) return showToast('Enter a tab name.', 'error');
+      const id = 'custom_' + Date.now();
+      appState.tabs.push({ id, label, icon, type: 'custom' });
+      appState.customTabData[id] = [];
+      document.getElementById('new-tab-label').value = '';
+      saveState();
+      pushGlobalStateToFirebase();
+      renderBottomNav();
+      renderAdminSection();
+      showToast(`Added "${label}" tab.`, 'success');
+    }
+
+    function moveTab(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= appState.tabs.length) return;
+      const [moved] = appState.tabs.splice(index, 1);
+      appState.tabs.splice(target, 0, moved);
+      saveState();
+      pushGlobalStateToFirebase();
+      renderBottomNav();
+      renderAdminSection();
+    }
+
+    function deleteTab(index) {
+      if (appState.tabs.length <= 1) return;
+      const removed = appState.tabs.splice(index, 1)[0];
+      if (appState.activeTab === removed.id) {
+        appState.activeTab = appState.tabs[0].id;
+      }
+      saveState();
+      pushGlobalStateToFirebase();
+      renderBottomNav();
+      renderMainContent();
+      renderAdminSection();
+    }
+
+    function addAnnouncement() {
+      const title = (document.getElementById('adm-ann-title').value || '').trim();
+      const body = (document.getElementById('adm-ann-body').value || '').trim();
+      if (!title || !body) return showToast('Enter headline and details.', 'error');
+      appState.announcements.unshift({
+        id: 'ann_' + Date.now(),
+        title,
+        body,
+        date: 'New'
+      });
+      document.getElementById('adm-ann-title').value = '';
+      document.getElementById('adm-ann-body').value = '';
+      saveState();
+      pushGlobalStateToFirebase();
+      if (appState.activeTab === 'home') renderMainContent();
+      showToast('Announcement published.', 'success');
+    }
+
+    function saveHours() {
+      appState.hours = (document.getElementById('adm-hours').value || '').trim() || appState.hours;
+      saveState();
+      pushGlobalStateToFirebase();
+      if (appState.activeTab === 'home') renderMainContent();
+      showToast('Service hours updated.', 'success');
+    }
+
+    function updateDutyCapacity(idx, val) {
+      const duty = appState.volunteerDuties[idx];
+      if (!duty) return;
+      const num = Math.max(1, parseInt(val, 10) || 1);
+      duty.capacity = num;
+      saveState();
+      showToast(`${duty.title} capacity set to ${num}.`, 'success');
+    }
+
+    function saveLiveChannelConfig() {
+      const hEl = document.getElementById('adm-yt-handle');
+      const cEl = document.getElementById('adm-yt-channel');
+      if (hEl && hEl.value.trim()) appState.liveConfig.youtubeHandle = hEl.value.trim();
+      if (cEl && cEl.value.trim()) appState.liveConfig.channelId = cEl.value.trim();
+      appState.liveConfig.streamTitle = `Tree of Life Fellowship • Live Broadcast (${appState.liveConfig.youtubeHandle})`;
+      saveState();
+      pushGlobalStateToFirebase();
+      if (appState.activeTab === 'live') renderMainContent();
+      showToast('YouTube channel settings saved.', 'success');
+    }
+
+    function toggleBlockUser(idx) {
+      const u = appState.users[idx];
+      if (!u) return;
+      u.blocked = !u.blocked;
+      saveState();
+      pushGlobalStateToFirebase();
+      renderAdminSection();
+    }
+
+    function adminSetUserPassword(userId) {
+      if (!appState.currentUser.isAdmin) return;
+      const input = document.getElementById('adm-reset-pw-' + userId);
+      const nextPass = (input && input.value || '').trim();
+      if (!nextPass) {
+        showToast('Enter a new password first.', 'error');
+        return;
+      }
+      const u = appState.users.find((item) => item.id === userId);
+      if (!u) return;
+      u.password = nextPass;
+      input.value = '';
+      saveState();
+      pushGlobalStateToFirebase();
+      renderAdminSection();
+      showToast(`Updated password for ${u.name}.`, 'success');
+    }
+
+    function addBannedWord() {
+      const input = document.getElementById('adm-ban-word');
+      const word = (input.value || '').trim().toLowerCase();
+      if (!word) return;
+      if (!appState.bannedWords.includes(word)) {
+        appState.bannedWords.push(word);
+        saveState();
+        pushGlobalStateToFirebase();
+      }
+      input.value = '';
+      renderAdminSection();
+      showToast(`Added "${word}" to filter.`, 'success');
+    }
+
+    function renderAll() {
+      applyThemeToDOM();
+      updateHeaderUserUI();
+      updateNotifBadge();
+      renderBottomNav();
+      renderMainContent();
+    }
+
+    // =========================================================================
+    // CORE HELPERS, PERSISTENCE, NAVIGATION, MODALS & QR CODE ENGINE
+    // =========================================================================
+    const LOCAL_STORAGE_KEY = 'treeOfLifeFellowshipState_v1';
+    const HOSTED_APP_URL = 'https://tree-of-life-app-418bf.web.app';
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-box');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-msg');
+      if (!box || !text) return;
+      text.textContent = msg;
+      if (icon) {
+        icon.className = type === 'error'
+          ? 'fa-solid fa-circle-exclamation text-red-400 text-lg shrink-0'
+          : type === 'success'
+            ? 'fa-solid fa-circle-check text-emerald-400 text-lg shrink-0'
+            : 'fa-solid fa-circle-info text-[#D4AF37] text-lg shrink-0';
+      }
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function updateQrCodeSrc() {
+      const img = document.getElementById('qr-code-img');
+      if (!img) return;
+      let targetUrl = HOSTED_APP_URL + '?install=1';
+      try {
+        const loc = window.location;
+        if (loc && (loc.protocol === 'https:' || loc.protocol === 'http:') && !loc.hostname.includes('localhost') && !loc.hostname.includes('127.0.0.1')) {
+          const url = new URL(loc.href);
+          url.searchParams.set('install', '1');
+          targetUrl = url.toString();
+        }
+      } catch (_) {}
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(targetUrl)}`;
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id === 'qr-modal') updateQrCodeSrc();
+      if (id === 'auth-modal') syncAuthModalUI();
+      if (id === 'notif-modal') renderNotifsModal();
+      el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function openMoreDrawer() {
+      const drawer = document.getElementById('more-tabs-drawer');
+      const grid = document.getElementById('drawer-tabs-grid');
+      if (grid) {
+        grid.innerHTML = appState.tabs.map((t) => `
+          <button onclick="switchTab('${escapeHtml(t.id)}'); closeMoreDrawer();" class="subcard-surface p-3 flex flex-col items-center gap-1.5 text-center ${appState.activeTab === t.id ? 'border-[#D4AF37] text-[#D4AF37]' : 'text-slate-200'}">
+            <i class="fa-solid ${escapeHtml(t.icon)} text-lg"></i>
+            <span class="text-[11px] font-semibold truncate w-full">${escapeHtml(t.label)}</span>
+          </button>
+        `).join('');
+      }
+      if (drawer) drawer.classList.remove('hidden');
+    }
+
+    function closeMoreDrawer() {
+      const drawer = document.getElementById('more-tabs-drawer');
+      if (drawer) drawer.classList.add('hidden');
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+    }
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          Object.assign(appState, parsed);
+          if (!appState.theme) appState.theme = createDefaultState().theme;
+          if (!appState.theme.logoDataUrl) appState.theme.logoDataUrl = 'Gemini_Generated_Image_38a7ea8bf0db7504_3.png';
+        }
+      } catch (_) {}
+    }
+
+    async function pushGlobalStateToFirebase() {
+      if (!ENABLE_FIREBASE) return;
+      try {
+        const payload = { ...appState };
+        delete payload.currentUser;
+        await fetch(RTDB_STATE_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {}
+    }
+
+    async function pullGlobalStateFromFirebase() {
+      if (!ENABLE_FIREBASE || isApplyingRemoteState) return;
+      try {
+        const res = await fetch(RTDB_STATE_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== 'object') return;
+        isApplyingRemoteState = true;
+        const localUser = appState.currentUser;
+        const localTab = appState.activeTab;
+        Object.assign(appState, data, { currentUser: localUser, activeTab: localTab });
+        saveState();
+        renderAll();
+      } catch (_) {
+      } finally {
+        isApplyingRemoteState = false;
+      }
+    }
+
+    function startRealtimeSyncLoop() {
+      if (!ENABLE_FIREBASE) return;
+      pullGlobalStateFromFirebase();
+      if (rtdbPollTimer) clearInterval(rtdbPollTimer);
+      rtdbPollTimer = setInterval(pullGlobalStateFromFirebase, 15000);
+    }
+
+    function saveAndPushGlobal() {
+      saveState();
+      pushGlobalStateToFirebase();
+      showToast('Saved and pushed globally!', 'success');
+    }
+
+    function resetDemoState() {
+      const fresh = createDefaultState();
+      Object.assign(appState, fresh);
+      saveState();
+      renderAll();
+      if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+        renderAdminSection();
+      }
+      showToast('Reset to default Fellowship data.', 'info');
+    }
+
+    function toggleLiveAlert() {
+      appState.isLiveNow = !appState.isLiveNow;
+      saveState();
+      pushGlobalStateToFirebase();
+      applyThemeToDOM();
+      renderAdminSection();
+      if (appState.isLiveNow) {
+        playNotificationSound();
+        showToast('Live Broadcast banner is now ON!', 'success');
+      } else {
+        showToast('Live Broadcast banner turned off.', 'info');
+      }
+    }
+
+    function adminAnswerAndPostFaq(faqId) {
+      const idx = appState.pendingFaqs.findIndex((f) => f.id === faqId);
+      if (idx === -1) return;
+      const input = document.getElementById('faq-ans-' + faqId);
+      const answer = (input && input.value || '').trim();
+      if (!answer) return showToast('Write an official answer first.', 'error');
+      const item = appState.pendingFaqs.splice(idx, 1)[0];
+      appState.faqs.push({ id: 'faq_' + Date.now(), q: item.q, a: answer });
+      saveState();
+      pushGlobalStateToFirebase();
+      renderAdminSection();
+      showToast('FAQ answered and posted globally.', 'success');
+    }
+
+    function applyThemeToDOM() {
+      const root = document.documentElement;
+      root.style.setProperty('--bg-primary', appState.theme.primaryNavy || '#0A192F');
+      root.style.setProperty('--bg-surface', appState.theme.surfaceNavy || '#112240');
+      root.style.setProperty('--accent-gold', appState.theme.accentGold || '#D4AF37');
+      const titleEl = document.getElementById('header-app-title');
+      const subEl = document.getElementById('header-subtitle');
+      if (titleEl) titleEl.textContent = appState.theme.appTitle || 'Tree of Life Fellowship';
+      if (subEl) {
+        const badge = appState.currentUser.isAdmin ? `<span id="admin-badge" class="px-1.5 py-0.2 bg-[#D4AF37] text-[#0A192F] font-bold rounded text-[9px] uppercase">Admin</span>` : `<span id="admin-badge" class="hidden"></span>`;
+        subEl.innerHTML = `<span>${escapeHtml(appState.theme.subtitle || 'ELCCmt • Billings, MT')}</span>${badge}`;
+      }
+      const logoImg = document.getElementById('custom-logo-img');
+      const defaultSvg = document.getElementById('default-logo-svg');
+      if (logoImg) {
+        logoImg.src = appState.theme.logoDataUrl || 'Gemini_Generated_Image_38a7ea8bf0db7504_3.png';
+        logoImg.classList.remove('hidden');
+      }
+      if (defaultSvg) defaultSvg.classList.add('hidden');
+      const banner = document.getElementById('live-alert-banner');
+      if (banner) banner.classList.toggle('hidden', !appState.isLiveNow);
+      applyPwaIconFromLogo();
+    }
+
+    function updateHeaderUserUI() {
+      const icon = document.getElementById('header-user-icon');
+      if (icon) {
+        icon.className = appState.currentUser.isAdmin
+          ? 'fa-solid fa-crown text-sm text-[#D4AF37]'
+          : appState.currentUser.isLoggedIn
+            ? 'fa-solid fa-user-check text-sm text-emerald-400'
+            : 'fa-solid fa-user-shield text-sm';
+      }
+    }
+
+    function syncAuthModalUI() {
+      const disp = document.getElementById('current-user-display');
+      const role = document.getElementById('current-user-role');
+      const signOutBtn = document.getElementById('sign-out-btn');
+      const adminBtn = document.getElementById('open-admin-dashboard-btn');
+      if (disp) disp.textContent = appState.currentUser.name || 'Guest Member';
+      if (role) role.textContent = appState.currentUser.isAdmin ? 'Admin Control Unlocked' : (appState.currentUser.isLoggedIn ? 'Verified Member' : 'Standard Access');
+      if (signOutBtn) signOutBtn.classList.toggle('hidden', !appState.currentUser.isLoggedIn && !appState.currentUser.isAdmin);
+      if (adminBtn) adminBtn.classList.toggle('hidden', !appState.currentUser.isAdmin);
+    }
+
+    function updateNotifBadge() {
+      const unread = (appState.notifications || []).filter((n) => !n.read).length;
+      const badge = document.getElementById('notif-badge');
+      if (!badge) return;
+      badge.textContent = unread;
+      badge.classList.toggle('hidden', unread === 0);
+    }
+
+    function renderNotifsModal() {
+      const list = document.getElementById('notif-list');
+      if (!list) return;
+      if (!appState.notifications.length) {
+        list.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No notifications yet.</p>`;
+        return;
+      }
+      list.innerHTML = appState.notifications.map((n) => `
+        <div class="subcard-surface p-3 text-xs ${n.read ? 'opacity-60' : 'border-[#D4AF37]/50'}">
+          <p class="text-slate-100 leading-snug">${escapeHtml(n.text)}</p>
+          <p class="text-[10px] text-slate-400 mt-1">${escapeHtml(n.time)}</p>
+        </div>
+      `).join('');
+    }
+
+    function markAllNotifsRead() {
+      appState.notifications.forEach((n) => { n.read = true; });
+      saveState();
+      updateNotifBadge();
+      renderNotifsModal();
+      showToast('All notifications marked read.', 'success');
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      saveState();
+      renderBottomNav();
+      renderMainContent();
+    }
+
+    function renderBottomNav() {
+      const nav = document.getElementById('bottom-nav');
+      if (!nav) return;
+      const primaryTabs = appState.tabs.slice(0, 4);
+      nav.innerHTML = primaryTabs.map((t) => `
+        <button onclick="switchTab('${escapeHtml(t.id)}')" class="nav-item ${appState.activeTab === t.id ? 'active' : 'text-slate-400'} flex flex-col items-center justify-center py-1.5 gap-1 relative">
+          <span class="nav-indicator opacity-0 scale-x-0 transition-all absolute top-0 w-8 h-0.5 rounded-full bg-[#D4AF37]"></span>
+          <i class="fa-solid ${escapeHtml(t.icon)} text-base"></i>
+          <span class="text-[10px] font-semibold truncate max-w-[68px]">${escapeHtml(t.label)}</span>
+        </button>
+      `).join('') + `
+        <button onclick="openMoreDrawer()" class="nav-item text-slate-400 flex flex-col items-center justify-center py-1.5 gap-1">
+          <i class="fa-solid fa-grid-2 text-base fa-grip"></i>
+          <span class="text-[10px] font-semibold">More</span>
+        </button>
+      `;
+    }
+
+    function renderMainContent() {
+      const main = document.getElementById('main-content');
+      if (!main) return;
+      const tab = appState.activeTab;
+
+      if (tab === 'home') {
+        main.innerHTML = `
+          <section class="card-surface p-4 space-y-2 text-center">
+            <p class="text-[11px] uppercase tracking-widest text-[#D4AF37] font-semibold">Shalom & Welcome</p>
+            <h2 class="font-royal text-xl font-bold gold-gradient-text">${escapeHtml(appState.theme.appTitle)}</h2>
+            <p class="text-xs text-slate-300">${escapeHtml(appState.hours)}</p>
+            <p class="text-[11px] text-slate-400"><i class="fa-solid fa-location-dot text-[#D4AF37] mr-1"></i> ${escapeHtml(appState.contact.address)}</p>
+          </section>
+
+          <section class="space-y-2.5">
+            <h3 class="font-royal text-sm font-bold text-[#F3E5AB] flex items-center gap-2"><i class="fa-solid fa-bullhorn text-[#D4AF37]"></i> Announcements</h3>
+            ${appState.announcements.map((a) => `
+              <div class="subcard-surface p-3.5 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-sm text-white">${escapeHtml(a.title)}</h4>
+                  <span class="text-[10px] text-[#D4AF37] shrink-0">${escapeHtml(a.date)}</span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(a.body)}</p>
+              </div>
+            `).join('')}
+          </section>
+
+          <section class="space-y-2">
+            <h3 class="font-royal text-sm font-bold text-[#F3E5AB] flex items-center gap-2"><i class="fa-solid fa-circle-question text-[#D4AF37]"></i> Frequently Asked Questions</h3>
+            ${appState.faqs.map((f) => `
+              <details class="faq-item subcard-surface overflow-hidden">
+                <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 font-bold text-xs text-[#F3E5AB]">
+                  <span>${escapeHtml(f.q)}</span>
+                  <i class="fa-solid fa-chevron-down faq-chevron text-[#D4AF37] text-[10px] shrink-0"></i>
+                </summary>
+                <div class="px-3.5 pb-3 pt-1 text-xs text-slate-300 leading-relaxed border-t border-[#D4AF37]/15">
+                  ${escapeHtml(f.a)}
+                </div>
+              </details>
+            `).join('')}
+          </section>
+        `;
+      } else if (tab === 'prayer') {
+        const canPost = Boolean(appState.currentUser.isLoggedIn || appState.currentUser.isAdmin);
+        main.innerHTML = `
+          <section class="card-surface p-4 space-y-2.5">
+            <h2 class="font-royal text-base font-bold text-[#D4AF37]"><i class="fa-solid fa-hands-praying mr-1.5"></i> Prayer Wall</h2>
+            <p class="text-xs text-slate-300">Share a prayer request with our fellowship.</p>
+            ${canPost ? `
+              <textarea id="prayer-input" rows="2" placeholder="Write your prayer request..." class="w-full p-3 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 text-xs text-white"></textarea>
+              <button onclick="addPrayerRequest()" class="w-full py-2.5 rounded-xl gold-btn text-xs">Post Prayer Request</button>
+            ` : `
+              <div class="subcard-surface p-3.5 text-center space-y-2.5 border border-[#D4AF37]/40">
+                <p class="text-xs text-slate-200"><i class="fa-solid fa-lock text-[#D4AF37] mr-1"></i> You must be signed in to post or reply.</p>
+                <button onclick="openModal('auth-modal'); switchAuthMode('signin');" class="w-full py-2 rounded-xl gold-btn text-xs">Sign In / Create Account</button>
+              </div>
+            `}
+          </section>
+          <section class="space-y-2.5">
+            ${appState.prayers.map((p) => `
+              <div class="subcard-surface p-3.5 space-y-2">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-[#F3E5AB]">${escapeHtml(p.authorName)}</span>
+                  <span class="text-slate-400">${escapeHtml(p.timestamp)}</span>
+                </div>
+                <p class="text-xs text-slate-200 leading-relaxed">${escapeHtml(p.text)}</p>
+              </div>
+            `).join('')}
+          </section>
+        `;
+      } else if (tab === 'donate') {
+        main.innerHTML = `
+          <section class="card-surface p-4 space-y-2">
+            <h2 class="font-royal text-base font-bold text-[#D4AF37]"><i class="fa-solid fa-hand-holding-heart mr-1.5"></i> Tithes & Offerings</h2>
+            <p class="text-xs text-slate-300">Thank you for faithfully supporting Tree of Life Fellowship.</p>
+          </section>
+          <section class="space-y-2.5">
+            ${appState.donations.filter((d) => d.enabled).map((d) => `
+              <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="subcard-surface p-4 flex items-center justify-between gap-3 block hover:border-[#D4AF37]">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0" style="background:${escapeHtml(d.color || '#D4AF37')}">
+                    <i class="${d.icon.startsWith('fa-brands') ? escapeHtml(d.icon) : 'fa-solid ' + escapeHtml(d.icon)}"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm text-white truncate">${escapeHtml(d.name)}</p>
+                    <p class="text-[11px] text-[#F3E5AB] truncate">${escapeHtml(d.handle)}</p>
+                    <p class="text-[10px] text-slate-400">${escapeHtml(d.memo)}</p>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[#D4AF37] text-xs shrink-0"></i>
+              </a>
+            `).join('')}
+          </section>
+        `;
+      } else if (tab === 'volunteer') {
+        main.innerHTML = `
+          <section class="card-surface p-4 space-y-2">
+            <h2 class="font-royal text-base font-bold text-[#D4AF37]"><i class="fa-solid fa-people-carry-box mr-1.5"></i> Volunteer Teams</h2>
+            <p class="text-xs text-slate-300">Serve alongside our fellowship family.</p>
+          </section>
+          <section class="space-y-2.5">
+            ${appState.volunteerDuties.map((d) => `
+              <div class="subcard-surface p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-sm text-white">${escapeHtml(d.title)}</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#F3E5AB] text-[10px] font-semibold">${escapeHtml(d.volunteers.length)} / ${escapeHtml(d.capacity || 4)}</span>
+                </div>
+                <p class="text-[11px] text-[#D4AF37]">${escapeHtml(d.term)}</p>
+                <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(d.description)}</p>
+              </div>
+            `).join('')}
+          </section>
+        `;
+      } else if (tab === 'events') {
+        main.innerHTML = `
+          <section class="card-surface p-4 space-y-1">
+            <h2 class="font-royal text-base font-bold text-[#D4AF37]"><i class="fa-solid fa-calendar-days mr-1.5"></i> Upcoming Events</h2>
+          </section>
+          <section class="space-y-2.5">
+            ${appState.events.map((ev) => `
+              <div class="subcard-surface p-4 space-y-1.5">
+                <h3 class="font-bold text-sm text-white">${escapeHtml(ev.title)}</h3>
+                <p class="text-[11px] text-[#D4AF37]">${escapeHtml(ev.date)} • ${escapeHtml(ev.time)}</p>
+                <p class="text-[11px] text-slate-400"><i class="fa-solid fa-location-dot mr-1"></i> ${escapeHtml(ev.location)}</p>
+                <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(ev.description)}</p>
+              </div>
+            `).join('')}
+          </section>
+        `;
+      } else if (tab === 'community') {
+        main.innerHTML = `
+          <section class="card-surface p-4 space-y-1">
+            <h2 class="font-royal text-base font-bold text-[#D4AF37]"><i class="fa-solid fa-users mr-1.5"></i> Community Board</h2>
+          </section>
+          <section class="space-y-2.5">
+            ${appState.communityPosts.map((cp) => `
+              <div class="subcard-surface p-4 space-y-1.5">
+                <div class="flex items-center justify-between text-[10px]">
+                  <span class="px-2 py-0.5 rounded bg-[#D4AF37]/20 text-[#F3E5AB] font-semibold">${escapeHtml(cp.category)}</span>
+                  <span class="text-slate-400">${escapeHtml(cp.timestamp)}</span>
+                </div>
+                <h3 class="font-bold text-sm text-white">${escapeHtml(cp.title)}</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(cp.body)}</p>
+              </div>
+            `).join('')}
+          </section>
+        `;
+      } else if (tab === 'live') {
+        main.innerHTML = `
+          <section class="card-surface p-4 space-y-3">
+            <h2 class="font-royal text-base font-bold text-[#D4AF37]"><i class="fa-solid fa-tower-broadcast mr-1.5"></i> Live Broadcast</h2>
+            <p class="text-xs text-slate-300">${escapeHtml(appState.liveConfig.streamTitle)}</p>
+            <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-[#D4AF37]/30 flex items-center justify-center">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(appState.liveConfig.channelId)}" title="Live Stream" frameborder="0" allowfullscreen></iframe>
+            </div>
+          </section>
+        `;
+      } else {
+        const customTab = appState.tabs.find((t) => t.id === tab);
+        main.innerHTML = `
+          <section class="card-surface p-4 space-y-2 text-center">
+            <h2 class="font-royal text-base font-bold text-[#D4AF37]">${escapeHtml(customTab ? customTab.label : 'Custom Tab')}</h2>
+            <p class="text-xs text-slate-300">Managed from Admin Control Center.</p>
+          </section>
+        `;
+      }
+    }
+
+    function addPrayerRequest() {
+      if (!appState.currentUser.isLoggedIn && !appState.currentUser.isAdmin) {
+        openModal('auth-modal');
+        showToast('Please sign in or create an account to post or reply.', 'error');
+        return;
+      }
+      const input = document.getElementById('prayer-input');
+      const text = (input && input.value || '').trim();
+      if (!text) return showToast('Write your prayer request first.', 'error');
+      appState.prayers.unshift({
+        id: 'pray_' + Date.now(),
+        authorId: appState.currentUser.id,
+        authorName: appState.currentUser.name || 'Guest Member',
+        isAnonymous: false,
+        text,
+        timestamp: 'Just now',
+        subscribers: [appState.currentUser.id],
+        replies: []
+      });
+      input.value = '';
+      saveState();
+      pushGlobalStateToFirebase();
+      renderMainContent();
+      showToast('Prayer request posted!', 'success');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+      renderAll();
+      startRealtimeSyncLoop();
+
+      // Update QR code to point to this app URL (instead of the church website)
+      updateQrCodeSrc();
+
+      // Capture native install prompt and open install instructions when opened via QR
+      let deferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (new URLSearchParams(window.location.search).get('install') === '1') {
+          deferredInstallPrompt.prompt();
+        }
+      });
+      if (new URLSearchParams(window.location.search).get('install') === '1') {
+        openModal('qr-modal');
+      }
+    });
+  </script>
+</body>
+</html>
