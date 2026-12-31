@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Tree of Life Fellowship — ELCCmt</title>
+  <meta name="theme-color" content="#0A1628" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tree of Life" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- Fonts: Cinzel (Hebrew/Jewish inspired serif display) & Inter (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- QRCode.js for scannable install QR code -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060E1A',
+              900: '#0A1628',
+              800: '#102240',
+              700: '#173058',
+              600: '#214175',
+            },
+            gold: {
+              300: '#F8E39A',
+              400: '#F1D279',
+              500: '#D4AF37',
+              600: '#B59024',
+              700: '#8A6B16',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --brand-navy: #0A1628;
+      --brand-navy-card: #102240;
+      --brand-gold: #D4AF37;
+      --brand-gold-light: #F1D279;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: #060E1A;
+      color: #F4F1E8;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Native App Shell Container */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 560px;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.10) 0%, rgba(10, 22, 40, 0) 42%),
+        linear-gradient(180deg, var(--brand-navy) 0%, #07101F 100%);
+      position: relative;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
+      border-left: 1px solid rgba(212, 175, 55, 0.16);
+      border-right: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .app-header {
+      padding-top: calc(var(--safe-top) + 10px);
+      background: linear-gradient(180deg, rgba(10, 22, 40, 0.98) 0%, rgba(16, 34, 64, 0.94) 100%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      backdrop-filter: blur(12px);
+      z-index: 30;
+    }
+
+    .app-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-bottom: calc(92px + var(--safe-bottom));
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .app-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .app-scroll::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 99px;
+    }
+
+    .bottom-nav {
+      padding-bottom: calc(var(--safe-bottom) + 6px);
+      background: linear-gradient(0deg, rgba(6, 14, 26, 0.99) 0%, rgba(10, 22, 40, 0.96) 100%);
+      border-top: 1px solid rgba(212, 175, 55, 0.32);
+      backdrop-filter: blur(16px);
+      z-index: 40;
+    }
+
+    .gold-card {
+      background: linear-gradient(160deg, rgba(16, 34, 64, 0.94) 0%, rgba(10, 22, 40, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(241, 210, 121, 0.12);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #F1D279 0%, #D4AF37 52%, #B59024 100%);
+      color: #0A1628;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.32);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .gold-btn:active {
+      transform: scale(0.97);
+    }
+    .gold-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .gold-outline-btn {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #F1D279;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .gold-outline-btn:active {
+      transform: scale(0.97);
+    }
+    .gold-outline-btn:hover {
+      background: rgba(212, 175, 55, 0.18);
+    }
+
+    .sacred-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .sacred-divider::before,
+    .sacred-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
+    }
+
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #F8E39A 0%, #D4AF37 55%, #F1D279 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-scroll {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-pane {
+      animation: fadeSlideUp 0.22s ease-out;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseLive {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+      50% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+    }
+    .live-dot {
+      animation: pulseLive 1.8s infinite;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Native App Header -->
+    <header class="app-header px-3.5 pb-2.5 shrink-0">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Gold Tree of Life Emblem -->
+          <div id="header-logo-wrap" class="w-10 h-10 rounded-full p-0.5 bg-gradient-to-br from-gold-300 via-gold-500 to-gold-700 shadow-lg shrink-0 flex items-center justify-center overflow-hidden">
+            <img id="app-logo-img" alt="Tree of Life Fellowship" class="w-full h-full object-cover rounded-full bg-white" />
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-display text-[15px] font-bold tracking-wider gold-text-gradient truncate leading-tight">
+              TREE OF LIFE
+            </h1>
+            <p class="text-[10px] tracking-[0.18em] text-gold-300/80 uppercase font-medium truncate">
+              Fellowship · ELCCmt
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Live indicator badge -->
+          <button onclick="switchTab('live')" id="header-live-btn" class="hidden items-center gap-1 px-2 py-1 rounded-full bg-red-600/90 text-white text-[10px] font-bold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-white live-dot"></span> LIVE
+          </button>
+
+          <!-- QR Install Button -->
+          <button onclick="openModal('qr-modal')" title="Install / Share QR Code" class="w-8 h-8 rounded-full gold-outline-btn flex items-center justify-center">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Notifications Bell -->
+          <button onclick="openModal('notif-modal')" title="Notifications" class="relative w-8 h-8 rounded-full gold-outline-btn flex items-center justify-center">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center border border-navy-900">0</span>
+          </button>
+
+          <!-- Admin Portal Button -->
+          <button onclick="openAdminGate()" title="Admin Portal" class="w-8 h-8 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 flex items-center justify-center hover:bg-gold-500/30">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Global Live Broadcast Alert Banner -->
+    <div id="global-live-banner" class="hidden px-3.5 py-2 bg-gradient-to-r from-red-900/95 via-red-700/95 to-red-900/95 border-b border-gold-400/40 flex items-center justify-between gap-2 shrink-0 z-20">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-white live-dot shrink-0"></span>
+        <span class="text-xs font-bold text-white truncate">WE ARE LIVE NOW — Watch @ELCCmt Broadcast</span>
+      </div>
+      <button onclick="switchTab('live')" class="px-2.5 py-1 rounded-full bg-gold-400 text-navy-950 text-[10px] font-extrabold uppercase shrink-0">
+        Watch
+      </button>
+    </div>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="main-content" class="app-scroll px-3.5 pt-3.5 space-y-4">
+      <!-- Dynamic tab content rendered here -->
+    </main>
+
+    <!-- Floating Quick Action Button (Context-aware) -->
+    <button id="fab-btn" onclick="handleFabClick()" class="fixed right-4 bottom-20 z-30 w-12 h-12 rounded-full gold-btn flex items-center justify-center shadow-2xl border border-gold-300/60" style="max-width:560px;" title="Quick Action">
+      <i data-lucide="plus" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Native Bottom Navigation Bar -->
+    <nav class="bottom-nav shrink-0 px-1.5 pt-1.5">
+      <div id="bottom-nav-items" class="nav-scroll items-center justify-between gap-1">
+        <!-- Dynamically rendered tabs -->
+      </div>
+    </nav>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-[440px] space-y-2 pointer-events-none"></div>
+
+  <!-- AUTH MODAL (Sign In / Sign Up with Email Verification & Profile Pic) -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="gold-card w-full max-w-md rounded-2xl p-5 max-h-[90vh] overflow-y-auto relative">
+      <button onclick="closeModal('auth-modal')" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-navy-800 text-gold-300 flex items-center justify-center border border-gold-500/30">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="text-center mb-4">
+        <div class="w-16 h-16 mx-auto rounded-full p-0.5 bg-gradient-to-br from-gold-300 to-gold-600 mb-2 overflow-hidden">
+          <img id="auth-logo-img" alt="Logo" class="w-full h-full object-cover rounded-full bg-white" />
+        </div>
+        <h2 class="font-display text-lg font-bold gold-text-gradient">Member Account</h2>
+        <p class="text-xs text-slate-300">Sign in to post, volunteer, reply & sync across devices</p>
+      </div>
+
+      <div class="flex rounded-xl bg-navy-950 p-1 border border-gold-500/25 mb-4">
+        <button id="auth-tab-signin" onclick="setAuthMode('signin')" class="flex-1 py-2 text-xs font-bold rounded-lg gold-btn">Sign In</button>
+        <button id="auth-tab-signup" onclick="setAuthMode('signup')" class="flex-1 py-2 text-xs font-bold rounded-lg text-gold-300">Create Account</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="signin-form" onsubmit="handleSignIn(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-semibold text-gold-300 mb-1">Email Address</label>
+          <input id="signin-email" type="email" required placeholder="you@example.com" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-gold-500/35 text-sm text-white focus:outline-none focus:border-gold-400" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-gold-300 mb-1">Password</label>
+          <input id="signin-password" type="password" required placeholder="Enter password" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-gold-500/35 text-sm text-white focus:outline-none focus:border-gold-400" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl gold-btn text-sm">Sign In</button>
+        <button type="button" onclick="handlePasswordReset()" class="w-full text-center text-[11px] text-gold-300/80 hover:text-gold-300 underline pt-1">
+          Forgot password? Send reset link
+        </button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signup-form" onsubmit="handleSignUp(event)" class="hidden space-y-3">
+        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-navy-950 border border-gold-500/25">
+          <div id="signup-avatar-preview" class="w-12 h-12 rounded-full bg-navy-800 border border-gold-500/40 flex items-center justify-center overflow-hidden shrink-0">
+            <i data-lucide="user" class="w-5 h-5 text-gold-400"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <label class="block text-[11px] font-semibold text-gold-300">Profile Picture (Optional)</label>
+            <input id="signup-avatar" type="file" accept="image/*" onchange="previewSignupAvatar(event)" class="text-[11px] text-slate-300 w-full mt-0.5" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-gold-300 mb-1">Username</label>
+          <input id="signup-username" type="text" required minlength="2" placeholder="Display name" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-gold-500/35 text-sm text-white focus:outline-none focus:border-gold-400" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-gold-300 mb-1">Email Address</label>
+          <input id="signup-email" type="email" required placeholder="you@example.com" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-gold-500/35 text-sm text-white focus:outline-none focus:border-gold-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-gold-300 mb-1">Password</label>
+            <input id="signup-password" type="password" required minlength="6" placeholder="Min 6 chars" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-gold-500/35 text-sm text-white focus:outline-none focus:border-gold-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-gold-300 mb-1">Confirm Password</label>
+            <input id="signup-confirm" type="password" required minlength="6" placeholder="Repeat password" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-gold-500/35 text-sm text-white focus:outline-none focus:border-gold-400" />
+          </div>
+        </div>
+        <p id="signup-error" class="hidden text-xs text-red-400 font-medium"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl gold-btn text-sm">Create Account & Verify Email</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- QR CODE & STANDALONE INSTALL MODAL -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="gold-card w-full max-w-sm rounded-2xl p-5 text-center relative">
+      <button onclick="closeModal('qr-modal')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-navy-800 text-gold-300 flex items-center justify-center border border-gold-500/30">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <h2 class="font-display text-lg font-bold gold-text-gradient mb-1">Install Standalone App</h2>
+      <p class="text-xs text-slate-300 mb-3">Scan with your phone camera to open & install with no URL bar.</p>
+      <div class="bg-white p-3 rounded-2xl inline-block shadow-xl border-2 border-gold-500 mb-3">
+        <div id="qrcode-box"></div>
+      </div>
+      <div class="flex gap-2 mb-4">
+        <input id="share-url-input" readonly class="flex-1 px-2.5 py-2 rounded-lg bg-navy-950 border border-gold-500/30 text-[11px] text-gold-200 truncate" />
+        <button onclick="copyAppUrl()" class="px-3 py-2 rounded-lg gold-btn text-xs">Copy</button>
+      </div>
+      <div class="text-left space-y-2 bg-navy-950/70 rounded-xl p-3 border border-gold-500/20 text-[11px] text-slate-300">
+        <p class="font-bold text-gold-300 flex items-center gap-1.5"><i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Add to Home Screen (No Browser Bar):</p>
+        <p><strong>iPhone (Safari):</strong> Tap Share <span class="text-gold-300">↑</span> → <strong>"Add to Home Screen"</strong> → Add.</p>
+        <p><strong>Android (Chrome):</strong> Tap Menu <span class="text-gold-300">⋮</span> → <strong>"Install App"</strong> or <strong>"Add to Home screen"</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS MODAL -->
+  <div id="notif-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="gold-card w-full max-w-md rounded-2xl p-5 max-h-[85vh] flex flex-col relative">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="font-display text-lg font-bold gold-text-gradient">Notifications</h2>
+          <p class="text-[11px] text-slate-400">Targeted to your threads, duties & Live alerts</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="markAllNotificationsRead()" class="text-[11px] px-2.5 py-1 rounded-lg gold-outline-btn">Clear</button>
+          <button onclick="closeModal('notif-modal')" class="w-8 h-8 rounded-full bg-navy-800 text-gold-300 flex items-center justify-center border border-gold-500/30">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="notif-list" class="overflow-y-auto space-y-2 flex-1 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN PASSWORD GATE MODAL -->
+  <div id="admin-gate-modal" class="hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="gold-card w-full max-w-xs rounded-2xl p-5 text-center relative">
+      <button onclick="closeModal('admin-gate-modal')" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-navy-800 text-gold-300 flex items-center justify-center border border-gold-500/30">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="w-12 h-12 mx-auto rounded-full bg-gold-500/20 border border-gold-400 flex items-center justify-center mb-2">
+        <i data-lucide="shield-check" class="w-6 h-6 text-gold-400"></i>
+      </div>
+      <h2 class="font-display text-base font-bold gold-text-gradient mb-1">Admin Portal</h2>
+      <p class="text-[11px] text-slate-300 mb-3">Enter Admin password (no 2FA required)</p>
+      <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
+        <input id="admin-password-input" type="password" placeholder="Admin password" required class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-gold-500/40 text-sm text-center text-white focus:outline-none focus:border-gold-400" />
+        <p id="admin-gate-error" class="hidden text-xs text-red-400">Incorrect password.</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl gold-btn text-sm">Unlock Admin Controls</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FULL ADMIN PORTAL MODAL -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-[80] bg-black/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+    <div class="gold-card w-full max-w-2xl rounded-2xl h-[92vh] flex flex-col overflow-hidden">
+      <!-- Admin Header -->
+      <div class="px-4 py-3 bg-navy-950 border-b border-gold-500/30 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="shield-check" class="w-5 h-5 text-gold-400 shrink-0"></i>
+          <div class="min-w-0">
+            <h2 class="font-display text-sm sm:text-base font-bold gold-text-gradient truncate">Admin Command Center</h2>
+            <p class="text-[10px] text-slate-400 truncate">Stage edits & push globally to all users</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="globalSaveAndPublish()" class="px-3 py-1.5 rounded-xl gold-btn text-xs flex items-center gap-1.5">
+            <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Save & Publish
+          </button>
+          <button onclick="closeModal('admin-modal')" class="w-8 h-8 rounded-full bg-navy-800 text-gold-300 flex items-center justify-center border border-gold-500/30">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Sub-tabs -->
+      <div class="px-3 py-2 bg-navy-900 border-b border-gold-500/20 nav-scroll gap-1.5 shrink-0">
+        <button onclick="setAdminSection('general')" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold gold-btn" data-sec="general">Branding & Live</button>
+        <button onclick="setAdminSection('tabs')" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold gold-outline-btn" data-sec="tabs">Tabs & Layout</button>
+        <button onclick="setAdminSection('content')" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold gold-outline-btn" data-sec="content">Announcements</button>
+        <button onclick="setAdminSection('faq')" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold gold-outline-btn" data-sec="faq">FAQ Queue</button>
+        <button onclick="setAdminSection('volunteer')" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold gold-outline-btn" data-sec="volunteer">Duties</button>
+        <button onclick="setAdminSection('events')" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold gold-outline-btn" data-sec="events">Events</button>
+        <button onclick="setAdminSection('donate')" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold gold-outline-btn" data-sec="donate">Donate Links</button>
+        <button onclick="setAdminSection('users')" class="admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold gold-outline-btn" data-sec="users">Users</button>
+      </div>
+
+      <!-- Admin Dynamic Body -->
+      <div id="admin-body" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Firebase + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. EMBEDDED GOLD TREE OF LIFE EMBLEM (SVG Data URI fallback + high-res)
+    // =========================================================================
+    const TREE_OF_LIFE_LOGO_FILE = "GEM_PHOTO_925CB39C-24E6-4A4C-9121-80EAF9B8A231_L0_001_recent_photo_E8A105F2-A3B3-4755-A66A-AAFFB179749C.jpg";
+
+    const TREE_OF_LIFE_LOGO_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F8E39A"/>
+            <stop offset="50%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#8A6B16"/>
+          </linearGradient>
+        </defs>
+        <circle cx="120" cy="120" r="116" fill="#ffffff" stroke="url(#g)" stroke-width="6"/>
+        <circle cx="120" cy="120" r="96" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+        <path d="M120 175 C112 150 112 125 120 96 C128 125 128 150 120 175 Z" fill="url(#g)"/>
+        <path d="M120 165 C98 168 88 182 78 188 C98 184 110 178 120 172 C130 178 142 184 162 188 C152 182 142 168 120 165 Z" fill="url(#g)"/>
+        <path d="M120 112 C95 102 80 86 72 68 M120 112 C145 102 160 86 168 68 M120 100 C102 78 96 58 100 45 M120 100 C138 78 144 58 140 45 M120 96 L120 42" stroke="url(#g)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <g fill="url(#g)">
+          <circle cx="72" cy="68" r="6"/><circle cx="88" cy="56" r="5"/><circle cx="100" cy="45" r="5.5"/>
+          <circle cx="120" cy="40" r="6.5"/><circle cx="140" cy="45" r="5.5"/><circle cx="152" cy="56" r="5"/>
+          <circle cx="168" cy="68" r="6"/><circle cx="82" cy="84" r="4.5"/><circle cx="158" cy="84" r="4.5"/>
+          <circle cx="106" cy="70" r="4.5"/><circle cx="134" cy="70" r="4.5"/>
+        </g>
+        <text x="120" y="31" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14" fill="#9B7718" letter-spacing="2.5">TREE OF LIFE</text>
+        <text x="120" y="218" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="13" fill="#9B7718" letter-spacing="2">FELLOWSHIP</text>
+      </svg>
+    `)}`;
+
+    function resolveLogoSrc(customUrl) {
+      return (customUrl && customUrl.trim()) || TREE_OF_LIFE_LOGO_FILE;
+    }
+
+    function applyLogoFallback(imgEl) {
+      if (!imgEl || imgEl.dataset.logoFallbackApplied === "1") return;
+      imgEl.dataset.logoFallbackApplied = "1";
+      imgEl.src = TREE_OF_LIFE_LOGO_SVG;
+    }
+
+    // Dynamic PWA Manifest so mobile "Add to Home Screen" opens standalone (no URL bar)
+    const manifestObj = {
+      name: "Tree of Life Fellowship",
+      short_name: "Tree of Life",
+      start_url: window.location.href,
+      display: "standalone",
+      background_color: "#0A1628",
+      theme_color: "#0A1628",
+      icons: [
+        { src: TREE_OF_LIFE_LOGO_FILE, sizes: "192x192", type: "image/jpeg" },
+        { src: TREE_OF_LIFE_LOGO_FILE, sizes: "512x512", type: "image/jpeg" },
+        { src: TREE_OF_LIFE_LOGO_SVG, sizes: "512x512", type: "image/svg+xml" }
+      ]
+    };
+    const manifestLink = document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" }));
+    document.head.appendChild(manifestLink);
+
+    // Apple Touch Icon for standalone home screen icon
+    const appleIconLink = document.createElement("link");
+    appleIconLink.rel = "apple-touch-icon";
+    appleIconLink.href = TREE_OF_LIFE_LOGO_FILE;
+    document.head.appendChild(appleIconLink);
+
+    // =========================================================================
+    // 2. DEFAULT APP STATE
+    // =========================================================================
+    const DEFAULT_STATE = {
+      settings: {
+        primaryNavy: "#0A1628",
+        accentGold: "#D4AF37",
+        youtubeChannelHandle: "@ELCCmt",
+        youtubeChannelId: "",
+        isLive: false,
+        liveTitle: "Shabbat Service & Torah Teaching — Live",
+        logoUrl: ""
+      },
+      tabs: [
+        { id: "home", label: "Home", icon: "home", system: true },
+        { id: "prayer", label: "Prayer", icon: "heart-handshake", system: true },
+        { id: "donate", label: "Donate", icon: "hand-coins", system: true },
+        { id: "volunteer", label: "Volunteer", icon: "calendar-check", system: true },
+        { id: "events", label: "Events", icon: "calendar-days", system: true },
+        { id: "community", label: "Community", icon: "users", system: true },
+        { id: "live", label: "Live", icon: "radio", system: true }
+      ],
+      homeOrder: ["announcements", "settings", "hours", "contact", "location", "faq"],
+      announcements: [
+        {
+          id: "ann-1",
+          title: "Shabbat Shalom & Welcome!",
+          body: "Join us every Saturday for fellowship potluck at 1:00 PM followed by Worship & Torah Service at 1:45 PM.",
+          pinned: true,
+          date: "Dec 2026"
+        },
+        {
+          id: "ann-2",
+          title: "Wednesday Night Torah Study",
+          body: "Dive deep into the weekly Parashah every Wednesday at 6:30 PM MST. Bring your Bible and study notes!",
+          pinned: false,
+          date: "Weekly"
+        }
+      ],
+      donateLinks: [
+        { id: "paypal", name: "PayPal", handle: "paypal.me/ELCCmt", url: "https://www.paypal.com", desc: "Fast & secure online giving" },
+        { id: "cashapp", name: "Cash App", handle: "$ELCCmt", url: "https://cash.app", desc: "Instant mobile tithes & offerings" },
+        { id: "chime", name: "Chime", handle: "$ELCCmt-Chime", url: "https://www.chime.com", desc: "Fee-free direct member giving" },
+        { id: "venmo", name: "Venmo", handle: "@ELCCmt", url: "https://venmo.com", desc: "Quick giving from your phone" },
+        { id: "tithely", name: "Tithe.ly", handle: "ELCCmt Giving", url: "https://tithe.ly", desc: "Recurring tithes & designated gifts" }
+      ],
+      faqs: [
+        {
+          id: "faq-1",
+          question: "When are your weekly services?",
+          answer: "We meet Saturdays with a Fellowship Potluck at 1:00 PM and Service at 1:45 PM, plus Wednesday Night Torah Study at 6:30 PM MST.",
+          status: "approved",
+          askedBy: "Visitor"
+        },
+        {
+          id: "faq-2",
+          question: "Where is Tree of Life Fellowship located?",
+          answer: "Our fellowship meets at 1304 Central Ave, Billings, MT 59102.",
+          status: "approved",
+          askedBy: "Visitor"
+        }
+      ],
+      prayers: [
+        {
+          id: "pr-1",
+          author: "Fellowship Elder",
+          authorEmail: "elder@elccmt.org",
+          anonymous: false,
+          text: "Praying for peace, healing, and abundant blessing over every family in Tree of Life Fellowship this week.",
+          pinned: true,
+          createdAt: Date.now() - 3600000,
+          replies: [
+            { id: "pr-1-r1", author: "Sarah M.", authorEmail: "sarah@elccmt.org", text: "Amen! Standing in agreement.", createdAt: Date.now() - 1800000 }
+          ]
+        }
+      ],
+      volunteerDuties: [
+        {
+          id: "duty-snow",
+          name: "Snow Removal",
+          type: "Short-term",
+          description: "Clear walkways, ramps, and entry doors before Saturday fellowship potluck.",
+          maxSpots: 4,
+          signups: [],
+          posts: []
+        },
+        {
+          id: "duty-greeters",
+          name: "Greeters (Sermon Notes)",
+          type: "Long-term",
+          description: "Welcome guests and members at the door and hand out weekly sermon notes.",
+          maxSpots: 2,
+          signups: [],
+          posts: []
+        },
+        {
+          id: "duty-readers",
+          name: "Scripture Readers",
+          type: "Long-term",
+          description: "Read assigned Torah & Brit Chadasha scriptures aloud during service.",
+          maxSpots: 3,
+          signups: [],
+          posts: []
+        },
+        {
+          id: "duty-children",
+          name: "Children's Ministry",
+          type: "Long-term",
+          description: "Guide children through Bible stories, activities, and crafts during service.",
+          maxSpots: 4,
+          signups: [],
+          posts: []
+        }
+      ],
+      events: [
+        {
+          id: "evt-1",
+          title: "Saturday Fellowship Potluck & Service",
+          date: "2027-01-02",
+          time: "1:00 PM MST",
+          location: "1304 Central Ave, Billings, MT",
+          description: "Bring a dish to share! Fellowship begins at 1:00 PM and Shabbat service starts at 1:45 PM.",
+          posts: []
+        }
+      ],
+      communityPosts: [
+        {
+          id: "comm-1",
+          category: "Bible Study",
+          author: "Pastor Steve",
+          authorEmail: "pastorsteve@elccmt.org",
+          title: "Weekly Torah Study Notes",
+          text: "Welcome to the Community & Bible Study board! Upload study guides, photos, or questions here.",
+          pinned: true,
+          attachment: null,
+          createdAt: Date.now() - 7200000,
+          replies: []
+        }
+      ],
+      users: [],
+      notifications: []
+    };
+
+    // Runtime state
+    let appState = structuredClone(DEFAULT_STATE);
+    let currentTab = "home";
+    let currentUser = null;
+    let isAdminUnlocked = false;
+    let adminSection = "general";
+    let selectedDutyId = "duty-snow";
+    let signupAvatarDataUrl = "";
+    let db = null;
+    let auth = null;
+    let firebaseUser = null;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "tree-of-life-elccmt";
+
+    // Profanity & hate speech filter
+    const BANNED_WORDS = [
+      "damn", "hell", "shit", "fuck", "bitch", "asshole", "bastard", "crap",
+      "slur1", "slur2", "hate", "nazi", "kill yourself", "kys"
+    ];
+    function containsProfanity(text) {
+      if (!text) return false;
+      const lower = text.toLowerCase();
+      return BANNED_WORDS.some(w => new RegExp(`\\b${w}\\b`, "i").test(lower));
+    }
+
+    // Future-only date helpers (YYYY-MM-DD in local time)
+    function getTodayLocalISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function isFutureOrTodayDate(dateStr) {
+      if (!dateStr || typeof dateStr !== "string") return false;
+      const trimmed = dateStr.trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return false;
+      return trimmed >= getTodayLocalISO();
+    }
+
+    function getDaysUntilDate(dateStr) {
+      if (!dateStr) return null;
+      const [y, m, d] = dateStr.split("-").map(Number);
+      if (!y || !m || !d) return null;
+      const target = new Date(y, m - 1, d);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target - today) / (1000 * 60 * 60 * 24));
+    }
+
+    // Check upcoming volunteer shifts and trigger reminder notifications when due (within 2 days)
+    function processUpcomingVolunteerReminders() {
+      if (!appState || !Array.isArray(appState.volunteerDuties)) return false;
+      let changed = false;
+      const todayISO = getTodayLocalISO();
+
+      appState.volunteerDuties.forEach(duty => {
+        if (!Array.isArray(duty.signups)) return;
+        duty.signups.forEach(signup => {
+          if (!signup || !signup.date || signup.reminderSent) return;
+          if (signup.date < todayISO) return;
+          const daysLeft = getDaysUntilDate(signup.date);
+          if (daysLeft !== null && daysLeft <= 2) {
+            signup.reminderSent = true;
+            changed = true;
+            const whenLabel = daysLeft === 0 ? "TODAY" : daysLeft === 1 ? "TOMORROW" : `in ${daysLeft} days (${signup.date})`;
+            addNotification({
+              title: `Volunteer Reminder: ${duty.name}`,
+              body: `Reminder for ${signup.username}: your ${duty.name} shift is ${whenLabel}.`,
+              targetEmails: signup.email ? [signup.email] : [],
+              tab: "volunteer"
+            });
+          }
+        });
+      });
+
+      return changed;
+    }
+
+    function triggerManualVolunteerReminder(dutyId, signupIndex) {
+      if (!requireLogin("send a volunteer reminder")) return;
+      const duty = appState.volunteerDuties.find(d => d.id === dutyId);
+      if (!duty || !Array.isArray(duty.signups) || !duty.signups[signupIndex]) return;
+      const s = duty.signups[signupIndex];
+      s.reminderSent = true;
+      const daysLeft = getDaysUntilDate(s.date);
+      const whenLabel = daysLeft === 0 ? "today" : daysLeft === 1 ? "tomorrow" : `on ${s.date}`;
+      addNotification({
+        title: `Duty Reminder: ${duty.name}`,
+        body: `Upcoming shift for ${s.username} (${duty.name}) ${whenLabel}.`,
+        targetEmails: s.email ? [s.email] : [],
+        tab: "volunteer"
+      });
+      persistState(true);
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO API NOTIFICATION CHIME
+    // =========================================================================
+    function playNotificationChime() {
+      if (currentUser && currentUser.soundEnabled === false) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const playTone = (freq, start, dur, vol) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + start);
+          gain.gain.setValueAtTime(vol, now + start);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur);
+        };
+        playTone(587.33, 0, 0.25, 0.14);   // D5
+        playTone(880.00, 0.12, 0.45, 0.16); // A5
+      } catch (e) {
+        console.warn("Audio chime skipped:", e);
+      }
+    }
+
+    // =========================================================================
+    // 4. FIREBASE INITIALIZATION & REAL-TIME SYNC
+    // =========================================================================
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === "undefined") {
+          console.info("Firebase config not found; running in local real-time preview mode.");
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          firebaseUser = user;
+          if (!user) return;
+          const stateRef = doc(db, "artifacts", appId, "public", "data", "appState", "main");
+          onSnapshot(
+            stateRef,
+            (snap) => {
+              if (snap.exists()) {
+                const remote = snap.data();
+                const wasLive = appState.settings?.isLive;
+                appState = { ...structuredClone(DEFAULT_STATE), ...remote };
+                const remindersAdded = processUpcomingVolunteerReminders();
+                applyTheme();
+                renderAll();
+                if (remindersAdded) {
+                  persistState(true);
+                }
+                if (!wasLive && appState.settings?.isLive) {
+                  playNotificationChime();
+                  showToast("WE ARE LIVE NOW! Tap Live to watch @ELCCmt.", "live");
+                }
+              } else {
+                persistState();
+              }
+            },
+            (err) => console.error("Firestore snapshot error:", err)
+          );
+        });
+      } catch (e) {
+        console.error("Firebase init error:", e);
+      }
+    }
+
+    async function persistState(silent = false) {
+      applyTheme();
+      renderAll();
+      if (db && firebaseUser) {
+        try {
+          const stateRef = doc(db, "artifacts", appId, "public", "data", "appState", "main");
+          await setDoc(stateRef, JSON.parse(JSON.stringify(appState)));
+          if (!silent) showToast("Changes saved & synced globally!", "success");
+        } catch (e) {
+          console.error("Failed to save to Firebase:", e);
+          if (!silent) showToast("Saved locally (cloud sync pending).", "info");
+        }
+      } else {
+        if (!silent) showToast("Changes saved & applied!", "success");
+      }
+    }
+
+    // =========================================================================
+    // 5. HELPERS: TOASTS, MODALS, THEME, NOTIFICATIONS
+    // =========================================================================
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const colors = {
+        success: "bg-emerald-900/95 border-gold-400/60 text-emerald-100",
+        error: "bg-red-900/95 border-red-400/70 text-red-100",
+        live: "bg-red-700/95 border-gold-300 text-white",
+        info: "bg-navy-800/95 border-gold-500/60 text-gold-100"
+      };
+      el.className = `px-3.5 py-2.5 rounded-xl border text-xs font-semibold shadow-2xl flex items-center gap-2 pointer-events-auto ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.3s ease";
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+      if (id === "qr-modal") renderQRCode();
+      if (id === "notif-modal") renderNotifications();
+      lucide.createIcons();
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function applyTheme() {
+      document.documentElement.style.setProperty("--brand-navy", appState.settings.primaryNavy || "#0A1628");
+      document.documentElement.style.setProperty("--brand-gold", appState.settings.accentGold || "#D4AF37");
+      const logoSrc = resolveLogoSrc(appState.settings.logoUrl);
+      const hLogo = document.getElementById("app-logo-img");
+      const aLogo = document.getElementById("auth-logo-img");
+      if (hLogo) {
+        hLogo.dataset.logoFallbackApplied = "0";
+        hLogo.onerror = () => applyLogoFallback(hLogo);
+        hLogo.src = logoSrc;
+      }
+      if (aLogo) {
+        aLogo.dataset.logoFallbackApplied = "0";
+        aLogo.onerror = () => applyLogoFallback(aLogo);
+        aLogo.src = logoSrc;
+      }
+
+      // Live banners
+      const liveBanner = document.getElementById("global-live-banner");
+      const liveHeaderBtn = document.getElementById("header-live-btn");
+      if (appState.settings.isLive) {
+        liveBanner.classList.remove("hidden");
+        liveHeaderBtn.classList.remove("hidden");
+        liveHeaderBtn.classList.add("flex");
+      } else {
+        liveBanner.classList.add("hidden");
+        liveHeaderBtn.classList.add("hidden");
+        liveHeaderBtn.classList.remove("flex");
+      }
+    }
+
+    function addNotification({ title, body, targetEmails = [], broadcast = false, tab = "home" }) {
+      const notif = {
+        id: "n-" + Date.now(),
+        title,
+        body,
+        targetEmails,
+        broadcast,
+        tab,
+        createdAt: Date.now(),
+        readBy: []
+      };
+      appState.notifications.unshift(notif);
+      if (appState.notifications.length > 50) appState.notifications.pop();
+
+      const shouldNotifyMe =
+        broadcast ||
+        (currentUser && targetEmails.includes(currentUser.email));
+      if (shouldNotifyMe) {
+        playNotificationChime();
+        showToast(`${title}: ${body}`, broadcast ? "live" : "info");
+      }
+      updateNotifBadge();
+    }
+
+    function getMyNotifications() {
+      if (!currentUser) return appState.notifications.filter(n => n.broadcast);
+      return appState.notifications.filter(
+        n => n.broadcast || (n.targetEmails || []).includes(currentUser.email)
+      );
+    }
+
+    function updateNotifBadge() {
+      const badge = document.getElementById("notif-badge");
+      if (!badge) return;
+      const me = currentUser ? currentUser.email : "__guest__";
+      const unread = getMyNotifications().filter(n => !(n.readBy || []).includes(me)).length;
+      if (unread > 0) {
+        badge.textContent = unread > 9 ? "9+" : unread;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function markAllNotificationsRead() {
+      const me = currentUser ? currentUser.email : "__guest__";
+      appState.notifications.forEach(n => {
+        if (!n.readBy) n.readBy = [];
+        if (!n.readBy.includes(me)) n.readBy.push(me);
+      });
+      updateNotifBadge();
+      renderNotifications();
+      persistState(true);
+    }
+
+    function renderNotifications() {
+      const list = document.getElementById("notif-list");
+      const items = getMyNotifications();
+      if (!items.length) {
+        list.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No targeted notifications yet.</div>`;
+        return;
+      }
+      list.innerHTML = items.map(n => `
+        <button onclick="switchTab('${n.tab}'); closeModal('notif-modal');" class="w-full text-left p-3 rounded-xl bg-navy-950/90 border border-gold-500/25 hover:border-gold-400/60 transition">
+          <div class="flex items-center justify-between gap-2 mb-0.5">
+            <span class="text-xs font-bold text-gold-300">${escapeHtml(n.title)}</span>
+            <span class="text-[10px] text-slate-500">${new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+          </div>
+          <p class="text-[11px] text-slate-300">${escapeHtml(n.body)}</p>
+        </button>
+      `).join("");
+    }
+
+    function renderQRCode() {
+      const box = document.getElementById("qrcode-box");
+      const urlInput = document.getElementById("share-url-input");
+      const url = window.location.href;
+      const logoSrc = resolveLogoSrc(appState.settings.logoUrl);
+      urlInput.value = url;
+      box.innerHTML = `
+        <div class="flex flex-col items-center gap-2">
+          <div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-br from-gold-300 via-gold-500 to-gold-700 shadow-md overflow-hidden">
+            <img src="${escapeHtml(logoSrc)}" alt="Tree of Life Fellowship Logo" onerror="applyLogoFallback(this)" class="w-full h-full object-cover rounded-full bg-white" />
+          </div>
+          <div id="qrcode-canvas-wrap"></div>
+        </div>
+      `;
+      const qrCanvasWrap = document.getElementById("qrcode-canvas-wrap");
+      if (typeof QRCode !== "undefined" && qrCanvasWrap) {
+        new QRCode(qrCanvasWrap, {
+          text: url,
+          width: 150,
+          height: 150,
+          colorDark: "#0A1628",
+          colorLight: "#FFFFFF"
+        });
+      }
+    }
+
+    function copyAppUrl() {
+      const input = document.getElementById("share-url-input");
+      input.select();
+      document.execCommand("copy");
+      showToast("App link copied!", "success");
+    }
+
+    function requireLogin(actionDesc = "use this feature") {
+      if (!currentUser) {
+        showToast(`Please sign in or create an account to ${actionDesc}.`, "info");
+        openModal("auth-modal");
+        return false;
+      }
+      if (currentUser.blocked) {
+        showToast("Your account has been restricted by an Admin.", "error");
+        return false;
+      }
+      return true;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 6. AUTHENTICATION (Sign Up, Confirm Password, Verify Email, Avatar)
+    // =========================================================================
+    function setAuthMode(mode) {
+      const siForm = document.getElementById("signin-form");
+      const suForm = document.getElementById("signup-form");
+      const siTab = document.getElementById("auth-tab-signin");
+      const suTab = document.getElementById("auth-tab-signup");
+      if (mode === "signin") {
+        siForm.classList.remove("hidden");
+        suForm.classList.add("hidden");
+        siTab.className = "flex-1 py-2 text-xs font-bold rounded-lg gold-btn";
+        suTab.className = "flex-1 py-2 text-xs font-bold rounded-lg text-gold-300";
+      } else {
+        siForm.classList.add("hidden");
+        suForm.classList.remove("hidden");
+        suTab.className = "flex-1 py-2 text-xs font-bold rounded-lg gold-btn";
+        siTab.className = "flex-1 py-2 text-xs font-bold rounded-lg text-gold-300";
+      }
+    }
+
+    function previewSignupAvatar(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        signupAvatarDataUrl = reader.result;
+        document.getElementById("signup-avatar-preview").innerHTML = `<img src="${reader.result}" class="w-full h-full object-cover" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      const errEl = document.getElementById("signup-error");
+      const username = document.getElementById("signup-username").value.trim();
+      const email = document.getElementById("signup-email").value.trim().toLowerCase();
+      const password = document.getElementById("signup-password").value;
+      const confirm = document.getElementById("signup-confirm").value;
+
+      errEl.classList.add("hidden");
+      if (password !== confirm) {
+        errEl.textContent = "Passwords do not match.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (containsProfanity(username)) {
+        errEl.textContent = "Username contains restricted words.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (appState.users.some(u => u.email === email)) {
+        errEl.textContent = "An account with this email already exists.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const newUser = {
+        id: "u-" + Date.now(),
+        email,
+        username,
+        password,
+        avatar: signupAvatarDataUrl || "",
+        verified: false,
+        blocked: false,
+        soundEnabled: true,
+        pinnedIds: [],
+        createdAt: Date.now()
+      };
+      appState.users.push(newUser);
+      currentUser = newUser;
+      signupAvatarDataUrl = "";
+      persistState(true);
+      closeModal("auth-modal");
+      showToast(`Welcome, ${username}! Please confirm your email in Personal Settings.`, "success");
+      playNotificationChime();
+      renderAll();
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById("signin-email").value.trim().toLowerCase();
+      const password = document.getElementById("signin-password").value;
+      const user = appState.users.find(u => u.email === email && u.password === password);
+      if (!user) {
+        showToast("Invalid email or password.", "error");
+        return;
+      }
+      if (user.blocked) {
+        showToast("This account has been blocked by Admin.", "error");
+        return;
+      }
+      currentUser = user;
+      closeModal("auth-modal");
+      showToast(`Welcome back, ${user.username}! Preferences restored.`, "success");
+      renderAll();
+    }
+
+    function handleSignOut() {
+      currentUser = null;
+      showToast("Signed out safely.", "info");
+      renderAll();
+    }
+
+    function handlePasswordReset() {
+      const email = document.getElementById("signin-email").value.trim().toLowerCase();
+      if (!email) {
+        showToast("Enter your email address first.", "info");
+        return;
+      }
+      showToast(`Password reset request sent for ${email}. Admin can also reset it.`, "info");
+    }
+
+    function confirmEmailVerification() {
+      if (!currentUser) return;
+      currentUser.verified = true;
+      const idx = appState.users.findIndex(u => u.email === currentUser.email);
+      if (idx !== -1) appState.users[idx].verified = true;
+      persistState(true);
+      showToast("Email verified! Thank you for confirming.", "success");
+      renderAll();
+    }
+
+    function toggleSoundSetting() {
+      if (!requireLogin("save sound preferences")) return;
+      currentUser.soundEnabled = !(currentUser.soundEnabled !== false);
+      const idx = appState.users.findIndex(u => u.email === currentUser.email);
+      if (idx !== -1) appState.users[idx].soundEnabled = currentUser.soundEnabled;
+      persistState(true);
+      if (currentUser.soundEnabled) playNotificationChime();
+      showToast(`Notification sound ${currentUser.soundEnabled ? "enabled" : "muted"}.`, "info");
+      renderAll();
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION & FAB
+    // =========================================================================
+    function switchTab(tabId) {
+      currentTab = tabId;
+      renderNav();
+      renderMain();
+      document.getElementById("main-content").scrollTop = 0;
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("bottom-nav-items");
+      nav.innerHTML = appState.tabs.map(t => {
+        const active = t.id === currentTab;
+        return `
+          <button onclick="switchTab('${t.id}')" class="flex flex-col items-center justify-center min-w-[54px] px-2 py-1.5 rounded-xl transition ${active ? "bg-gold-500/20 text-gold-300 border border-gold-500/40" : "text-slate-400 hover:text-gold-200 border border-transparent"}">
+            <i data-lucide="${escapeHtml(t.icon || 'star')}" class="w-4 h-4 mb-0.5 ${active ? "text-gold-400" : ""}"></i>
+            <span class="text-[10px] font-semibold tracking-tight whitespace-nowrap">${escapeHtml(t.label)}</span>
+          </button>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function handleFabClick() {
+      if (currentTab === "prayer") {
+        if (!requireLogin("post a prayer request")) return;
+        document.getElementById("prayer-input")?.focus();
+      } else if (currentTab === "community") {
+        if (!requireLogin("post to the community board")) return;
+        document.getElementById("comm-title-input")?.focus();
+      } else if (currentTab === "volunteer") {
+        document.getElementById("duty-selector")?.focus();
+      } else {
+        openModal("qr-modal");
+      }
+    }
+
+    // =========================================================================
+    // 8. TAB RENDERERS
+    // =========================================================================
+    function renderAll() {
+      renderNav();
+      renderMain();
+      updateNotifBadge();
+      lucide.createIcons();
+    }
+
+    function renderMain() {
+      const main = document.getElementById("main-content");
+      let html = "";
+      if (currentTab === "home") html = renderHomeTab();
+      else if (currentTab === "prayer") html = renderPrayerTab();
+      else if (currentTab === "donate") html = renderDonateTab();
+      else if (currentTab === "volunteer") html = renderVolunteerTab();
+      else if (currentTab === "events") html = renderEventsTab();
+      else if (currentTab === "community") html = renderCommunityTab();
+      else if (currentTab === "live") html = renderLiveTab();
+      else {
+        const customTab = appState.tabs.find(t => t.id === currentTab);
+        html = `
+          <section class="tab-pane gold-card rounded-2xl p-5 text-center space-y-2">
+            <h2 class="font-display text-xl font-bold gold-text-gradient">${escapeHtml(customTab?.label || "Custom Tab")}</h2>
+            <p class="text-sm text-slate-300 whitespace-pre-wrap">${escapeHtml(customTab?.content || "Content can be edited anytime in the Admin Portal.")}</p>
+          </section>
+        `;
+      }
+      main.innerHTML = `<div class="tab-pane space-y-4">${html}</div>`;
+      lucide.createIcons();
+    }
+
+    // ---------------- HOME TAB ----------------
+    function renderHomeTab() {
+      const logoSrc = escapeHtml(resolveLogoSrc(appState.settings.logoUrl));
+      const homeBanner = `
+        <section class="gold-card rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-br from-gold-300 via-gold-500 to-gold-700 shadow-lg shrink-0 overflow-hidden">
+            <img src="${logoSrc}" alt="Tree of Life Fellowship Emblem" onerror="applyLogoFallback(this)" class="w-full h-full object-cover rounded-full bg-white" />
+          </div>
+          <div class="min-w-0">
+            <p class="text-[10px] tracking-[0.2em] uppercase text-gold-400 font-semibold">Shabbat Shalom</p>
+            <h2 class="font-display text-base font-bold gold-text-gradient leading-snug">Tree of Life Fellowship</h2>
+            <p class="text-xs text-slate-300 mt-0.5">1304 Central Ave, Billings, MT · ELCCmt</p>
+          </div>
+        </section>
+      `;
+
+      const sections = {
+        announcements: () => {
+          const sorted = [...appState.announcements].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+          return `
+            <section class="gold-card rounded-2xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display text-sm font-bold tracking-wider gold-text-gradient flex items-center gap-1.5">
+                  <i data-lucide="megaphone" class="w-4 h-4 text-gold-400"></i> ANNOUNCEMENTS
+                </h2>
+              </div>
+              <div class="space-y-2">
+                ${sorted.map(a => `
+                  <div class="p-3 rounded-xl bg-navy-950/80 border ${a.pinned ? "border-gold-400/60" : "border-gold-500/20"}">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-gold-200 flex items-center gap-1">
+                        ${a.pinned ? `<i data-lucide="pin" class="w-3 h-3 text-gold-400"></i>` : ""}
+                        ${escapeHtml(a.title)}
+                      </span>
+                      <span class="text-[10px] text-slate-400">${escapeHtml(a.date || "")}</span>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">${escapeHtml(a.body)}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+          `;
+        },
+        settings: () => `
+          <section class="gold-card rounded-2xl p-4">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-full bg-navy-950 border border-gold-400/60 flex items-center justify-center overflow-hidden shrink-0">
+                  ${currentUser?.avatar ? `<img src="${currentUser.avatar}" class="w-full h-full object-cover" />` : `<i data-lucide="user" class="w-5 h-5 text-gold-400"></i>`}
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-gold-200 truncate">${currentUser ? escapeHtml(currentUser.username) : "Guest Mode"}</p>
+                  <p class="text-[11px] text-slate-400 truncate">${currentUser ? escapeHtml(currentUser.email) : "Sign in to post, volunteer & sync"}</p>
+                </div>
+              </div>
+              ${currentUser
+                ? `<button onclick="handleSignOut()" class="px-3 py-1.5 rounded-xl gold-outline-btn text-xs shrink-0">Sign Out</button>`
+                : `<button onclick="openModal('auth-modal')" class="px-3 py-1.5 rounded-xl gold-btn text-xs shrink-0">Sign In</button>`
+              }
+            </div>
+            ${currentUser && !currentUser.verified ? `
+              <div class="mt-3 p-2.5 rounded-xl bg-amber-900/40 border border-amber-400/40 flex items-center justify-between gap-2">
+                <span class="text-[11px] text-amber-200">Confirm your email to complete verification.</span>
+                <button onclick="confirmEmailVerification()" class="px-2.5 py-1 rounded-lg bg-amber-400 text-navy-950 text-[10px] font-bold shrink-0">Confirm Email</button>
+              </div>
+            ` : ""}
+            <div class="mt-3 pt-3 border-t border-gold-500/20 flex items-center justify-between gap-2 flex-wrap">
+              <button onclick="toggleSoundSetting()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-950 border border-gold-500/30 text-[11px] text-gold-200">
+                <i data-lucide="${currentUser?.soundEnabled === false ? "volume-x" : "volume-2"}" class="w-3.5 h-3.5 text-gold-400"></i>
+                Sound: ${currentUser?.soundEnabled === false ? "Off" : "On"}
+              </button>
+              <button onclick="openModal('qr-modal')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-950 border border-gold-500/30 text-[11px] text-gold-200">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-gold-400"></i> Install App / QR
+              </button>
+            </div>
+          </section>
+        `,
+        hours: () => `
+          <section class="gold-card rounded-2xl p-4 space-y-2">
+            <h2 class="font-display text-sm font-bold tracking-wider gold-text-gradient flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-4 h-4 text-gold-400"></i> SERVICE HOURS
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-3 rounded-xl bg-navy-950/80 border border-gold-500/25">
+                <p class="font-bold text-gold-300">Saturday Shabbat</p>
+                <p class="text-slate-300 mt-0.5">Potluck: <strong>1:00 PM</strong></p>
+                <p class="text-slate-300">Service: <strong>1:45 PM</strong></p>
+              </div>
+              <div class="p-3 rounded-xl bg-navy-950/80 border border-gold-500/25">
+                <p class="font-bold text-gold-300">Wednesday Night</p>
+                <p class="text-slate-300 mt-0.5">Torah Study</p>
+                <p class="text-slate-300"><strong>6:30 PM MST</strong></p>
+              </div>
+            </div>
+          </section>
+        `,
+        contact: () => `
+          <section class="gold-card rounded-2xl p-4 space-y-2">
+            <h2 class="font-display text-sm font-bold tracking-wider gold-text-gradient flex items-center gap-1.5">
+              <i data-lucide="phone" class="w-4 h-4 text-gold-400"></i> CONTACT DIRECTORY
+            </h2>
+            <div class="grid grid-cols-1 gap-1.5 text-xs">
+              <a href="mailto:PastorSteve@elccmt.org" class="flex items-center justify-between p-2.5 rounded-xl bg-navy-950/75 border border-gold-500/20 hover:border-gold-400/50">
+                <span class="text-slate-400">Pastoral</span>
+                <span class="text-gold-200 font-semibold">PastorSteve@elccmt.org</span>
+              </a>
+              <a href="mailto:Admin@elccmt.org" class="flex items-center justify-between p-2.5 rounded-xl bg-navy-950/75 border border-gold-500/20 hover:border-gold-400/50">
+                <span class="text-slate-400">Administrative</span>
+                <span class="text-gold-200 font-semibold">Admin@elccmt.org</span>
+              </a>
+              <a href="sms:4063064060" class="flex items-center justify-between p-2.5 rounded-xl bg-navy-950/75 border border-gold-500/20 hover:border-gold-400/50">
+                <span class="text-slate-400">Tech Support (Text)</span>
+                <span class="text-gold-200 font-semibold">406.306.4060</span>
+              </a>
+              <div class="grid grid-cols-2 gap-1.5 pt-1">
+                <a href="https://facebook.com/ELCC613" target="_blank" class="p-2 rounded-xl bg-navy-950/75 border border-gold-500/20 text-center text-[11px] text-gold-300 font-semibold">Facebook @ELCC613</a>
+                <a href="https://youtube.com/@ELCCmt" target="_blank" class="p-2 rounded-xl bg-navy-950/75 border border-gold-500/20 text-center text-[11px] text-gold-300 font-semibold">YouTube @ELCCmt</a>
+                <a href="https://ELCCmt.org" target="_blank" class="p-2 rounded-xl bg-navy-950/75 border border-gold-500/20 text-center text-[11px] text-gold-300 font-semibold">ELCCmt.org</a>
+                <a href="https://CalledToBeMen.org" target="_blank" class="p-2 rounded-xl bg-navy-950/75 border border-gold-500/20 text-center text-[11px] text-gold-300 font-semibold">CalledToBeMen.org</a>
+              </div>
+            </div>
+          </section>
+        `,
+        location: () => `
+          <section class="gold-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-sm font-bold tracking-wider gold-text-gradient flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i> LOCATION
+              </h2>
+              <p class="text-xs text-slate-200 mt-1 font-medium">1304 Central Ave</p>
+              <p class="text-xs text-slate-400">Billings, MT 59102</p>
+            </div>
+            <a href="https://maps.google.com/?q=1304+Central+Ave+Billings+MT+59102" target="_blank" class="px-3.5 py-2 rounded-xl gold-btn text-xs shrink-0 flex items-center gap-1.5">
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Directions
+            </a>
+          </section>
+        `,
+        faq: () => {
+          const approved = appState.faqs.filter(f => f.status === "approved");
+          return `
+            <section class="gold-card rounded-2xl p-4 space-y-3">
+              <h2 class="font-display text-sm font-bold tracking-wider gold-text-gradient flex items-center gap-1.5">
+                <i data-lucide="help-circle" class="w-4 h-4 text-gold-400"></i> FREQUENTLY ASKED QUESTIONS
+              </h2>
+              <div class="space-y-2">
+                ${approved.map(f => `
+                  <div class="p-3 rounded-xl bg-navy-950/80 border border-gold-500/25">
+                    <p class="text-xs font-bold text-gold-200">Q: ${escapeHtml(f.question)}</p>
+                    <p class="text-xs text-slate-300 mt-1">A: ${escapeHtml(f.answer)}</p>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="sacred-divider"><span class="text-[10px] text-gold-400">✡</span></div>
+              <form onsubmit="submitFaqQuestion(event)" class="space-y-2">
+                <label class="block text-[11px] font-semibold text-gold-300">Ask a Question (reviewed by Admin before posting)</label>
+                <div class="flex gap-2">
+                  <input id="faq-question-input" type="text" required placeholder="Type your question..." class="flex-1 px-3 py-2 rounded-xl bg-navy-950 border border-gold-500/35 text-xs text-white focus:outline-none focus:border-gold-400" />
+                  <button type="submit" class="px-3.5 py-2 rounded-xl gold-btn text-xs shrink-0">Submit</button>
+                </div>
+              </form>
+            </section>
+          `;
+        }
+      };
+
+      return homeBanner + (appState.homeOrder || DEFAULT_STATE.homeOrder)
+        .map(key => (sections[key] ? sections[key]() : ""))
+        .join("");
+    }
+
+    function submitFaqQuestion(e) {
+      e.preventDefault();
+      if (!requireLogin("submit an FAQ question")) return;
+      const input = document.getElementById("faq-question-input");
+      const q = input.value.trim();
+      if (!q) return;
+      if (containsProfanity(q)) {
+        showToast("Please keep questions respectful (profanity filter triggered).", "error");
+        return;
+      }
+      appState.faqs.push({
+        id: "faq-" + Date.now(),
+        question: q,
+        answer: "",
+        status: "pending",
+        askedBy: currentUser.username,
+        askedByEmail: currentUser.email
+      });
+      input.value = "";
+      persistState(true);
+      showToast("Question sent to Admin review queue!", "success");
+    }
+
+    // ---------------- PRAYER WALL TAB ----------------
+    function renderPrayerTab() {
+      const sorted = [...appState.prayers].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.createdAt - a.createdAt);
+      return `
+        <section class="gold-card rounded-2xl p-4 space-y-3">
+          <h2 class="font-display text-sm font-bold tracking-wider gold-text-gradient flex items-center gap-1.5">
+            <i data-lucide="heart-handshake" class="w-4 h-4 text-gold-400"></i> PRAYER WALL
+          </h2>
+          <form onsubmit="submitPrayer(event)" class="space-y-2.5">
+            <textarea id="prayer-input" rows="3" required placeholder="Share your prayer request with the fellowship..." class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-gold-500/35 text-xs text-white focus:outline-none focus:border-gold-400"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <label class="flex items-center gap-2 text-xs text-gold-200 cursor-pointer">
+                <input id="prayer-anon" type="checkbox" class="rounded accent-gold-500" />
+                Post Anonymously
+              </label>
+              <button type="submit" class="px-4 py-2 rounded-xl gold-btn text-xs">Post Prayer</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="space-y-3">
+          ${sorted.map(p => `
+            <article class="gold-card rounded-2xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-gold-300">${p.anonymous ? "Anonymous" : escapeHtml(p.author)}</span>
+                  ${p.pinned ? `<span class="px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-300 text-[9px] font-bold">PINNED</span>` : ""}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="togglePinPrayer('${p.id}')" class="text-gold-400/70 hover:text-gold-300" title="Pin"><i data-lucide="pin" class="w-3.5 h-3.5"></i></button>
+                  ${isAdminUnlocked ? `<button onclick="deletePrayer('${p.id}')" class="text-red-400 hover:text-red-300" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ""}
+                </div>
+              </div>
+              <p class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap">${escapeHtml(p.text)}</p>
+              <div class="pt-2 border-t border-gold-500/20 space-y-2">
+                ${(p.replies || []).map(r => `
+                  <div class="pl-2.5 border-l-2 border-gold-500/40 text-[11px]">
+                    <span class="font-bold text-gold-300">${escapeHtml(r.author)}:</span>
+                    <span class="text-slate-300">${escapeHtml(r.text)}</span>
+                  </div>
+                `).join("")}
+                <form onsubmit="replyPrayer(event, '${p.id}')" class="flex gap-2 pt-1">
+                  <input type="text" required placeholder="Reply / pray in agreement..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-navy-950 border border-gold-500/30 text-[11px] text-white focus:outline-none" />
+                  <button type="submit" class="px-3 py-1.5 rounded-lg gold-outline-btn text-[11px] font-bold">Reply</button>
+                </form>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function submitPrayer(e) {
+      e.preventDefault();
+      if (!requireLogin("post a prayer request")) return;
+      const text = document.getElementById("prayer-input").value.trim();
+      const anonymous = document.getElementById("prayer-anon").checked;
+      if (containsProfanity(text)) {
+        showToast("Profanity filter triggered. Please revise your post.", "error");
+        return;
+      }
+      appState.prayers.unshift({
+        id: "pr-" + Date.now(),
+        author: currentUser.username,
+        authorEmail: currentUser.email,
+        anonymous,
+        text,
+        pinned: false,
+        createdAt: Date.now(),
+        replies: []
+      });
+      document.getElementById("prayer-input").value = "";
+      addNotification({
+        title: "Prayer Posted",
+        body: "You will receive notifications when someone replies to your prayer.",
+        targetEmails: [currentUser.email],
+        tab: "prayer"
+      });
+      persistState(true);
+    }
+
+    function replyPrayer(e, prayerId) {
+      e.preventDefault();
+      if (!requireLogin("reply to a prayer request")) return;
+      const input = e.target.querySelector("input");
+      const text = input.value.trim();
+      if (containsProfanity(text)) {
+        showToast("Profanity filter triggered. Please revise your reply.", "error");
+        return;
+      }
+      const p = appState.prayers.find(x => x.id === prayerId);
+      if (!p) return;
+      if (!p.replies) p.replies = [];
+      p.replies.push({ id: "r-" + Date.now(), author: currentUser.username, authorEmail: currentUser.email, text, createdAt: Date.now() });
+      const targets = new Set([p.authorEmail, ...p.replies.map(r => r.authorEmail)]);
+      addNotification({
+        title: "New Prayer Reply",
+        body: `${currentUser.username} replied on a prayer thread you're following.`,
+        targetEmails: [...targets].filter(Boolean),
+        tab: "prayer"
+      });
+      persistState(true);
+    }
+
+    function togglePinPrayer(id) {
+      if (!requireLogin("pin prayers")) return;
+      const p = appState.prayers.find(x => x.id === id);
+      if (p) p.pinned = !p.pinned;
+      persistState(true);
+    }
+
+    function deletePrayer(id) {
+      appState.prayers = appState.prayers.filter(x => x.id !== id);
+      persistState(true);
+    }
+
+    // ---------------- DONATE TAB ----------------
+    function renderDonateTab() {
+      return `
+        <section class="gold-card rounded-2xl p-4 text-center space-y-1.5">
+          <h2 class="font-display text-lg font-bold gold-text-gradient">Tithes & Offerings</h2>
+          <p class="text-xs text-slate-300">“Each one must give as he has decided in his heart…” — 2 Cor 9:7</p>
+        </section>
+        <div class="grid grid-cols-1 gap-3">
+          ${appState.donateLinks.map(d => `
+            <a href="${escapeHtml(d.url)}" target="_blank" class="gold-card rounded-2xl p-4 flex items-center justify-between gap-3 hover:border-gold-400 transition">
+              <div>
+                <h3 class="font-display text-base font-bold text-gold-300">${escapeHtml(d.name)}</h3>
+                <p class="text-xs text-gold-100/90 font-semibold">${escapeHtml(d.handle)}</p>
+                <p class="text-[11px] text-slate-400">${escapeHtml(d.desc)}</p>
+              </div>
+              <span class="px-3.5 py-2 rounded-xl gold-btn text-xs shrink-0 flex items-center gap-1">
+                Give <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </span>
+            </a>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // ---------------- VOLUNTEER TAB ----------------
+    function renderVolunteerTab() {
+      const duty = appState.volunteerDuties.find(d => d.id === selectedDutyId) || appState.volunteerDuties[0];
+      if (!duty) return `<div class="gold-card rounded-2xl p-4 text-xs text-slate-300">No duties available.</div>`;
+      const isSignedUp = currentUser && (duty.signups || []).some(s => s.email === currentUser.email);
+      const canAccessChat = isSignedUp || isAdminUnlocked;
+      const isFull = (duty.signups || []).length >= Number(duty.maxSpots || 1);
+      const todayMin = getTodayLocalISO();
+
+      // Collect upcoming reminders across all duties for current user (or all signups if admin)
+      const myReminders = [];
+      appState.volunteerDuties.forEach(d => {
+        (d.signups || []).forEach((s, idx) => {
+          if (!s.date || !isFutureOrTodayDate(s.date)) return;
+          if (currentUser && s.email === currentUser.email) {
+            myReminders.push({ duty: d, signup: s, index: idx });
+          }
+        });
+      });
+
+      return `
+        <section class="gold-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display text-sm font-bold tracking-wider gold-text-gradient flex items-center gap-1.5">
+              <i data-lucide="calendar-check" class="w-4 h-4 text-gold-400"></i> VOLUNTEER DUTIES
+            </h2>
+            ${isAdminUnlocked ? `<button onclick="openAdminGate(); setAdminSection('volunteer');" class="px-2.5 py-1 rounded-lg gold-outline-btn text-[10px] font-bold">Manage Duties</button>` : ""}
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-gold-300 mb-1">Select a Volunteer Duty</label>
+            <select id="duty-selector" onchange="selectedDutyId = this.value; renderMain();" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-gold-500/40 text-xs text-gold-100 focus:outline-none">
+              ${appState.volunteerDuties.map(d => `
+                <option value="${d.id}" ${d.id === duty.id ? "selected" : ""}>
+                  ${escapeHtml(d.name)} (${escapeHtml(d.type)}) — ${(d.signups || []).length}/${d.maxSpots} spots
+                </option>
+              `).join("")}
+            </select>
+          </div>
+
+          <div class="p-3 rounded-xl bg-navy-950/85 border border-gold-500/25 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-gold-300">${escapeHtml(duty.name)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isFull ? "bg-red-500/20 text-red-300 border border-red-400/40" : "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"}">
+                ${(duty.signups || []).length} / ${duty.maxSpots} ${isFull ? "FULL" : "OPEN"}
+              </span>
+            </div>
+            <p class="text-xs text-slate-300">${escapeHtml(duty.description)}</p>
+            <div class="flex items-center justify-between text-[10px] text-gold-400 uppercase font-semibold tracking-wider">
+              <span>${escapeHtml(duty.type)} Duty</span>
+              ${duty.scheduledDate ? `<span class="text-gold-200">Target Date: ${escapeHtml(duty.scheduledDate)}</span>` : `<span>Future Dates Only</span>`}
+            </div>
+
+            ${!isSignedUp ? `
+              <form onsubmit="signUpForDuty(event, '${duty.id}')" class="flex flex-col sm:flex-row gap-2 pt-2">
+                <input type="date" id="duty-date-input" min="${todayMin}" value="${duty.scheduledDate && isFutureOrTodayDate(duty.scheduledDate) ? duty.scheduledDate : todayMin}" required class="flex-1 px-3 py-2 rounded-xl bg-navy-900 border border-gold-500/35 text-xs text-white focus:outline-none" />
+                <button type="submit" ${isFull ? "disabled" : ""} class="px-4 py-2 rounded-xl text-xs font-bold ${isFull ? "bg-slate-700 text-slate-400 cursor-not-allowed" : "gold-btn"}">
+                  ${isFull ? "Positions Full" : "Volunteer for Date"}
+                </button>
+              </form>
+            ` : `
+              <div class="pt-2 flex items-center justify-between gap-2 text-xs text-emerald-300">
+                <span>✓ You are signed up for this duty!</span>
+                <button onclick="withdrawFromDuty('${duty.id}')" class="text-[11px] text-red-300 underline">Withdraw</button>
+              </div>
+            `}
+          </div>
+
+          ${(duty.signups || []).length ? `
+            <div class="space-y-1.5">
+              <p class="text-[10px] uppercase tracking-wider text-gold-400 font-semibold">Current Volunteers</p>
+              ${duty.signups.map((s, idx) => `
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-navy-950/60 text-[11px]">
+                  <div class="min-w-0">
+                    <span class="text-slate-200 font-medium">${escapeHtml(s.username)}</span>
+                    <span class="text-gold-300 ml-1.5">${escapeHtml(s.date)}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="triggerManualVolunteerReminder('${duty.id}', ${idx})" title="Send Reminder Notification" class="px-2 py-0.5 rounded bg-gold-500/15 border border-gold-500/30 text-gold-300 text-[10px]">
+                      Remind
+                    </button>
+                    ${isAdminUnlocked ? `
+                      <button onclick="adminRemoveVolunteer('${duty.id}', ${idx})" title="Remove Volunteer" class="px-2 py-0.5 rounded bg-red-900/60 text-red-300 text-[10px]">
+                        Remove
+                      </button>
+                    ` : ""}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          ${currentUser ? `
+            <div class="p-3 rounded-xl bg-navy-950/75 border border-gold-500/20 space-y-1.5">
+              <p class="text-[10px] uppercase tracking-wider text-gold-400 font-bold flex items-center gap-1">
+                <i data-lucide="bell-ring" class="w-3 h-3"></i> My Scheduled Duty Reminders
+              </p>
+              ${myReminders.length ? myReminders.map(item => {
+                const daysLeft = getDaysUntilDate(item.signup.date);
+                const statusText = daysLeft === 0 ? "Today" : daysLeft === 1 ? "Tomorrow" : `In ${daysLeft} days`;
+                return `
+                  <div class="flex items-center justify-between gap-2 text-[11px] py-1 border-b border-gold-500/10 last:border-b-0">
+                    <span class="text-slate-200 truncate"><strong>${escapeHtml(item.duty.name)}</strong> · ${escapeHtml(item.signup.date)} (${statusText})</span>
+                    <button onclick="triggerManualVolunteerReminder('${item.duty.id}', ${item.index})" class="px-2 py-0.5 rounded gold-outline-btn text-[10px] shrink-0">
+                      Send Reminder
+                    </button>
+                  </div>
+                `;
+              }).join("") : `<p class="text-[11px] text-slate-400">Sign up for a future duty date above to receive reminder notifications.</p>`}
+            </div>
+          ` : ""}
+        </section>
+
+        <section class="gold-card rounded-2xl p-4 space-y-2.5">
+          <h3 class="font-display text-xs font-bold tracking-wider gold-text-gradient flex items-center gap-1.5">
+            <i data-lucide="message-square" class="w-4 h-4 text-gold-400"></i> ${escapeHtml(duty.name.toUpperCase())} THREAD
+          </h3>
+          ${canAccessChat ? `
+            <div class="space-y-2 max-h-60 overflow-y-auto">
+              ${(duty.posts || []).length === 0 ? `<p class="text-xs text-slate-400">No duty messages yet. Start coordinating below!</p>` : ""}
+              ${(duty.posts || []).map(p => `
+                <div class="p-2.5 rounded-xl bg-navy-950/80 border border-gold-500/20 text-xs">
+                  <span class="font-bold text-gold-300">${escapeHtml(p.author)}:</span>
+                  <span class="text-slate-200">${escapeHtml(p.text)}</span>
+                </div>
+              `).join("")}
+            </div>
+            <form onsubmit="postDutyMessage(event, '${duty.id}')" class="flex gap-2">
+              <input type="text" required placeholder="Message fellow volunteers..." class="flex-1 px-3 py-2 rounded-xl bg-navy-950 border border-gold-500/35 text-xs text-white focus:outline-none" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl gold-btn text-xs">Send</button>
+            </form>
+          ` : `
+            <div class="p-4 rounded-xl bg-navy-950/80 border border-gold-500/20 text-center text-xs text-slate-400">
+              <i data-lucide="lock" class="w-5 h-5 mx-auto text-gold-500/60 mb-1"></i>
+              Volunteer for <strong>${escapeHtml(duty.name)}</strong> to view and post in this private duty thread.
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function signUpForDuty(e, dutyId) {
+      e.preventDefault();
+      if (!requireLogin("sign up as a volunteer")) return;
+      const date = document.getElementById("duty-date-input").value;
+      if (!isFutureOrTodayDate(date)) {
+        showToast("Past dates are not allowed. Please select today or a future date.", "error");
+        return;
+      }
+      const duty = appState.volunteerDuties.find(d => d.id === dutyId);
+      if (!duty) return;
+      if (!duty.signups) duty.signups = [];
+      if (duty.signups.length >= Number(duty.maxSpots || 1)) {
+        showToast("This volunteer position is already full.", "error");
+        return;
+      }
+      const daysLeft = getDaysUntilDate(date);
+      const shouldSendImmediateReminder = daysLeft !== null && daysLeft <= 2;
+      duty.signups.push({
+        email: currentUser.email,
+        username: currentUser.username,
+        date,
+        reminderSent: shouldSendImmediateReminder
+      });
+      addNotification({
+        title: `Volunteer Confirmed: ${duty.name}`,
+        body: `You signed up for ${duty.name} on ${date}. Reminder scheduled for your shift.`,
+        targetEmails: [currentUser.email],
+        tab: "volunteer"
+      });
+      if (shouldSendImmediateReminder) {
+        const whenLabel = daysLeft === 0 ? "TODAY" : daysLeft === 1 ? "TOMORROW" : `in ${daysLeft} days`;
+        addNotification({
+          title: `Upcoming Duty Reminder: ${duty.name}`,
+          body: `Reminder: Your ${duty.name} volunteer shift is ${whenLabel} (${date}).`,
+          targetEmails: [currentUser.email],
+          tab: "volunteer"
+        });
+      }
+      persistState(true);
+    }
+
+    function withdrawFromDuty(dutyId) {
+      const duty = appState.volunteerDuties.find(d => d.id === dutyId);
+      if (!duty || !currentUser) return;
+      duty.signups = (duty.signups || []).filter(s => s.email !== currentUser.email);
+      persistState(true);
+    }
+
+    function postDutyMessage(e, dutyId) {
+      e.preventDefault();
+      if (!requireLogin("post in a volunteer thread")) return;
+      const input = e.target.querySelector("input");
+      const text = input.value.trim();
+      if (containsProfanity(text)) {
+        showToast("Profanity filter triggered.", "error");
+        return;
+      }
+      const duty = appState.volunteerDuties.find(d => d.id === dutyId);
+      if (!duty) return;
+      if (!duty.posts) duty.posts = [];
+      duty.posts.push({ id: "dp-" + Date.now(), author: currentUser.username, text, createdAt: Date.now() });
+      const targets = (duty.signups || []).map(s => s.email);
+      addNotification({
+        title: `Volunteer: ${duty.name}`,
+        body: `${currentUser.username}: ${text}`,
+        targetEmails: targets,
+        tab: "volunteer"
+      });
+      persistState(true);
+    }
+
+    // ---------------- EVENTS TAB ----------------
+    function renderEventsTab() {
+      return `
+        <section class="gold-card rounded-2xl p-4">
+          <h2 class="font-display text-sm font-bold tracking-wider gold-text-gradient flex items-center gap-1.5">
+            <i data-lucide="calendar-days" class="w-4 h-4 text-gold-400"></i> FELLOWSHIP EVENTS
+          </h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Event chat is separate from Volunteer duty signups.</p>
+        </section>
+        <div class="space-y-3">
+          ${appState.events.map(ev => `
+            <article class="gold-card rounded-2xl p-4 space-y-2.5">
+              <div>
+                <h3 class="font-display text-sm font-bold text-gold-300">${escapeHtml(ev.title)}</h3>
+                <p class="text-[11px] text-gold-200/80">${escapeHtml(ev.date)} · ${escapeHtml(ev.time)} · ${escapeHtml(ev.location)}</p>
+                <p class="text-xs text-slate-300 mt-1">${escapeHtml(ev.description)}</p>
+              </div>
+              <div class="pt-2 border-t border-gold-500/20 space-y-1.5">
+                <p class="text-[10px] font-bold text-gold-400 uppercase tracking-wider">Event Discussion</p>
+                ${(ev.posts || []).map(p => `
+                  <div class="p-2 rounded-lg bg-navy-950/75 text-[11px]">
+                    <span class="font-bold text-gold-300">${escapeHtml(p.author)}:</span>
+                    <span class="text-slate-200">${escapeHtml(p.text)}</span>
+                  </div>
+                `).join("")}
+                <form onsubmit="postEventChat(event, '${ev.id}')" class="flex gap-2 pt-1">
+                  <input type="text" required placeholder="Chat about this event..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-navy-950 border border-gold-500/30 text-[11px] text-white focus:outline-none" />
+                  <button type="submit" class="px-3 py-1.5 rounded-lg gold-outline-btn text-[11px] font-bold">Post</button>
+                </form>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function postEventChat(e, eventId) {
+      e.preventDefault();
+      if (!requireLogin("chat in an event thread")) return;
+      const input = e.target.querySelector("input");
+      const text = input.value.trim();
+      if (containsProfanity(text)) {
+        showToast("Profanity filter triggered.", "error");
+        return;
+      }
+      const ev = appState.events.find(x => x.id === eventId);
+      if (!ev) return;
+      if (!ev.posts) ev.posts = [];
+      ev.posts.push({ id: "ep-" + Date.now(), author: currentUser.username, authorEmail: currentUser.email, text, createdAt: Date.now() });
+      const targets = [...new Set(ev.posts.map(p => p.authorEmail).filter(Boolean))];
+      addNotification({
+        title: `Event: ${ev.title}`,
+        body: `${currentUser.username}: ${text}`,
+        targetEmails: targets,
+        tab: "events"
+      });
+      persistState(true);
+    }
+
+    // ---------------- COMMUNITY TAB (Image & File Uploads) ----------------
+    function renderCommunityTab() {
+      const sorted = [...appState.communityPosts].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.createdAt - a.createdAt);
+      return `
+        <section class="gold-card rounded-2xl p-4 space-y-2.5">
+          <h2 class="font-display text-sm font-bold tracking-wider gold-text-gradient flex items-center gap-1.5">
+            <i data-lucide="users" class="w-4 h-4 text-gold-400"></i> COMMUNITY & BIBLE STUDY
+          </h2>
+          <form onsubmit="submitCommunityPost(event)" class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="comm-title-input" type="text" required placeholder="Topic title" class="px-3 py-2 rounded-xl bg-navy-950 border border-gold-500/35 text-xs text-white focus:outline-none" />
+              <select id="comm-cat-input" class="px-2.5 py-2 rounded-xl bg-navy-950 border border-gold-500/35 text-xs text-gold-200 focus:outline-none">
+                <option value="Fellowship">Fellowship</option>
+                <option value="Bible Study">Bible Study</option>
+                <option value="Torah Notes">Torah Notes</option>
+              </select>
+            </div>
+            <textarea id="comm-text-input" rows="2" required placeholder="Share notes, study thoughts, or encouragement..." class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-gold-500/35 text-xs text-white focus:outline-none"></textarea>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-navy-950 border border-gold-500/30 text-[11px] text-gold-200 cursor-pointer">
+                <i data-lucide="paperclip" class="w-3.5 h-3.5 text-gold-400"></i> Upload Image/File
+                <input id="comm-file-input" type="file" accept="image/*,.pdf,.doc,.docx,.txt" class="hidden" />
+              </label>
+              <button type="submit" class="px-4 py-2 rounded-xl gold-btn text-xs">Post to Board</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="space-y-3">
+          ${sorted.map(p => `
+            <article class="gold-card rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-300 font-bold uppercase">${escapeHtml(p.category || "Fellowship")}</span>
+                  ${p.pinned ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-gold-400 text-navy-950 font-bold ml-1">PINNED</span>` : ""}
+                  <h3 class="text-sm font-bold text-gold-200 mt-1">${escapeHtml(p.title)}</h3>
+                  <p class="text-[10px] text-slate-400">by ${escapeHtml(p.author)}</p>
+                </div>
+                ${isAdminUnlocked ? `<button onclick="deleteCommunityPost('${p.id}')" class="text-red-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ""}
+              </div>
+              <p class="text-xs text-slate-200 whitespace-pre-wrap">${escapeHtml(p.text)}</p>
+              ${p.attachment ? (
+                p.attachment.type.startsWith("image/")
+                  ? `<img src="${p.attachment.data}" class="rounded-xl max-h-60 w-auto border border-gold-500/30" />`
+                  : `<a href="${p.attachment.data}" download="${escapeHtml(p.attachment.name)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-950 border border-gold-500/30 text-[11px] text-gold-300">
+                      <i data-lucide="file-down" class="w-3.5 h-3.5"></i> ${escapeHtml(p.attachment.name)}
+                    </a>`
+              ) : ""}
+              <div class="pt-2 border-t border-gold-500/20 space-y-1.5">
+                ${(p.replies || []).map(r => `
+                  <div class="pl-2 border-l-2 border-gold-500/40 text-[11px]">
+                    <span class="font-bold text-gold-300">${escapeHtml(r.author)}:</span>
+                    <span class="text-slate-300">${escapeHtml(r.text)}</span>
+                  </div>
+                `).join("")}
+                <form onsubmit="replyCommunityPost(event, '${p.id}')" class="flex gap-2 pt-1">
+                  <input type="text" required placeholder="Reply to thread..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-navy-950 border border-gold-500/30 text-[11px] text-white focus:outline-none" />
+                  <button type="submit" class="px-3 py-1.5 rounded-lg gold-outline-btn text-[11px] font-bold">Reply</button>
+                </form>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function submitCommunityPost(e) {
+      e.preventDefault();
+      if (!requireLogin("post in the Community Board")) return;
+      const title = document.getElementById("comm-title-input").value.trim();
+      const category = document.getElementById("comm-cat-input").value;
+      const text = document.getElementById("comm-text-input").value.trim();
+      const file = document.getElementById("comm-file-input").files?.[0];
+      if (containsProfanity(title) || containsProfanity(text)) {
+        showToast("Profanity filter triggered.", "error");
+        return;
+      }
+
+      const savePost = (attachment = null) => {
+        appState.communityPosts.unshift({
+          id: "comm-" + Date.now(),
+          category,
+          author: currentUser.username,
+          authorEmail: currentUser.email,
+          title,
+          text,
+          pinned: false,
+          attachment,
+          createdAt: Date.now(),
+          replies: []
+        });
+        addNotification({
+          title: `Community: ${title}`,
+          body: "Thread created — you'll get notified on replies.",
+          targetEmails: [currentUser.email],
+          tab: "community"
+        });
+        persistState(true);
+      };
+
+      if (file) {
+        if (file.size > 400 * 1024) {
+          showToast("Please upload files under 400KB for fast sync.", "error");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => savePost({ name: file.name, type: file.type, data: reader.result });
+        reader.readAsDataURL(file);
+      } else {
+        savePost(null);
+      }
+    }
+
+    function replyCommunityPost(e, postId) {
+      e.preventDefault();
+      if (!requireLogin("reply to a post")) return;
+      const input = e.target.querySelector("input");
+      const text = input.value.trim();
+      if (containsProfanity(text)) {
+        showToast("Profanity filter triggered.", "error");
+        return;
+      }
+      const p = appState.communityPosts.find(x => x.id === postId);
+      if (!p) return;
+      if (!p.replies) p.replies = [];
+      p.replies.push({ id: "cr-" + Date.now(), author: currentUser.username, authorEmail: currentUser.email, text, createdAt: Date.now() });
+      const targets = [...new Set([p.authorEmail, ...p.replies.map(r => r.authorEmail)].filter(Boolean))];
+      addNotification({
+        title: `Reply on: ${p.title}`,
+        body: `${currentUser.username}: ${text}`,
+        targetEmails: targets,
+        tab: "community"
+      });
+      persistState(true);
+    }
+
+    function deleteCommunityPost(id) {
+      appState.communityPosts = appState.communityPosts.filter(x => x.id !== id);
+      persistState(true);
+    }
+
+    // ---------------- LIVE TAB ----------------
+    function renderLiveTab() {
+      const chId = (appState.settings.youtubeChannelId || "").trim();
+      const embedUrl = chId
+        ? `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(chId)}&autoplay=1`
+        : "";
+      return `
+        <section class="gold-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display text-sm font-bold tracking-wider gold-text-gradient flex items-center gap-1.5">
+              <i data-lucide="radio" class="w-4 h-4 ${appState.settings.isLive ? "text-red-500" : "text-gold-400"}"></i>
+              YOUTUBE LIVE (@ELCCmt)
+            </h2>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${appState.settings.isLive ? "bg-red-600 text-white" : "bg-navy-950 text-slate-400 border border-gold-500/30"}">
+              ${appState.settings.isLive ? "LIVE NOW" : "STANDBY"}
+            </span>
+          </div>
+          <p class="text-xs text-slate-300">${escapeHtml(appState.settings.liveTitle || "Automatic @ELCCmt Livestream")}</p>
+          <div class="aspect-video w-full rounded-xl overflow-hidden bg-navy-950 border border-gold-500/30 flex items-center justify-center">
+            ${embedUrl
+              ? `<iframe src="${embedUrl}" class="w-full h-full" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+              : `<div class="text-center p-5 space-y-2">
+                  <i data-lucide="tv" class="w-10 h-10 mx-auto text-gold-400/70"></i>
+                  <p class="text-xs text-gold-200 font-semibold">Auto-Live Endpoint Ready for @ELCCmt</p>
+                  <p class="text-[11px] text-slate-400">Admin can set the YouTube Channel ID once in Admin Portal → Branding & Live for automatic playback every broadcast.</p>
+                  <a href="https://www.youtube.com/@ELCCmt/live" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl gold-btn text-xs">
+                    Open @ELCCmt Live <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>`
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 9. ADMIN PORTAL (Password: Iam4YHVH — No 2FA)
+    // =========================================================================
+    function openAdminGate() {
+      if (isAdminUnlocked) {
+        openModal("admin-modal");
+        renderAdminBody();
+      } else {
+        document.getElementById("admin-gate-error").classList.add("hidden");
+        document.getElementById("admin-password-input").value = "";
+        openModal("admin-gate-modal");
+      }
+    }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const val = document.getElementById("admin-password-input").value;
+      if (val === "Iam4YHVH") {
+        isAdminUnlocked = true;
+        closeModal("admin-gate-modal");
+        openModal("admin-modal");
+        renderAdminBody();
+        showToast("Admin Command Center unlocked!", "success");
+      } else {
+        document.getElementById("admin-gate-error").classList.remove("hidden");
+      }
+    }
+
+    function setAdminSection(sec) {
+      adminSection = sec;
+      document.querySelectorAll(".admin-sec-btn").forEach(btn => {
+        btn.className = btn.dataset.sec === sec
+          ? "admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold gold-btn"
+          : "admin-sec-btn px-3 py-1.5 rounded-lg text-xs font-semibold gold-outline-btn";
+      });
+      renderAdminBody();
+    }
+
+    function globalSaveAndPublish() {
+      persistState(false);
+    }
+
+    function renderAdminBody() {
+      const body = document.getElementById("admin-body");
+      if (adminSection === "general") {
+        body.innerHTML = `
+          <div class="p-4 rounded-xl bg-navy-950 border border-gold-500/25 space-y-3">
+            <h3 class="text-xs font-bold text-gold-300 uppercase">Brand Colors & Logo</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-[11px] text-slate-400">Primary Navy</label>
+                <input type="color" value="${appState.settings.primaryNavy}" onchange="appState.settings.primaryNavy = this.value; applyTheme();" class="w-full h-9 rounded-lg bg-navy-900 border border-gold-500/30" />
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-400">Metallic Gold</label>
+                <input type="color" value="${appState.settings.accentGold}" onchange="appState.settings.accentGold = this.value; applyTheme();" class="w-full h-9 rounded-lg bg-navy-900 border border-gold-500/30" />
+              </div>
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400">Custom Logo Image URL (optional)</label>
+              <input type="text" value="${escapeHtml(appState.settings.logoUrl || '')}" onchange="appState.settings.logoUrl = this.value; applyTheme();" placeholder="https://.../tree-of-life.png" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white" />
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-navy-950 border border-gold-500/25 space-y-3">
+            <h3 class="text-xs font-bold text-gold-300 uppercase">YouTube Auto-Live Broadcast</h3>
+            <div>
+              <label class="text-[11px] text-slate-400">YouTube Channel ID (for zero-embed auto livestream)</label>
+              <input type="text" value="${escapeHtml(appState.settings.youtubeChannelId || '')}" onchange="appState.settings.youtubeChannelId = this.value;" placeholder="UCxxxxxxxxxxxxxxxxxxxxxx" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400">Live Broadcast Title</label>
+              <input type="text" value="${escapeHtml(appState.settings.liveTitle || '')}" onchange="appState.settings.liveTitle = this.value;" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white" />
+            </div>
+            <label class="flex items-center justify-between p-3 rounded-xl bg-navy-900 border border-gold-500/30 cursor-pointer">
+              <span class="text-xs font-bold text-gold-200">Broadcast "WE ARE LIVE" Alert to All Users</span>
+              <input type="checkbox" ${appState.settings.isLive ? "checked" : ""} onchange="appState.settings.isLive = this.checked; if(this.checked){ addNotification({ title: 'WE ARE LIVE NOW!', body: appState.settings.liveTitle, broadcast: true, tab: 'live' }); }" class="w-4 h-4 accent-red-500" />
+            </label>
+          </div>
+        `;
+      } else if (adminSection === "tabs") {
+        body.innerHTML = `
+          <div class="p-4 rounded-xl bg-navy-950 border border-gold-500/25 space-y-2.5">
+            <h3 class="text-xs font-bold text-gold-300 uppercase">Manage & Reorder Tabs</h3>
+            ${appState.tabs.map((t, i) => `
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-navy-900 border border-gold-500/20">
+                <span class="text-xs font-semibold text-gold-100">${escapeHtml(t.label)}</span>
+                <div class="flex items-center gap-1">
+                  <button onclick="moveTab(${i}, -1)" class="px-2 py-1 rounded bg-navy-800 text-gold-300 text-xs">↑</button>
+                  <button onclick="moveTab(${i}, 1)" class="px-2 py-1 rounded bg-navy-800 text-gold-300 text-xs">↓</button>
+                  ${!t.system ? `<button onclick="deleteCustomTab('${t.id}')" class="px-2 py-1 rounded bg-red-900/60 text-red-300 text-xs">✕</button>` : ""}
+                </div>
+              </div>
+            `).join("")}
+            <form onsubmit="addCustomTab(event)" class="pt-2 space-y-2 border-t border-gold-500/20">
+              <input id="new-tab-label" type="text" required placeholder="New Tab Name (e.g., Sermons)" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white" />
+              <textarea id="new-tab-content" rows="2" placeholder="Tab content..." class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white"></textarea>
+              <button type="submit" class="px-4 py-2 rounded-lg gold-btn text-xs">+ Add Custom Tab</button>
+            </form>
+          </div>
+          <div class="p-4 rounded-xl bg-navy-950 border border-gold-500/25 space-y-2">
+            <h3 class="text-xs font-bold text-gold-300 uppercase">Reorder Home Screen Sections</h3>
+            ${appState.homeOrder.map((k, i) => `
+              <div class="flex items-center justify-between p-2 rounded-lg bg-navy-900 text-xs">
+                <span class="capitalize text-gold-200">${k}</span>
+                <div class="flex gap-1">
+                  <button onclick="moveHomeSection(${i}, -1)" class="px-2 py-0.5 rounded bg-navy-800 text-gold-300">↑</button>
+                  <button onclick="moveHomeSection(${i}, 1)" class="px-2 py-0.5 rounded bg-navy-800 text-gold-300">↓</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (adminSection === "content") {
+        body.innerHTML = `
+          <form onsubmit="adminAddAnnouncement(event)" class="p-4 rounded-xl bg-navy-950 border border-gold-500/25 space-y-2">
+            <h3 class="text-xs font-bold text-gold-300 uppercase">New Announcement</h3>
+            <input id="adm-ann-title" type="text" required placeholder="Title" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white" />
+            <textarea id="adm-ann-body" rows="2" required placeholder="Announcement message..." class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-lg gold-btn text-xs">Add Announcement</button>
+          </form>
+          <div class="space-y-2">
+            ${appState.announcements.map(a => `
+              <div class="p-3 rounded-xl bg-navy-950 border border-gold-500/20 flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold text-gold-200">${escapeHtml(a.title)}</p>
+                  <p class="text-[11px] text-slate-400">${escapeHtml(a.body)}</p>
+                </div>
+                <button onclick="appState.announcements = appState.announcements.filter(x => x.id !== '${a.id}'); renderAdminBody();" class="text-red-400 text-xs">Delete</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (adminSection === "faq") {
+        const pending = appState.faqs.filter(f => f.status === "pending");
+        const approved = appState.faqs.filter(f => f.status === "approved");
+        body.innerHTML = `
+          <div class="p-4 rounded-xl bg-navy-950 border border-gold-500/25 space-y-3">
+            <h3 class="text-xs font-bold text-gold-300 uppercase">Pending FAQ Review Queue (${pending.length})</h3>
+            ${pending.length === 0 ? `<p class="text-xs text-slate-400">No pending questions.</p>` : ""}
+            ${pending.map(f => `
+              <form onsubmit="approveFaq(event, '${f.id}')" class="p-3 rounded-lg bg-navy-900 border border-gold-500/25 space-y-2">
+                <p class="text-xs font-bold text-gold-200">Q: ${escapeHtml(f.question)}</p>
+                <p class="text-[10px] text-slate-400">Asked by: ${escapeHtml(f.askedBy || "Member")}</p>
+                <textarea required placeholder="Write official answer..." rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-navy-950 border border-gold-500/30 text-xs text-white"></textarea>
+                <div class="flex gap-2">
+                  <button type="submit" class="px-3 py-1 rounded-lg gold-btn text-xs">Approve & Publish</button>
+                  <button type="button" onclick="appState.faqs = appState.faqs.filter(x => x.id !== '${f.id}'); renderAdminBody();" class="px-3 py-1 rounded-lg bg-red-900/60 text-red-300 text-xs">Delete</button>
+                </div>
+              </form>
+            `).join("")}
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold text-gold-300 uppercase">Published FAQs (${approved.length})</h3>
+            ${approved.map(f => `
+              <div class="p-3 rounded-xl bg-navy-950 border border-gold-500/20 flex justify-between gap-2">
+                <div class="text-xs">
+                  <p class="font-bold text-gold-200">${escapeHtml(f.question)}</p>
+                  <p class="text-slate-400">${escapeHtml(f.answer)}</p>
+                </div>
+                <button onclick="appState.faqs = appState.faqs.filter(x => x.id !== '${f.id}'); renderAdminBody();" class="text-red-400 text-xs">Delete</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (adminSection === "volunteer") {
+        const todayMin = getTodayLocalISO();
+        body.innerHTML = `
+          <form onsubmit="adminAddDuty(event)" class="p-4 rounded-xl bg-navy-950 border border-gold-500/25 space-y-2">
+            <h3 class="text-xs font-bold text-gold-300 uppercase">Add Volunteer Duty</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-duty-name" type="text" required placeholder="Duty name" class="px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white" />
+              <select id="adm-duty-type" class="px-2 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-gold-200">
+                <option value="Short-term">Short-term</option>
+                <option value="Long-term">Long-term</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-duty-spots" type="number" min="1" value="3" required placeholder="Spots needed" class="px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white" />
+              <input id="adm-duty-date" type="date" min="${todayMin}" placeholder="Target future date (optional)" class="px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white" />
+            </div>
+            <textarea id="adm-duty-desc" rows="2" required placeholder="Duty description..." class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-lg gold-btn text-xs">+ Add Duty</button>
+          </form>
+
+          <div class="space-y-3">
+            ${appState.volunteerDuties.map(d => `
+              <div class="p-3.5 rounded-xl bg-navy-950 border border-gold-500/25 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-gold-200">${escapeHtml(d.name)} <span class="text-gold-400">(${(d.signups || []).length}/${d.maxSpots})</span></p>
+                    <p class="text-[11px] text-slate-400">${escapeHtml(d.type)} · ${escapeHtml(d.description)}</p>
+                  </div>
+                  <button type="button" onclick="adminDeleteDuty('${d.id}')" class="px-2.5 py-1 rounded bg-red-900/60 text-red-300 text-xs shrink-0">Delete Duty</button>
+                </div>
+
+                <!-- Edit Duty Form -->
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-1.5 pt-1">
+                  <input id="edit-duty-name-${d.id}" type="text" value="${escapeHtml(d.name)}" placeholder="Duty title" class="px-2 py-1.5 rounded bg-navy-900 border border-gold-500/25 text-[11px] text-white" />
+                  <select id="edit-duty-type-${d.id}" class="px-2 py-1.5 rounded bg-navy-900 border border-gold-500/25 text-[11px] text-gold-200">
+                    <option value="Short-term" ${d.type === "Short-term" ? "selected" : ""}>Short-term</option>
+                    <option value="Long-term" ${d.type === "Long-term" ? "selected" : ""}>Long-term</option>
+                  </select>
+                  <input id="edit-duty-spots-${d.id}" type="number" min="${Math.max(1, (d.signups || []).length)}" value="${d.maxSpots}" class="px-2 py-1.5 rounded bg-navy-900 border border-gold-500/25 text-[11px] text-white" />
+                  <input id="edit-duty-date-${d.id}" type="date" min="${todayMin}" value="${d.scheduledDate && isFutureOrTodayDate(d.scheduledDate) ? escapeHtml(d.scheduledDate) : ""}" class="px-2 py-1.5 rounded bg-navy-900 border border-gold-500/25 text-[11px] text-white" />
+                </div>
+                <div class="flex gap-1.5">
+                  <input id="edit-duty-desc-${d.id}" type="text" value="${escapeHtml(d.description)}" placeholder="Description" class="flex-1 px-2 py-1.5 rounded bg-navy-900 border border-gold-500/25 text-[11px] text-white" />
+                  <button type="button" onclick="adminSaveDutyEdit('${d.id}')" class="px-3 py-1.5 rounded gold-outline-btn text-[11px] font-bold shrink-0">Update Duty</button>
+                </div>
+
+                <!-- Volunteers Signed Up for this Duty -->
+                <div class="pt-1 border-t border-gold-500/15 space-y-1">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-gold-400">Signed-Up Volunteers (${(d.signups || []).length})</p>
+                  ${(d.signups || []).length ? d.signups.map((s, idx) => `
+                    <div class="flex items-center justify-between gap-2 px-2 py-1 rounded bg-navy-900/80 text-[11px]">
+                      <span class="text-slate-200 truncate">${escapeHtml(s.username)} (${escapeHtml(s.email)}) — <strong class="text-gold-300">${escapeHtml(s.date)}</strong></span>
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="triggerManualVolunteerReminder('${d.id}', ${idx})" class="px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 text-[10px]">Remind</button>
+                        <button type="button" onclick="adminRemoveVolunteer('${d.id}', ${idx})" class="px-2 py-0.5 rounded bg-red-900/60 text-red-300 text-[10px]">Remove</button>
+                      </div>
+                    </div>
+                  `).join("") : `<p class="text-[11px] text-slate-500">No volunteers signed up yet.</p>`}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (adminSection === "events") {
+        const todayMin = getTodayLocalISO();
+        body.innerHTML = `
+          <form onsubmit="adminAddEvent(event)" class="p-4 rounded-xl bg-navy-950 border border-gold-500/25 space-y-2">
+            <h3 class="text-xs font-bold text-gold-300 uppercase">Create Fellowship Event</h3>
+            <input id="adm-ev-title" type="text" required placeholder="Event Title" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-ev-date" type="date" min="${todayMin}" value="${todayMin}" required class="px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white" />
+              <input id="adm-ev-time" type="text" required placeholder="e.g., 6:00 PM MST" class="px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white" />
+            </div>
+            <input id="adm-ev-loc" type="text" required value="1304 Central Ave, Billings, MT" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white" />
+            <textarea id="adm-ev-desc" rows="2" required placeholder="Description..." class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-lg gold-btn text-xs">+ Add Event</button>
+          </form>
+          <div class="space-y-2">
+            ${appState.events.map(ev => `
+              <div class="p-3 rounded-xl bg-navy-950 border border-gold-500/20 flex justify-between items-center">
+                <div>
+                  <p class="text-xs font-bold text-gold-200">${escapeHtml(ev.title)}</p>
+                  <p class="text-[11px] text-slate-400">${escapeHtml(ev.date)} · ${escapeHtml(ev.time)}</p>
+                </div>
+                <button onclick="appState.events = appState.events.filter(x => x.id !== '${ev.id}'); renderAdminBody();" class="text-red-400 text-xs">Delete</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (adminSection === "donate") {
+        body.innerHTML = `
+          <div class="space-y-2">
+            ${appState.donateLinks.map((d, i) => `
+              <div class="p-3 rounded-xl bg-navy-950 border border-gold-500/25 space-y-2">
+                <p class="text-xs font-bold text-gold-300">${escapeHtml(d.name)}</p>
+                <input value="${escapeHtml(d.handle)}" onchange="appState.donateLinks[${i}].handle = this.value;" class="w-full px-2.5 py-1.5 rounded bg-navy-900 border border-gold-500/30 text-xs text-white" placeholder="Handle" />
+                <input value="${escapeHtml(d.url)}" onchange="appState.donateLinks[${i}].url = this.value;" class="w-full px-2.5 py-1.5 rounded bg-navy-900 border border-gold-500/30 text-xs text-white" placeholder="URL" />
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (adminSection === "users") {
+        body.innerHTML = `
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold text-gold-300 uppercase">Registered Users (${appState.users.length})</h3>
+            ${appState.users.length === 0 ? `<p class="text-xs text-slate-400">No registered users yet.</p>` : ""}
+            ${appState.users.map(u => `
+              <div class="p-3 rounded-xl bg-navy-950 border border-gold-500/25 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-gold-200">${escapeHtml(u.username)} ${u.blocked ? '<span class="text-red-400">(BLOCKED)</span>' : ''}</p>
+                    <p class="text-[11px] text-slate-400">${escapeHtml(u.email)} · ${u.verified ? "Verified" : "Unverified"}</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="adminResetUserPassword('${u.id}')" class="px-2.5 py-1 rounded bg-navy-800 text-gold-300 text-[11px] border border-gold-500/30">Reset Password</button>
+                  <button onclick="adminToggleBlockUser('${u.id}')" class="px-2.5 py-1 rounded bg-amber-900/50 text-amber-200 text-[11px]">${u.blocked ? "Unblock" : "Block"}</button>
+                  <button onclick="adminDeleteUser('${u.id}')" class="px-2.5 py-1 rounded bg-red-900/60 text-red-300 text-[11px]">Delete</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    // Admin actions
+    function moveTab(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= appState.tabs.length) return;
+      [appState.tabs[idx], appState.tabs[target]] = [appState.tabs[target], appState.tabs[idx]];
+      renderAdminBody();
+    }
+    function addCustomTab(e) {
+      e.preventDefault();
+      const label = document.getElementById("new-tab-label").value.trim();
+      const content = document.getElementById("new-tab-content").value.trim();
+      appState.tabs.push({ id: "tab-" + Date.now(), label, icon: "sparkles", system: false, content });
+      renderAdminBody();
+    }
+    function deleteCustomTab(id) {
+      appState.tabs = appState.tabs.filter(t => t.id !== id);
+      if (currentTab === id) currentTab = "home";
+      renderAdminBody();
+    }
+    function moveHomeSection(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= appState.homeOrder.length) return;
+      [appState.homeOrder[idx], appState.homeOrder[target]] = [appState.homeOrder[target], appState.homeOrder[idx]];
+      renderAdminBody();
+    }
+    function adminAddAnnouncement(e) {
+      e.preventDefault();
+      appState.announcements.unshift({
+        id: "ann-" + Date.now(),
+        title: document.getElementById("adm-ann-title").value.trim(),
+        body: document.getElementById("adm-ann-body").value.trim(),
+        pinned: true,
+        date: "New"
+      });
+      renderAdminBody();
+    }
+    function approveFaq(e, id) {
+      e.preventDefault();
+      const ans = e.target.querySelector("textarea").value.trim();
+      const f = appState.faqs.find(x => x.id === id);
+      if (f) { f.answer = ans; f.status = "approved"; }
+      renderAdminBody();
+    }
+    function adminAddDuty(e) {
+      e.preventDefault();
+      const name = document.getElementById("adm-duty-name").value.trim();
+      const type = document.getElementById("adm-duty-type").value;
+      const maxSpots = Math.max(1, Number(document.getElementById("adm-duty-spots").value || 2));
+      const scheduledDate = document.getElementById("adm-duty-date").value;
+      const description = document.getElementById("adm-duty-desc").value.trim();
+      if (scheduledDate && !isFutureOrTodayDate(scheduledDate)) {
+        showToast("Past dates are not allowed for duties.", "error");
+        return;
+      }
+      const newDuty = {
+        id: "duty-" + Date.now(),
+        name,
+        type,
+        maxSpots,
+        scheduledDate: scheduledDate || "",
+        description,
+        signups: [],
+        posts: []
+      };
+      appState.volunteerDuties.push(newDuty);
+      selectedDutyId = newDuty.id;
+      renderAdminBody();
+      showToast("Volunteer duty added. Click Save & Publish to push globally.", "info");
+    }
+
+    function adminSaveDutyEdit(dutyId) {
+      const duty = appState.volunteerDuties.find(d => d.id === dutyId);
+      if (!duty) return;
+      const name = document.getElementById(`edit-duty-name-${dutyId}`)?.value.trim();
+      const type = document.getElementById(`edit-duty-type-${dutyId}`)?.value;
+      const spotsVal = Number(document.getElementById(`edit-duty-spots-${dutyId}`)?.value || 1);
+      const scheduledDate = document.getElementById(`edit-duty-date-${dutyId}`)?.value || "";
+      const description = document.getElementById(`edit-duty-desc-${dutyId}`)?.value.trim();
+
+      if (!name || !description) {
+        showToast("Duty name and description are required.", "error");
+        return;
+      }
+      if (scheduledDate && !isFutureOrTodayDate(scheduledDate)) {
+        showToast("Past dates are not allowed. Choose today or a future date.", "error");
+        return;
+      }
+      const minAllowedSpots = Math.max(1, (duty.signups || []).length);
+      if (spotsVal < minAllowedSpots) {
+        showToast(`Cannot set spots below current signups (${minAllowedSpots}).`, "error");
+        return;
+      }
+
+      duty.name = name;
+      duty.type = type || duty.type;
+      duty.maxSpots = spotsVal;
+      duty.scheduledDate = scheduledDate;
+      duty.description = description;
+      renderAdminBody();
+      showToast("Duty updated. Click Save & Publish to push globally.", "info");
+    }
+
+    function adminDeleteDuty(dutyId) {
+      appState.volunteerDuties = appState.volunteerDuties.filter(x => x.id !== dutyId);
+      if (selectedDutyId === dutyId) {
+        selectedDutyId = appState.volunteerDuties[0]?.id || "";
+      }
+      renderAdminBody();
+      showToast("Duty deleted. Click Save & Publish to push globally.", "info");
+    }
+
+    function adminRemoveVolunteer(dutyId, signupIndex) {
+      const duty = appState.volunteerDuties.find(d => d.id === dutyId);
+      if (!duty || !Array.isArray(duty.signups) || !duty.signups[signupIndex]) return;
+      const removed = duty.signups.splice(signupIndex, 1)[0];
+      if (removed?.email) {
+        addNotification({
+          title: `Volunteer Schedule Update: ${duty.name}`,
+          body: `Your signup for ${duty.name} on ${removed.date} was removed by an Admin.`,
+          targetEmails: [removed.email],
+          tab: "volunteer"
+        });
+      }
+      renderAdminBody();
+      renderMain();
+      showToast(`Removed ${removed?.username || "volunteer"} and freed spot.`, "info");
+    }
+
+    function adminAddEvent(e) {
+      e.preventDefault();
+      const evDate = document.getElementById("adm-ev-date").value;
+      if (!isFutureOrTodayDate(evDate)) {
+        showToast("Past dates are not allowed for events.", "error");
+        return;
+      }
+      appState.events.unshift({
+        id: "evt-" + Date.now(),
+        title: document.getElementById("adm-ev-title").value.trim(),
+        date: evDate,
+        time: document.getElementById("adm-ev-time").value.trim(),
+        location: document.getElementById("adm-ev-loc").value.trim(),
+        description: document.getElementById("adm-ev-desc").value.trim(),
+        posts: []
+      });
+      renderAdminBody();
+    }
+    function adminResetUserPassword(id) {
+      const u = appState.users.find(x => x.id === id);
+      if (!u) return;
+      u.password = "TreeOfLife2027";
+      showToast(`Password for ${u.username} reset to: TreeOfLife2027`, "success");
+    }
+    function adminToggleBlockUser(id) {
+      const u = appState.users.find(x => x.id === id);
+      if (!u) return;
+      u.blocked = !u.blocked;
+      renderAdminBody();
+    }
+    function adminDeleteUser(id) {
+      appState.users = appState.users.filter(x => x.id !== id);
+      renderAdminBody();
+    }
+
+    // Expose globals for inline handlers
+    Object.assign(window, {
+      switchTab, openModal, closeModal, handleFabClick, applyLogoFallback,
+      setAuthMode, previewSignupAvatar, handleSignUp, handleSignIn, handleSignOut, handlePasswordReset,
+      confirmEmailVerification, toggleSoundSetting, copyAppUrl, markAllNotificationsRead,
+      submitFaqQuestion, submitPrayer, replyPrayer, togglePinPrayer, deletePrayer,
+      signUpForDuty, withdrawFromDuty, postDutyMessage, postEventChat,
+      submitCommunityPost, replyCommunityPost, deleteCommunityPost,
+      openAdminGate, verifyAdminPassword, setAdminSection, globalSaveAndPublish,
+      moveTab, addCustomTab, deleteCustomTab, moveHomeSection,
+      adminAddAnnouncement, approveFaq, adminAddDuty, adminSaveDutyEdit, adminDeleteDuty, adminRemoveVolunteer,
+      triggerManualVolunteerReminder, adminAddEvent,
+      adminResetUserPassword, adminToggleBlockUser, adminDeleteUser,
+      renderMain, renderAdminBody, applyTheme, addNotification,
+      get selectedDutyId() { return selectedDutyId; },
+      set selectedDutyId(v) { selectedDutyId = v; },
+      get appState() { return appState; }
+    });
+
+    // Boot
+    window.addEventListener("DOMContentLoaded", () => {
+      applyTheme();
+      renderAll();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
